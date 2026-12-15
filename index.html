@@ -419,7 +419,7 @@ function mis(k,v=1){if(G.adm||G.treino||G.e!='corre')return;diaP(k,v);let mud=0;
  if(mud){if(sv.mis.every(m=>m.c)){sv.mult++;sv.pr++;avisa('Multiplicador x'+sv.mult+'!');avisa('+1 prancha');novaMis()}salva()}}
 const misHTML=()=>diaHTML()+sv.mis.map(m=>`<div class="${m.c?'ok':''}">${m.c?'✓ ':''}${MIS[m.k].t(m.n)}<i><b style="width:${Math.min(100,m.p/m.n*100)}%"></b></i></div>`).join('');
 function limpa(){G.obs.forEach(o=>{larga(o.m);if(o.r)larga(o.r)});G.itens.forEach(i=>{PW[i.k].m.visible=false});G.obs=[];G.moe=[];G.itens=[]}
-function comeca(){limpa();fila.length=0;Object.assign(G,{e:'corre',tf:0,d:0,v:17,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},ger:18,livre:pick([-1,1]),ult:-1,dicas:[],ncd:null,enc:0,encx:0,quer:0,qt:0,sem:0,vx:0,sq:0,tonto:0,em:-1,emd:0,cac:3,rol:0,coy:0,gi:0,fase:0,prxP:150,reviveu:false,t:0,combo:0,buf:0,n:0,pwM:{},tt:-99,voa:false,pego:false,zc:null,nrev:0});capi.rotation.set(0,0,0);tela2('corre');diz('Desvie para os lados!',2000);filaT=performance.now()+2300;if(sv.pr>0&&(sv.dpr|0)<4&&!G.treino){sv.dpr=(sv.dpr|0)+1;avisa('Toque 2 vezes: prancha!')}}
+function comeca(){limpa();fila.length=0;Object.assign(G,{e:'corre',tf:0,d:0,v:17,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},ger:18,livre:pick([-1,1]),ult:-1,dicas:[],ncd:null,enc:0,encx:0,quer:0,qt:0,sem:0,vx:0,sq:0,tonto:0,em:-1,emd:0,cac:3,rol:0,coy:0,gi:0,fase:0,prxP:150,reviveu:false,t:0,combo:0,buf:0,n:0,pwM:{},tt:-99,voa:false,pego:false,zc:null,nrev:0,tw:null});capi.rotation.set(0,0,0);tela2('corre');diz('Desvie para os lados!',2000);filaT=performance.now()+2300;if(sv.pr>0&&(sv.dpr|0)<4&&!G.treino){sv.dpr=(sv.dpr|0)+1;avisa('Toque 2 vezes: prancha!')}}
 const obst=(k,f,s,ramp)=>{const m=pega(k),D=DEF[k],o={k:D.l==CL?'tru':k,f,s,l:D.l,h:D.h,y:D.y,m};m.position.x=f*PX;if(ramp){o.r=pega('ramp');o.r.position.x=f*PX;o.rl=RL}G.obs.push(o);return o};
 const moeda=(x,s,y=.65)=>{if(G.moe.length<NM)G.moe.push({x,s,y,r:y==.65||y==CH+.65})};
 /* ---------- geração ----------
@@ -459,7 +459,7 @@ function gera(){if(G.treino){trecho(['tttttt','cccccc','tttttt']);G.prxP=1e9;ret
  if(R()<.5)L=L.reverse().map(c=>c.replace('/','\\'));trecho(L)}
 /* sobe rápido no começo e continua subindo devagar até o teto */
 const vel=d=>(G.treino?17:Math.min(40,17+12*(1-Math.exp(-d/1800))+d*.0014))*ADM.vel;
-const COLA=.36;/* segundos encostado na lateral depois da batida; nesse tempo as moedas do meio do trilho passam ao lado */
+const COLA=.36,TROCA=.19;/* segundos encostado na lateral depois da batida; nesse tempo as moedas do meio do trilho passam ao lado */
 /* batida lateral: empurra de volta e mantém o pulo. Bater de lado num bonde ou barreira duas vezes em 3 s deixa o siri te pegar */
 function tromba(dir,conta){if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(12)}catch(e){}
  const pego=conta&&!G.treino&&ADM.siri&&G.t-G.tt<3&&!(G.inv>0||ADM.inv||G.pw.prancha>0||G.pw.boia>0);if(conta)G.tt=G.t;
@@ -473,7 +473,7 @@ function desce(){if(G.e!='corre'||G.pw.asa>0)return;mis('rola');if(!G.ch)G.vy=-2
 function bate(o,sep,frente){
  const sg=Math.sign(G.x-o.f*PX)||Math.sign(G.vx)*-1||1,nl=o.f+sg;
  /* de lado ou pegando só a quina: empurra para o trilho vizinho */
- if(!frente||sep>.7||G.treino){G.x=o.f*PX+sg*(o.k=='tru'?1.67:1.47);G.em=0;if(Math.abs(nl)<=1){G.f=nl;G.enc=o.k=='tru'?COLA:.1;G.encx=G.x;G.quer=-sg;G.qt=o.k=='tru'?.2:0}else{G.em=.12;G.emd=sg;G.f=o.f}tromba(-sg,true);return}
+ if(!frente||sep>.7||G.treino){G.x=o.f*PX+sg*(o.k=='tru'?1.67:1.47);G.vx=0;G.tw=null;G.em=0;if(Math.abs(nl)<=1){G.f=nl;G.enc=o.k=='tru'?COLA:.1;G.encx=G.x;G.quer=-sg;G.qt=o.k=='tru'?.2:0}else{G.em=.12;G.emd=sg;G.f=o.f}tromba(-sg,true);return}
  if(G.inv>0||ADM.inv)return;
  if(G.pw.prancha>0){G.pw.prancha=0;G.inv=1.6;diz('A prancha quebrou!');nota(240,.3,'square',.15,520);solta(G.x,.6,0,22,7);return}
  if(G.pw.boia>0){G.pw.boia=0;G.inv=1.6;diz('A boia te salvou!');nota(200,.3,'square',.15,600);solta(G.x,1,0,20,7);return}
@@ -496,7 +496,11 @@ function passo(dt){G.t+=dt;
  G.em-=dt;G.cac-=dt;G.enc-=dt;
  /* pediu o trilho um instante antes de o bonde acabar: entra assim que abrir */
  if(G.qt>0){G.qt-=dt;const f=G.f+G.quer;if(!G.obs.some(o=>o.k=='tru'&&o.f==f&&G.d>o.s-(o.rl||0)-1.5&&G.d<o.s+o.l+.7))lado(G.quer)}
- const ax=G.enc>0?G.encx:G.f*PX+(G.em>0?G.emd*.45:0),dx=ax-G.x,vm=cl(Math.abs(dx)*48,14,95),px=G.x;G.x+=cl(dx,-vm*dt,vm*dt);G.vx=(G.x-px)/dt;
+ const ax=G.enc>0?G.encx:G.f*PX+(G.em>0?G.emd*.45:0),px=G.x;
+ /* troca de pista em curva suave de TROCA segundos. Voltar para o lado de onde veio rebobina a mesma curva,
+    então esquerda-direita rápido e sem parar só faz o boneco tremer no próprio trilho */
+ let w=G.tw;if(!w||Math.abs(ax-w.b)>1e-6){if(w&&w.t<TROCA&&Math.abs(ax-w.a)<1e-6)G.tw=w={a:w.b,b:w.a,t:TROCA-w.t};else G.tw=w={a:G.x,b:ax,t:0}}
+ w.t=Math.min(TROCA,w.t+dt);const u=w.t/TROCA;G.x=w.a+(w.b-w.a)*u*u*(3-2*u);G.vx=(G.x-px)/dt;
  let chao=0,hit=null,hs=0,hf=false;const alt=G.des>0?.7:1.45;
  for(const o of G.obs){if(G.d<o.s-(o.rl||0)-1||G.d>o.s+o.l+.6)continue;const sep=Math.abs(G.x-o.f*PX);if(sep>1.66)continue;
   if(o.k=='tru'){let h=-1;if(G.d>=o.s-.35&&G.d<=o.s+o.l)h=CH;else if(o.rl&&G.d>o.s-o.rl&&G.d<o.s)h=CH*(1-(o.s-G.d)/o.rl);
@@ -578,7 +582,7 @@ $('bk').onclick=()=>ranking();$('rv').onclick=()=>menu();
 $('rn').onsubmit=async e=>{e.preventDefault();const n=limpo($('ni').value);if(!n){$('ni').focus();return}const eu={n,m:G.nm};$('rn').hidden=true;$('ni').blur();sv.nick=n;sv.rankT=melhor([...sv.rankT,eu]).slice(0,10);salva();
  if(temNet())try{await rede('',{method:'POST',body:JSON.stringify({nome:n,segundos:eu.m}),headers:{Prefer:'return=minimal'}})}catch(x){}ranking(eu)};
 /* PUBLICIDADE: em um portal, troque o custo em moedas por um anúncio premiado do SDK e chame revive() quando ele terminar. */
-function revive(){G.reviveu=true;G.obs=G.obs.filter(o=>{if(o.s-G.d<60||o.trem){larga(o.m);if(o.r)larga(o.r);return false}return true});Object.assign(G,{e:'corre',y:0,vy:0,ch:true,inv:2,des:0,trop:0,tf:0,gi:0,cac:0,pego:false,tt:-99,voa:false});delete G.pw.asa;G.x=G.f*PX;capi.position.z=0;conta()}
+function revive(){G.reviveu=true;G.obs=G.obs.filter(o=>{if(o.s-G.d<60||o.trem){larga(o.m);if(o.r)larga(o.r);return false}return true});Object.assign(G,{e:'corre',vx:0,tw:null,y:0,vy:0,ch:true,inv:2,des:0,trop:0,tf:0,gi:0,cac:0,pego:false,tt:-99,voa:false});delete G.pw.asa;G.x=G.f*PX;capi.position.z=0;conta()}
 function loja(){retratos();$('lm').textContent=fmt(sv.moedas);$('sk').innerHTML=LOOK.map((l,i)=>{const t=sv.tem.includes(i);return`<div><img src="${ret[i]}" alt="" width="76" height="76"><span><b>${l.n}</b><small>${l.d}</small></span><button data-i="${i}" ${sv.sk==i||!t&&sv.moedas<l.p?'disabled':''}>${sv.sk==i?'Em uso':t?'Usar':`<span class="m"></span>${fmt(l.p)}`}</button></div>`}).join('');tela2('loja')}
 /* fotinhos dos itens para a loja */
 const fotos={};function foto(k,g,bg,es=1,rx=.35,ry=.6){if(fotos[k])return fotos[k];const n=160,rt=new T.WebGLRenderTarget(n,n),s2=new T.Scene(),ca=new T.PerspectiveCamera(30,1,.1,20),bu=new Uint8Array(n*n*4),uc=UC.value,m=malha(g);UC.value=0;
