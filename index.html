@@ -22,7 +22,7 @@ button:disabled{opacity:.5;cursor:default}
 #hud .n{background:var(--creme);border-radius:14px;padding:7px 14px;font-weight:800;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
 #nt{font-size:17px!important;line-height:1.5!important;padding:7px 10px!important;white-space:nowrap}
 #pts{font-size:27px!important}
-#hud button{pointer-events:auto;margin-left:auto;width:50px;padding:0;display:grid;place-items:center}
+#hud button{pointer-events:auto;margin-left:auto;}#hud #bp{margin-left:8px}#hud .l>button{width:50px;padding:0;display:grid;place-items:center}
 #pw{margin-top:10px;display:grid;gap:6px;width:150px}
 #pw div{background:var(--creme);border-radius:10px;padding:3px 10px 7px;font-size:15px}
 #pw i{display:block;height:6px;border-radius:3px;background:var(--mar);transform-origin:left}
@@ -58,11 +58,11 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 </style></head><body>
 <canvas id="c" aria-label="Jogo Pega o Beco!"></canvas>
 <div id="hud" hidden><div class="l"><div class="n" id="pts">0</div><div class="n" id="mu">x1</div><div class="n"><span class="m"></span><span id="moe">0</span></div><div class="n" id="nt" aria-label="Tempo sem moeda"></div>
-<button id="bp" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h5v18H3zM12 1h5v18h-5z" fill="#23304a"/></svg></button></div><div id="pw"></div>
+<button id="bfh" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#23304a" stroke-width="2.6"/></svg></button><button id="bp" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h5v18H3zM12 1h5v18h-5z" fill="#23304a"/></svg></button></div><div id="pw"></div>
 <button id="bpr" aria-label="Usar prancha"><svg width="38" height="16" viewBox="0 0 38 16"><rect x="1" y="3" width="36" height="10" rx="5" fill="#f2543d"/><rect x="4" y="7" width="30" height="2.4" fill="#ffc53a"/></svg><span id="npr">0</span><small>2 toques</small></button></div>
 <div id="msg" role="status"></div>
 <section class="t" id="menu"><h1>Pega o Beco!</h1>
-<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bt">Treinar burla</button><button id="bs">Som: ligado</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
+<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bt">Treinar burla</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
 <section class="t f" id="pausa" hidden><div><h2>Pausado</h2><p>Deslize o dedo ou use as setas: lados para trocar de pista, cima para pular, baixo para deslizar. Toque duas vezes (ou aperte E) para subir na prancha.</p><div class="ms" id="pm"></div><div class="g"><button class="p" id="bc">Continuar</button><button id="bm">Sair para o menu</button></div></div></section>
 <section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><form id="rn" hidden><label for="ni" id="rt"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
 <section class="t f" id="rank" hidden><div><h2>Ranking no coin</h2><p id="rs"></p><ol id="rl"></ol><div class="g"><button id="rv">Voltar</button></div></div></section>
@@ -446,10 +446,10 @@ function gera(){if(G.treino){trecho(['tttttt','cccccc','tttttt']);G.prxP=1e9;ret
 const vel=d=>(G.treino?17:17+11*(1-Math.exp(-d/2200)))*ADM.vel;
 const COLA=.36;/* segundos encostado na lateral depois da batida; nesse tempo as moedas do meio do trilho passam ao lado */
 /* batida lateral: empurra de volta e mantém o pulo. Bater de lado num bonde ou barreira duas vezes em 3 s deixa o siri te pegar */
-function tromba(dir,conta){if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+function tromba(dir,conta){if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(12)}catch(e){}
  const pego=conta&&!G.treino&&ADM.siri&&G.t-G.tt<3&&!(G.inv>0||ADM.inv||G.pw.prancha>0||G.pw.boia>0);if(conta)G.tt=G.t;
  G.tonto=1.1;G.trop=1.6;G.cac=G.treino?0:3;nota(170,.12,'square',.12,95);solta(G.x+dir*.5,G.y+.9,0,6,4);if(pego)pegou()}
-function pegou(){if(G.ncd===null)G.ncd=G.t;G.pego=true;G.e='cai';G.tf=0;G.cac=3;diz('O siri te pegou!',1500);nota(520,.12,'square',.14,300);nota(260,.5,'sawtooth',.16,60,ac&&ac.currentTime+.12);if(navigator.vibrate)try{navigator.vibrate(90)}catch(e){}}
+function pegou(){if(G.ncd===null)G.ncd=G.t;G.pego=true;G.e='cai';G.tf=0;G.cac=3;diz('O siri te pegou!',1500);nota(520,.12,'square',.14,300);nota(260,.5,'sawtooth',.16,60,ac&&ac.currentTime+.12);if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(90)}catch(e){}}
 function usaPrancha(){if(G.e!='corre'||G.treino||G.pw.prancha>0||sv.pr<1)return;const qi=fila.indexOf('Toque 2 vezes: prancha!');if(qi>=0)fila.splice(qi,1);sv.pr--;salva();G.pw.prancha=G.pwM.prancha=dur('prancha');diz('Prancha!');nota(330,.25,'triangle',.2,880);solta(G.x,G.y+.2,0,12,5);mis('prancha')}
 function lado(i){if(G.e!='corre')return;const n=G.f+i;if(n<-1||n>1){if(G.em<COLA-.12){G.em=COLA;G.emd=i;tromba(i)}return}G.em=0;G.enc=0;G.qt=0;G.f=n;if(G.ch)solta(G.x,G.y+.1,.2,2,2);nota(330,.08,'sine',.12,480)}
 function pula(){if(G.e!='corre'||G.pw.asa>0)return;if(G.ch||G.coy>0){const mo=G.pw.mola>0;G.vy=mo?16:11;if(mo)solta(G.x,G.y+.1,0,8,4);mis('pulo');G.ch=false;G.coy=0;G.des=0;G.buf=0;G.sq=.16;G.gi=R()<.3?1:0;nota(300,.2,'sine',.22,700);solta(G.x,G.y+.1,0,5)}else G.buf=.26}
@@ -461,7 +461,7 @@ function bate(o,sep,frente){
  if(G.inv>0||ADM.inv)return;
  if(G.pw.prancha>0){G.pw.prancha=0;G.inv=1.6;diz('A prancha quebrou!');nota(240,.3,'square',.15,520);solta(G.x,.6,0,22,7);return}
  if(G.pw.boia>0){G.pw.boia=0;G.inv=1.6;diz('A boia te salvou!');nota(200,.3,'square',.15,600);solta(G.x,1,0,20,7);return}
- if(G.ncd===null)G.ncd=G.t;G.e='cai';G.tf=0;nota(300,.55,'sawtooth',.18,55);solta(G.x,1,0,22,8);if(navigator.vibrate)try{navigator.vibrate(90)}catch(e){}}
+ if(G.ncd===null)G.ncd=G.t;G.e='cai';G.tf=0;nota(300,.55,'sawtooth',.18,55);solta(G.x,1,0,22,8);if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(90)}catch(e){}}
 function passo(dt){G.t+=dt;
  for(const p of po)if(p.v>0){p.v-=dt;p.x+=p.a*dt;p.y+=p.b*dt;p.b-=9*dt;p.z+=(p.c+G.v*.5)*dt}
  if(G.e=='cai'){G.tf+=dt;G.y=Math.max(0,G.y-6*dt);if(G.tf>.75)acabou();return}
@@ -601,7 +601,11 @@ let zc=false;$('ap').onclick=e=>{const b=e.target.closest('button');if(!b||!ADM.
 $('br').onclick=()=>{if(sv.moedas<CUSTO)return;sv.moedas-=CUSTO;salva();revive()};
 const pausa=()=>{if(G.e=='corre'||G.e=='conta'){G.e='pausa';$('pm').innerHTML=misHTML();tela2('pausa')}},volta=()=>{if(G.e=='pausa')conta()};
 function conta(){G.e='conta';G.ct=3;tela2('corre');diz('3',800);nota(520,.12,'sine',.18)}
-$('bp').onclick=pausa;$('bc').onclick=volta;document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()});
+$('bp').onclick=pausa;
+/* tela cheia: no celular e dentro do itch.io a janela do jogo fica pequena */
+const fsOk=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen),noFs=()=>!(document.fullscreenElement||document.webkitFullscreenElement);
+const telaCheia=()=>{try{if(noFs()){const e=document.documentElement;const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}else(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}};
+const fsTxt=()=>{$('bfs').textContent=noFs()?'Tela cheia':'Sair da tela cheia'};$('bfs').hidden=$('bfh').hidden=!fsOk;$('bfs').onclick=$('bfh').onclick=telaCheia;document.addEventListener('fullscreenchange',fsTxt);document.addEventListener('webkitfullscreenchange',fsTxt);$('bc').onclick=volta;document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()});
 /* ---------- controles ---------- */
 const K={ArrowLeft:()=>lado(-1),KeyA:()=>lado(-1),ArrowRight:()=>lado(1),KeyD:()=>lado(1),ArrowUp:pula,KeyW:pula,Space:pula,ArrowDown:desce,KeyS:desce,KeyE:usaPrancha,ShiftLeft:usaPrancha,ShiftRight:usaPrancha};
 addEventListener('keydown',e=>{if(e.code=='Escape'||e.code=='KeyP'){G.e=='pausa'?volta():pausa();return}if(G.e!='corre'){if((e.code=='Enter'||e.code=='Space')&&e.target==document.body&&!e.repeat){if(G.e=='menu'&&!$('menu').hidden||G.e=='fim')ini();else volta()}return}if(K[e.code]){e.preventDefault();if(!e.repeat)K[e.code]()}});
