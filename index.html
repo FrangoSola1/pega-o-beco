@@ -466,7 +466,8 @@ function tromba(dir,conta){if(navigator.vibrate&&(!navigator.userActivation||nav
  G.tonto=1.1;G.trop=1.6;G.cac=G.treino?0:3;nota(170,.12,'square',.12,95);solta(G.x+dir*.5,G.y+.9,0,6,4);if(pego)pegou()}
 function pegou(){if(G.ncd===null)G.ncd=G.t;G.pego=true;G.e='cai';G.tf=0;G.cac=3;diz('O siri te pegou!',1500);nota(520,.12,'square',.14,300);nota(260,.5,'sawtooth',.16,60,ac&&ac.currentTime+.12);if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(90)}catch(e){}}
 function usaPrancha(){if(G.e!='corre'||G.treino||G.pw.prancha>0||sv.pr<1)return;const qi=fila.indexOf('Toque 2 vezes: prancha!');if(qi>=0)fila.splice(qi,1);sv.pr--;salva();G.pw.prancha=G.pwM.prancha=dur('prancha');diz('Prancha!');nota(330,.25,'triangle',.2,880);solta(G.x,G.y+.2,0,12,5);mis('prancha')}
-function lado(i){if(G.e!='corre')return;const n=G.f+i;if(n<-1||n>1){if(G.em<COLA-.12){G.em=COLA;G.emd=i;tromba(i)}return}G.em=0;G.enc=0;G.qt=0;G.f=n;if(G.ch)solta(G.x,G.y+.1,.2,2,2);nota(330,.08,'sine',.12,480)}
+/* apertar para o lado da parede não castiga: o corpo só encosta e volta, sem tropeçar */
+function lado(i){if(G.e!='corre')return;const n=G.f+i;if(n<-1||n>1){if(G.em<=0){G.em=.14;G.emd=i;nota(200,.05,'sine',.05,170)}return}G.em=0;G.enc=0;G.qt=0;G.f=n;if(G.ch)solta(G.x,G.y+.1,.2,2,2);nota(330,.08,'sine',.12,480)}
 function pula(){if(G.e!='corre'||G.pw.asa>0)return;if(G.ch||G.coy>0){const mo=G.pw.mola>0;G.vy=mo?16:11;if(mo)solta(G.x,G.y+.1,0,8,4);mis('pulo');G.ch=false;G.coy=0;G.des=0;G.buf=0;G.sq=.16;G.gi=R()<.3?1:0;nota(300,.2,'sine',.22,700);solta(G.x,G.y+.1,0,5)}else G.buf=.26}
 function desce(){if(G.e!='corre'||G.pw.asa>0)return;mis('rola');if(!G.ch)G.vy=-24;G.des=.55;G.rol=0;G.gi=0;nota(420,.2,'sine',.14,160)}
 function bate(o,sep,frente){
@@ -495,7 +496,7 @@ function passo(dt){G.t+=dt;
  G.em-=dt;G.cac-=dt;G.enc-=dt;
  /* pediu o trilho um instante antes de o bonde acabar: entra assim que abrir */
  if(G.qt>0){G.qt-=dt;const f=G.f+G.quer;if(!G.obs.some(o=>o.k=='tru'&&o.f==f&&G.d>o.s-(o.rl||0)-1.5&&G.d<o.s+o.l+.7))lado(G.quer)}
- const ax=G.enc>0?G.encx:G.f*PX+(G.em>0?G.emd*1.35:0),dx=ax-G.x,vm=cl(Math.abs(dx)*48,14,95),px=G.x;G.x+=cl(dx,-vm*dt,vm*dt);G.vx=(G.x-px)/dt;
+ const ax=G.enc>0?G.encx:G.f*PX+(G.em>0?G.emd*.45:0),dx=ax-G.x,vm=cl(Math.abs(dx)*48,14,95),px=G.x;G.x+=cl(dx,-vm*dt,vm*dt);G.vx=(G.x-px)/dt;
  let chao=0,hit=null,hs=0,hf=false;const alt=G.des>0?.7:1.45;
  for(const o of G.obs){if(G.d<o.s-(o.rl||0)-1||G.d>o.s+o.l+.6)continue;const sep=Math.abs(G.x-o.f*PX);if(sep>1.66)continue;
   if(o.k=='tru'){let h=-1;if(G.d>=o.s-.35&&G.d<=o.s+o.l)h=CH;else if(o.rl&&G.d>o.s-o.rl&&G.d<o.s)h=CH*(1-(o.s-G.d)/o.rl);
