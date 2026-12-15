@@ -1,0 +1,46 @@
+PEGA O BECO! - COMO COLOCAR NO AR DE GRACA
+
+1) PUBLICAR NO ITCH.IO
+- Crie uma conta em itch.io e escolha criar um novo projeto.
+- Em "Kind of project", escolha HTML.
+- Envie o arquivo pega-o-beco.zip do jeito que esta, sem extrair.
+- Marque "This file will be played in the browser".
+- Marque a opcao de tela cheia e a de compativel com celular.
+- Coloque uma capa e mude a visibilidade para publica.
+
+2) ATUALIZAR SEM REENVIAR (GitHub Pages)
+- Crie uma conta no github.com e um repositorio publico, por exemplo: pega-o-beco
+- Envie index.html e three.min.js para ele (Add file > Upload files).
+- Em Settings > Pages, escolha "Deploy from a branch", branch main, pasta / (root).
+- O link fica assim: https://SEU-USUARIO.github.io/pega-o-beco/
+- Dali em diante, trocar o index.html no repositorio atualiza o jogo para
+  todo mundo, no mesmo link. Pode levar alguns minutos.
+
+PAINEL ADM
+- No menu, toque 5 vezes seguidas no titulo do jogo e digite a senha.
+- Ele mexe so no aparelho de quem abriu. Nao altera o jogo dos outros.
+
+3) RANKING IGUAL PARA TODO MUNDO (opcional)
+Sem esta parte, o ranking funciona, mas cada pessoa ve so o do proprio aparelho.
+- Crie um projeto no supabase.com.
+- Abra o SQL Editor, cole o texto abaixo e rode:
+
+create table public.ranking (
+  id bigint generated always as identity primary key,
+  nome text not null check (char_length(nome) between 1 and 12),
+  segundos numeric(7,1) not null check (segundos between 5 and 36000),
+  criado timestamptz not null default now()
+);
+alter table public.ranking enable row level security;
+create policy "todos leem" on public.ranking for select to anon using (true);
+create policy "todos enviam" on public.ranking for insert to anon with check (true);
+grant select on public.ranking to anon;
+grant insert (nome, segundos) on public.ranking to anon;
+create index on public.ranking (segundos desc);
+
+- Nas configuracoes do projeto, copie a URL e a chave publica (anon).
+- No index.html, procure por "const ONLINE" e preencha url e chave.
+- NUNCA use a chave "service_role" no jogo: ela da acesso total ao banco.
+
+Aviso: quem entende de programacao consegue enviar um recorde falso.
+Voce pode apagar linhas estranhas na tabela, pelo painel do Supabase.
