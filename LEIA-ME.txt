@@ -44,3 +44,16 @@ create index on public.ranking (segundos desc);
 
 Aviso: quem entende de programacao consegue enviar um recorde falso.
 Voce pode apagar linhas estranhas na tabela, pelo painel do Supabase.
+
+4) CODIGOS PROMOCIONAIS
+- No menu Codigos, entre na sua conta para resgatar. Cada codigo vale uma
+  vez por conta. BECO100 da 100 moedas.
+- A conta administradora ve o Painel de codigos na mesma tela. Escolha um
+  codigo de 4 a 24 caracteres (letras, numeros, hifen ou _) e informe o
+  premio em moedas, pranchas ou ambos. Depois de criar, compartilhe o codigo.
+- Para instalar em outro projeto Supabase, rode o arquivo em
+  supabase/migrations no SQL Editor. Em Authentication > Users, copie o UID
+  da conta administradora e rode:
+
+insert into beco_promocoes.administradores (usuario)
+values ('COLE_O_UID_DA_CONTA') on conflict do nothing;

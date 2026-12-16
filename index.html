@@ -73,6 +73,13 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 #xe{color:#c0392b;font-weight:700;min-height:1.2em;margin:8px 0 0}#x1p{margin-top:10px}#x1p>p{font-weight:800;font-size:20px}
 #x1h{margin-top:10px;display:grid;gap:4px;width:170px}#x1h div{background:var(--creme);border-radius:10px;padding:3px 10px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px}#x1h div.eu{background:#ffe7a8}#cf label{font-weight:700;text-align:left}#ce{color:#c0392b;font-weight:700;min-height:1.2em;margin:0}#af input,#cf input{font:600 18px "Baloo 2",system-ui,sans-serif;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}#ae{min-height:1.3em;color:#b23220}
 @media(max-height:560px){h1{margin-top:4px;font-size:44px}#menu .b button:not(.p){min-height:40px;padding:8px 12px}}
+#codigos form{display:grid;gap:8px;margin-top:14px}
+#codigos label{font-weight:800;text-align:left}
+#codigos input{width:100%;min-height:46px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;font:600 18px "Baloo 2",system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+#codigos .premios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#codigos .premios label{display:grid;gap:4px;min-width:0}
+#codigos h3{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+#codigos p[role=status]{margin:0;font-weight:800}
 </style></head><body>
 <canvas id="c" aria-label="Jogo Pega o Beco!"></canvas>
 <div id="hud" hidden><div class="l"><div class="n" id="pts">0</div><div class="n" id="mu">x1</div><div class="n"><span class="m"></span><span id="moe">0</span></div><div class="n" id="nt" aria-label="Tempo sem moeda"></div>
@@ -80,7 +87,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <button id="bpr" aria-label="Usar prancha"><svg width="38" height="16" viewBox="0 0 38 16"><rect x="1" y="3" width="36" height="10" rx="5" fill="#f2543d"/><rect x="4" y="7" width="30" height="2.4" fill="#ffc53a"/></svg><span id="npr">0</span><small>2 toques</small></button></div>
 <div id="msg" role="status"></div>
 <section class="t" id="menu"><h1>Pega o Beco!</h1>
-<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
+<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bcp">Códigos</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
 <section class="t f" id="pausa" hidden><div><h2>Pausado</h2><p>Deslize o dedo ou use as setas: lados para trocar de pista, cima para pular, baixo para deslizar. Toque duas vezes (ou aperte E) para subir na prancha.</p><div class="ms" id="pm"></div><div class="g"><button class="p" id="bc">Continuar</button><button id="bm">Sair para o menu</button></div></div></section>
 <section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><div id="x1p" hidden></div><form id="rn" hidden><label for="ni" id="rt"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
 <section class="t f" id="rank" hidden><div><h2>Ranking no coin</h2><p id="rs"></p><ol id="rl"></ol><div class="g"><button id="rv">Voltar</button></div></div></section>
@@ -91,6 +98,30 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <form id="cf"><p>Crie uma conta para salvar seu progresso e continuar em outro aparelho. O seu nick fica só seu no ranking.</p><label for="cn">Nick</label><input id="cn" maxlength="12" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="3 a 12 letras, números ou _"><label for="cs">Senha</label><input id="cs" type="password" maxlength="72" autocomplete="current-password" placeholder="pelo menos 6 caracteres"><p id="ce" role="alert"></p><div class="g"><button class="p" id="ce1">Entrar</button><button type="button" id="cc">Criar conta</button></div><p><small>Guarde a sua senha: sem e-mail, não dá para recuperar pelo jogo.</small></p></form>
 <div id="cl" hidden><p id="ci"></p><div class="g"><button id="cx">Sair da conta</button></div></div>
 <div class="g"><button id="cv">Voltar</button></div></div></section>
+<section class="t f" id="codigos" hidden><div>
+<h2>Códigos</h2>
+<div id="cpLogin" hidden><p>Entre na sua conta para resgatar códigos.</p><div class="g"><button class="p" id="cpConta">Entrar numa conta</button></div></div>
+<form id="cpResgate" hidden>
+<label for="cpCodigo">Código promocional</label>
+<input id="cpCodigo" required minlength="4" maxlength="24" pattern="[A-Za-z0-9_\-]{4,24}" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<button class="p" id="cpResgatar">Resgatar</button>
+<p id="cpResposta" role="status"></p>
+</form>
+<div id="cpAdmin" hidden>
+<h3>Painel de códigos</h3>
+<form id="cpCriacao">
+<label for="cpNovo">Novo código</label>
+<input id="cpNovo" required minlength="4" maxlength="24" pattern="[A-Za-z0-9_\-]{4,24}" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<div class="premios">
+<label for="cpMoedas">Moedas<input id="cpMoedas" type="number" min="0" max="100000" value="0" required></label>
+<label for="cpPranchas">Pranchas<input id="cpPranchas" type="number" min="0" max="1000" value="0" required></label>
+</div>
+<button id="cpCriar">Criar código</button>
+<p id="cpCriado" role="status"></p>
+</form>
+</div>
+<div class="g"><button id="cpVoltar">Voltar</button></div>
+</div></section>
 <section class="t f" id="x1" hidden><div><h2>Corrida x1</h2>
 <div id="xa"><p>Corra na mesma pista que seus amigos, de 2 a 4 jogadores. Ganha quem for mais longe.</p><div class="g"><button class="p" id="xc">Criar sala</button></div><form id="xf"><label for="xk">Tem um código? Entre na sala:</label><span><input id="xk" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: K7PX"><button>Entrar</button></span></form></div>
 <div id="xo" hidden><p>Entre numa conta para jogar x1. É o seu nick que aparece para os outros.</p><div class="g"><button class="p" id="xir">Entrar numa conta</button></div></div>
@@ -576,7 +607,7 @@ function desenha(dt){const men=G.e=='menu',D=men?G.t*3:G.d,t=G.t;if(men)des=t*3;
  UC.value=men?0:Math.sin(D/150)*.0016+Math.sin(D/61)*.0004;cam.position.copy(cp);G.cv=(G.cv||0)+((men?0:G.vx||0)-(G.cv||0))*(1-Math.exp(-10*dt));cam.position.y+=men?0:G.sq*.35;if(G.e=='cai'&&!calm)cam.position.x+=Math.sin(G.tf*60)*.12*Math.max(0,.4-G.tf)*2;cam.lookAt(cl2);if(!calm&&!men)cam.rotateZ(-G.cv*.0016);ren.render(sc,cam)}
 let hp='',hm=-1,hmu='',hpr=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;const pr=G.treino||G.pw.prancha>0||sv.pr<1?'':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.t);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
 /* ---------- telas ---------- */
-function tela2(n){for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
+function tela2(n){for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
 function menu(){limpa();dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
 const CUSTO=50,custo=()=>CUSTO*2**(G.nrev|0);
 function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(nr)sv.rec=Math.floor(G.pts);if(lim)sv.moedas+=G.m-(G.pago||0);G.pago=G.m;salva();const nm=Math.floor((G.ncd??G.t)*10)/10,vale=lim&&!G.reviveu&&nm>=5;G.nm=nm;$('rn').hidden=!(vale&&entra(nm));$('rt').textContent=`Você ficou ${tempo(nm)} sem pegar moeda. Entre no ranking:`;$('ni').value=cta?cta.n:sv.nick;$('ni').readOnly=!!cta;
@@ -595,8 +626,24 @@ let cta=null;try{cta=JSON.parse(localStorage.getItem(KC)||'null')}catch(e){}
 const guardaConta=()=>{try{cta?localStorage.setItem(KC,JSON.stringify(cta)):localStorage.removeItem(KC)}catch(e){}};
 async function auth(p,body){const r=await fetch(BASE+'/auth/v1'+p,{method:'POST',headers:{apikey:ONLINE.chave,'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.msg||j.error_description||j.message||r.status),{cod:j.error_code||j.error||'',st:r.status});return j}
 const sessao=j=>{cta={...cta,a:j.access_token,r:j.refresh_token,x:Date.now()/1000+(j.expires_in||3600)-60,id:j.user.id};guardaConta()};
-async function token(){if(!cta)return null;if(Date.now()/1000>cta.x){try{sessao(await auth('/token?grant_type=refresh_token',{refresh_token:cta.r}))}catch(e){if(e.st>=400&&e.st<500){cta=null;guardaConta();contaUI()}return null}}return cta.a}
-const api=async(tab,q,o={})=>{const tk=await token(),c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(BASE+'/rest/v1/'+tab+q,{...o,signal:c.signal,headers:{apikey:ONLINE.chave,...(tk?{Authorization:'Bearer '+tk}:ONLINE.chave.startsWith('eyJ')?{Authorization:'Bearer '+ONLINE.chave}:{}),'Content-Type':'application/json',...o.headers}});if(!r.ok)throw Object.assign(Error(r.status),{st:r.status});return r}finally{clearTimeout(t)}};
+let renovacao;
+async function token(){
+ const conta=cta;
+ if(!conta)return null;
+ if(Date.now()/1000<=conta.x)return conta.a;
+ if(renovacao?.conta===conta)return renovacao.promessa;
+ const promessa=auth('/token?grant_type=refresh_token',{refresh_token:conta.r}).then(j=>{
+  if(cta!==conta)return null;
+  sessao(j);
+  return cta.a;
+ }).catch(e=>{
+  if(cta===conta&&e.st>=400&&e.st<500){cta=null;guardaConta();contaUI()}
+  return null;
+ }).finally(()=>{if(renovacao?.conta===conta)renovacao=null});
+ renovacao={conta,promessa};
+ return promessa;
+}
+const api=async(tab,q,o={},id)=>{const tk=await token();if(id&&(!tk||cta?.id!==id))throw Error('sessao');const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(BASE+'/rest/v1/'+tab+q,{...o,signal:c.signal,headers:{apikey:ONLINE.chave,...(tk?{Authorization:'Bearer '+tk}:ONLINE.chave.startsWith('eyJ')?{Authorization:'Bearer '+ONLINE.chave}:{}),'Content-Type':'application/json',...o.headers}});if(!r.ok)throw Object.assign(Error(r.status),{st:r.status});return r}finally{clearTimeout(t)}};
 const rede=(q,o={})=>api('ranking',q,o);
 const dados=()=>{const d={...sv};delete d.som;return d};
 let tSobe=0;const sobe=(fica)=>{clearTimeout(tSobe);if(!cta||!temNet())return;const corpo=JSON.stringify({dados:dados(),atualizado:new Date().toISOString()});
@@ -693,7 +740,99 @@ const lista=(l,eu)=>{$('rl').replaceChildren(...l.map((p,i)=>{const li=document.
 async function ranking(eu){tela2('rank');lista(melhor(sv.rankT),eu);const vazio='Ninguém ainda. Fique 5 segundos ou mais sem pegar moeda!';
  if(!temNet()){$('rs').textContent=sv.rankT.length?'Quem ficou mais tempo sem pegar moeda neste aparelho.':vazio;return}
  $('rs').textContent='Buscando o ranking…';try{const r=await(await rede('?select=n:nome,m:segundos&order=segundos.desc&limit=300')).json(),l=melhor(r).slice(0,20);lista(l,eu);$('rs').textContent=l.length?'Os 20 do mundo que ficaram mais tempo sem pegar moeda.':vazio}catch(e){$('rs').textContent='Sem conexão com o ranking. Mostrando só este aparelho.'}}
-$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();puxa();
+$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();const progressoInicial=puxa();
+/* ---------- códigos promocionais ---------- */
+const codigoRpc=async(id,nome,corpo={})=>(await api('rpc/'+nome,'',{method:'POST',body:JSON.stringify(corpo)},id)).json();
+const codigoNormalizado=id=>$(id).value.trim().toUpperCase();
+const mensagensCodigo={
+ invalido:'Confira o código e tente de novo.',
+ ja_resgatado:'Você já resgatou esse código nesta conta.',
+ sem_conta:'Entre na sua conta para resgatar.',
+ sem_permissao:'Sua conta não tem permissão para criar códigos.',
+ ja_existe:'Esse código já existe.'
+};
+const falhaCodigo='Não foi possível conectar ao serviço de códigos. Tente de novo.';
+function aplicaPremios(id,estado){
+ if(cta?.id!==id||trava)return;
+ // Cada versão do progresso guarda o total que já incorporou do histórico de resgates.
+ const aplicados=sv.premiosCodigos||{},anterior=aplicados[id]||{moedas:0,pranchas:0};
+ const {moedas,pranchas}=estado;
+ if(moedas<anterior.moedas||pranchas<anterior.pranchas)return;
+ if(moedas===anterior.moedas&&pranchas===anterior.pranchas)return;
+ sv.moedas+=moedas-anterior.moedas;
+ sv.pr+=pranchas-anterior.pranchas;
+ sv.premiosCodigos={...aplicados,[id]:{moedas,pranchas}};
+ salva();
+}
+async function atualizaCodigos(){
+ const id=cta?.id;
+ if(!id)return;
+ await progressoInicial;
+ if(cta?.id!==id||trava)return;
+ const estado=await codigoRpc(id,'beco_codigos_estado');
+ aplicaPremios(id,estado);
+ if(cta?.id===id)return estado;
+}
+const premiosInicio=atualizaCodigos().then(estado=>{if(estado&&!$('menu').hidden&&G.e==='menu')menu()}).catch(()=>{});
+$('bcp').hidden=!temNet();
+$('bcp').onclick=async()=>{
+ const id=cta?.id;
+ tela2('codigos');
+ $('cpLogin').hidden=!!id;
+ $('cpResgate').hidden=!id;
+ $('cpAdmin').hidden=true;
+ $('cpResposta').textContent='';
+ $('cpCriado').textContent='';
+ if(!id){$('cpConta').focus();return}
+ $('cpCodigo').focus();
+ try{
+  const estado=await atualizaCodigos();
+  if(!$('codigos').hidden&&cta?.id===id)$('cpAdmin').hidden=!estado?.admin;
+ }catch(e){}
+};
+$('cpConta').onclick=()=>$('bco').click();
+$('cpVoltar').onclick=()=>menu();
+$('cpResgate').onsubmit=async e=>{
+ e.preventDefault();
+ const id=cta?.id,botao=$('cpResgatar'),resposta=$('cpResposta');
+ if(!id||botao.disabled)return;
+ const codigo=codigoNormalizado('cpCodigo');
+ botao.disabled=true;
+ resposta.textContent='Resgatando…';
+ try{
+  await premiosInicio;
+  if(cta?.id!==id||trava)return;
+  const dados=await codigoRpc(id,'beco_codigo_resgatar',{p_codigo:codigo});
+  if(cta?.id!==id)return;
+  if(dados.status==='resgatado'||dados.status==='ja_resgatado')aplicaPremios(id,dados);
+  if(dados.status==='resgatado'){
+   const premios=[];
+   if(dados.premio_moedas)premios.push(fmt(dados.premio_moedas)+' moedas');
+   if(dados.premio_pranchas)premios.push(fmt(dados.premio_pranchas)+(dados.premio_pranchas===1?' prancha':' pranchas'));
+   resposta.textContent='Você ganhou '+premios.join(' e ')+'!';
+   $('cpResgate').reset();
+  }else resposta.textContent=mensagensCodigo[dados.status]||falhaCodigo;
+ }catch(e){if(cta?.id===id)resposta.textContent=falhaCodigo}
+ finally{botao.disabled=false}
+};
+$('cpCriacao').onsubmit=async e=>{
+ e.preventDefault();
+ const id=cta?.id,botao=$('cpCriar'),resposta=$('cpCriado');
+ if(!id||botao.disabled)return;
+ const codigo=codigoNormalizado('cpNovo'),moedas=$('cpMoedas').valueAsNumber,pranchas=$('cpPranchas').valueAsNumber;
+ if(!moedas&&!pranchas){resposta.textContent='Escolha pelo menos uma moeda ou uma prancha.';return}
+ botao.disabled=true;
+ resposta.textContent='Criando…';
+ try{
+  const status=await codigoRpc(id,'beco_codigo_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas});
+  if(cta?.id!==id)return;
+  if(status==='criado'){
+   resposta.textContent='Código '+codigo+' criado. Já pode compartilhar!';
+   $('cpCriacao').reset();
+  }else resposta.textContent=mensagensCodigo[status]||falhaCodigo;
+ }catch(e){if(cta?.id===id)resposta.textContent=falhaCodigo}
+ finally{botao.disabled=false}
+};
 $('bx1').hidden=!temNet();$('bx1').onclick=()=>{$('xe').textContent='';tela2('x1');xTela()};$('xir').onclick=()=>{contaUI();tela2('conta')};
 $('xv').onclick=()=>{xSai();menu()};$('xc').onclick=()=>{const c=xCodigo();X.criou=c;xEntra(c)};
 $('xf').onsubmit=e=>{e.preventDefault();const c=$('xk').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=4){$('xe').textContent='O código tem 4 letras ou números.';return}$('xk').blur();xEntra(c)};
