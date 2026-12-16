@@ -129,7 +129,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <div class="g"><button id="cpVoltar">Voltar</button></div>
 </div></section>
 <section class="t f" id="x1" hidden><div><h2>Corrida x1</h2>
-<div id="xa"><p>Corra na mesma pista que seus amigos, de 2 a 4 jogadores. Ganha quem for mais longe.</p><div class="g"><button class="p" id="xc">Criar sala</button></div><form id="xf"><label for="xk">Tem um código? Entre na sala:</label><span><input id="xk" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: K7PX"><button>Entrar</button></span></form></div>
+<div id="xa"><p>Corra na mesma pista que seus amigos, de 2 a 10 jogadores. Ganha quem for mais longe.</p><div class="g"><button class="p" id="xc">Criar sala</button></div><form id="xf"><label for="xk">Tem um código? Entre na sala:</label><span><input id="xk" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: K7PX"><button>Entrar</button></span></form></div>
 <div id="xo" hidden><p>Entre numa conta para jogar x1. É o seu nick que aparece para os outros.</p><div class="g"><button class="p" id="xir">Entrar numa conta</button></div></div>
 <div id="xb" hidden><p>Código da sala</p><div id="xcod"></div><p><small>Mande esse código para os amigos.</small></p><ol class="xl" id="xl"></ol><p id="xmd"></p><p id="xs"></p><div class="g"><button id="xm" hidden></button><button class="p" id="xg" hidden>Começar corrida</button></div></div>
 <p id="xe" role="alert"></p><div class="g"><button id="xv">Sair</button></div></div></section>
@@ -783,7 +783,7 @@ function xLista(){if(!X.sala)return;$('xcod').textContent=X.sala;const o=xOrdem(
  $('xl').replaceChildren(...o.map((p,i)=>{const li=document.createElement('li');if(p.n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span');a.textContent=limpo(p.n)+(i==0?' (dono)':'');b.textContent=X.pronto.has(p.n)?'na sala':'correndo';li.append(a,b);if(d&&p.n!=me){const r=document.createElement('button');r.textContent='Remover';r.onclick=()=>xExpulsa(p.n);li.append(r)}return li}));
  $('xm').hidden=!d;$('xm').textContent='Modo: '+(X.modo=='nocoin'?'No coin':'Normal')+' (trocar)';$('xmd').textContent=X.modo=='nocoin'?'Modo No coin: pegou moeda, perdeu! Sem itens na pista.':'Modo normal: ganha quem for mais longe.';
  const prontos=o.filter(p=>X.pronto.has(p.n)).length;$('xg').hidden=!d;$('xg').disabled=prontos<2;
- $('xs').textContent=o.length<2?'Esperando alguém entrar com o código…':!d?'Esperando o dono da sala começar…':prontos<2?'Esperando os outros voltarem para a sala…':`${Math.min(4,prontos)} jogadores prontos. Pode começar!`}
+ $('xs').textContent=o.length<2?'Esperando alguém entrar com o código…':!d?'Esperando o dono da sala começar…':prontos<2?'Esperando os outros voltarem para a sala…':`${Math.min(10,prontos)} jogadores prontos. Pode começar!`}
 function xEntra(cod){xSai();X.sala=cod;X.t0=Date.now();$('xe').textContent='Entrando na sala…';xTela();
  const ws=new WebSocket(BASE.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(ONLINE.chave)+'&vsn=1.0.0');X.ws=ws;
  ws.onopen=()=>{X.ref=0;xEnvia('phx_join',{config:{broadcast:{self:false},presence:{key:eu1()},private:false}});X.hb=setInterval(()=>xEnvia('heartbeat',{},'phoenix'),25000)};
@@ -791,7 +791,7 @@ function xEntra(cod){xSai();X.sala=cod;X.t0=Date.now();$('xe').textContent='Entr
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.topic!==xTop()||X.ws!==ws)return;const P=m.payload||{};
   if(m.event=='phx_reply'&&m.ref=='1'){if(P.status!='ok'){$('xe').textContent='Não deu para entrar na sala.';xSai();xTela();return}
    xEnvia('presence',{type:'presence',event:'track',payload:{n:eu1(),sk:sv.sk|0,t:X.t0}});X.pronto.add(eu1());xBc('pronto',{n:eu1()});
-   setTimeout(()=>{if(X.ws!==ws)return;const n=Object.keys(X.pres).length;if(n>4){xSai();$('xe').textContent='Essa sala já está cheia (4 jogadores).';xTela()}else if(n<2&&X.criou!==cod){xSai();$('xe').textContent='Não achei ninguém nessa sala. Confira o código.';xTela()}else{$('xe').textContent='';xLista()}},1800);return}
+   setTimeout(()=>{if(X.ws!==ws)return;const n=Object.keys(X.pres).length;if(n>10){xSai();$('xe').textContent='Essa sala já está cheia (10 jogadores).';xTela()}else if(n<2&&X.criou!==cod){xSai();$('xe').textContent='Não achei ninguém nessa sala. Confira o código.';xTela()}else{$('xe').textContent='';xLista()}},1800);return}
   if(m.event=='presence_state'||m.event=='presence_diff'){const J=m.event=='presence_state'?P:P.joins||{},L=m.event=='presence_diff'?P.leaves||{}:{};
    for(const k in L){delete X.pres[k];X.pronto.delete(k);if(X.jog[k]&&!X.jog[k].fim)X.jog[k].saiu=true}
    let novo=false;for(const k in J){const mt=(J[k].metas||[])[0];if(mt&&mt.n){if(!X.pres[k])novo=true;X.pres[k]={n:limpo(mt.n),sk:mt.sk|0,t:+mt.t||0}}}
@@ -801,7 +801,7 @@ function xEntra(cod){xSai();X.sala=cod;X.t0=Date.now();$('xe').textContent='Entr
   if(ev=='pronto'&&n){X.pronto.add(n);xLista()}
   else if(ev=='modo'&&doDono){X.modo=d.m=='nocoin'?'nocoin':'normal';xLista()}
   else if(ev=='expulsa'&&doDono&&n==eu1()){const sala=X.sala;xSai();if(G.x1&&G.e!='menu'){menu()}tela2('x1');xTela();$('xe').textContent='O dono da sala '+sala+' te removeu.'}
-  else if(ev=='inicio'&&Array.isArray(d.ids)){const ids=d.ids.map(limpo).slice(0,4);ids.forEach(i=>X.pronto.delete(i));if(ids.includes(eu1())&&!$('x1').hidden&&!X.emJogo){X.modo=d.modo=='nocoin'?'nocoin':'normal';xCorre(d.seed|0,ids)}else xLista()}
+  else if(ev=='inicio'&&Array.isArray(d.ids)){const ids=d.ids.map(limpo).slice(0,10);ids.forEach(i=>X.pronto.delete(i));if(ids.includes(eu1())&&!$('x1').hidden&&!X.emJogo){X.modo=d.modo=='nocoin'?'nocoin':'normal';xCorre(d.seed|0,ids)}else xLista()}
   else if(ev=='pos'&&X.jog[n]&&!X.jog[n].fim){const j=X.jog[n];j.d=+d.d||0;j.x=cl(+d.x||0,-5,5);j.y=cl(+d.y||0,0,12);j.r=!!d.r;j.v=cl(+d.v||0,0,60);j.ts=performance.now()}
   else if(ev=='fim'&&X.jog[n]){const j=X.jog[n];j.fim=true;j.dF=+d.d||j.d;xPlacar()}};
  X.iv=setInterval(xTick,250)}
@@ -821,13 +821,13 @@ function xDesenha(dt){if(!G.x1)return;
  if(G.e=='esp'){const F=X.fant[X.esp],j=X.jog[X.esp];if(!F||!j||j.fim||j.saiu){xAssiste(0);if(G.e!='esp')return}else{
   G.d=F.d;G.x=F.x;G.y=F.y;G.v=j.v||G.v;while(G.ger<G.d+155)gera();G.obs=G.obs.filter(o=>{if(o.s+o.l-G.d<-9){larga(o.m);if(o.r)larga(o.r);return false}return true});G.moe=G.moe.filter(m=>m.s-G.d>-4);
   G.itens=G.itens.filter(i=>{if(i.s-G.d<-5){PW[i.k].m.visible=false;return false}return true});capi.visible=false;somb.visible=false;siri.visible=false;$('xed').textContent=fmt(j.d)+' m'}}const now=performance.now(),k=Math.min(1,dt*10);
- for(const n in X.fant){const F=X.fant[n],j=X.jog[n];if(!j)continue;const td=j.d+(j.fim?0:Math.min(.6,(now-j.ts)/1000)*j.v);F.d=Math.abs(td-F.d)>30?td:F.d+(td-F.d)*k;F.x+=(j.x-F.x)*k;F.y+=(j.y-F.y)*k;
+ for(const n in X.fant){const F=X.fant[n],j=X.jog[n];if(!j)continue;const td=j.d+(j.fim?0:Math.min(1,(now-j.ts)/1000)*j.v);F.d=Math.abs(td-F.d)>30?td:F.d+(td-F.d)*k;F.x+=(j.x-F.x)*k;F.y+=(j.y-F.y)*k;
   const z=-(F.d-G.d);F.g.visible=!j.fim&&!j.saiu&&z<7&&z>-230;if(G.e=='esp'&&n==X.esp){F.g.position.set(F.x,F.y,0);F.gi.scale.y+=((j.r?.55:1)-F.gi.scale.y)*k;continue}F.g.position.set(F.x,F.y,z);F.gi.scale.y+=((j.r?.55:1)-F.gi.scale.y)*k;F.gi.rotation.x=Math.sin(now/95+n.length)*.05}}
 const xDist=n=>{const j=X.jog[n];return n==eu1()?(j&&j.fim?j.dF:G.d):j?(j.fim?j.dF:j.d):0};
 function xTick(){if(!X.sala||!G.x1||!X.emJogo)return;const me=eu1(),j=X.jog[me];
- if(G.e=='corre'&&j){xBc('pos',{n:me,d:Math.round(G.d*10)/10,x:Math.round(G.x*100)/100,y:Math.round(G.y*100)/100,r:G.rol>0,v:Math.round(G.v)});j.d=G.d}
+ X.k=(X.k||0)+1;const cada=X.ids.length>7?3:X.ids.length>4?2:1;if(G.e=='corre'&&j&&X.k%cada==0){xBc('pos',{n:me,d:Math.round(G.d*10)/10,x:Math.round(G.x*100)/100,y:Math.round(G.y*100)/100,r:G.rol>0,v:Math.round(G.v)});j.d=G.d}
  if(G.e=='esp'){const j=X.jog[X.esp];if(j)$('xed').textContent=fmt(j.d)+' m'}
- if(G.e=='corre'||G.e=='pausa'||G.e=='conta'||G.e=='cai'){const ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a));$('x1h').replaceChildren(...ls.map((n,i)=>{const dv=document.createElement('div');if(n==me)dv.className='eu';const a=document.createElement('span'),b=document.createElement('span');a.textContent=`${i+1}º ${n==me?'Você':n}`;const jj=X.jog[n];b.textContent=jj&&jj.saiu?'saiu':jj&&jj.fim?'caiu':fmt(xDist(n))+' m';dv.append(a,b);return dv}))}
+ if(G.e=='corre'||G.e=='pausa'||G.e=='conta'||G.e=='cai'){const ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a));$('x1h').replaceChildren(...ls.map((n,i)=>[n,i]).filter(([n,i])=>i<5||n==me).map(([n,i])=>{const dv=document.createElement('div');if(n==me)dv.className='eu';const a=document.createElement('span'),b=document.createElement('span');a.textContent=`${i+1}º ${n==me?'Você':n}`;const jj=X.jog[n];b.textContent=jj&&jj.saiu?'saiu':jj&&jj.fim?'caiu':fmt(xDist(n))+' m';dv.append(a,b);return dv}))}
  if(G.e=='fim')xPlacar()}
 /* espectador: depois de perder, a câmera segue quem ainda está correndo (a pista é a mesma, então dá para mostrar tudo) */
 const xVivos=()=>X.ids.filter(n=>n!=eu1()&&X.jog[n]&&!X.jog[n].fim&&!X.jog[n].saiu&&X.fant[n]);
@@ -962,7 +962,7 @@ $('cpCriacao').onsubmit=async e=>{
 $('bx1').hidden=!temNet();$('bx1').onclick=()=>{$('xe').textContent='';tela2('x1');xTela()};$('xir').onclick=()=>{contaUI();tela2('conta')};
 $('xv').onclick=()=>{xSai();menu()};$('xc').onclick=()=>{const c=xCodigo();X.criou=c;xEntra(c)};
 $('xf').onsubmit=e=>{e.preventDefault();const c=$('xk').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=4){$('xe').textContent='O código tem 4 letras ou números.';return}$('xk').blur();xEntra(c)};
-$('xg').onclick=()=>{if(!xDono())return;const ids=xOrdem().map(p=>p.n).filter(n=>X.pronto.has(n)).slice(0,4);if(ids.length<2)return;const seed=Math.random()*2**31|0;ids.forEach(i=>X.pronto.delete(i));xBc('inicio',{seed,ids,modo:X.modo});xCorre(seed,ids)};
+$('xg').onclick=()=>{if(!xDono())return;const ids=xOrdem().map(p=>p.n).filter(n=>X.pronto.has(n)).slice(0,10);if(ids.length<2)return;const seed=Math.random()*2**31|0;ids.forEach(i=>X.pronto.delete(i));xBc('inicio',{seed,ids,modo:X.modo});xCorre(seed,ids)};
 $('xm').onclick=()=>{if(!xDono())return;X.modo=X.modo=='nocoin'?'normal':'nocoin';xBc('modo',{m:X.modo,por:eu1()});xLista()};
 $('xnx').onclick=()=>xAssiste(1);$('xsa').onclick=()=>{X.esp='';G.e='fim';tela2('fim');xPlacar()};$('rv').onclick=()=>menu();
 /* manda o tempo para o ranking; devolve null se o apelido for de uma conta de outra pessoa */
