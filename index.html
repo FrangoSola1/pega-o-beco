@@ -636,6 +636,87 @@ function rostoGarou(){
   linha('M-63 61 Q-19 109 39 89 M-70 66 Q-65 57 -55 61',preto,3.8);
  });
 }
+// Tinta do Garou. A textura de hachuras é feita uma vez, sem sortear
+// nada na sequência aleatória usada pela corrida.
+const quadroGarou={value:0};
+let papelGarou;
+function hachurasGarou(){
+ let s=17;
+ const acaso=()=>((s=s*16807%2147483647)/2147483647);
+ const mapa=tela(512,512,x=>{
+  x.fillStyle='#fff';x.fillRect(0,0,512,512);
+  x.lineCap='round';
+  for(let k=0;k<76;k++){
+   x.save();x.translate(30+452*acaso(),48+416*acaso());
+   x.rotate(.42+acaso()*.46);
+   for(let j=0,n=3+acaso()*4;j<n;j++){
+    const h=9+acaso()*27,y=9*acaso();
+    x.strokeStyle='rgba(34,19,11,'+(.5+.5*acaso())+')';
+    x.lineWidth=1.1+1.9*acaso();
+    x.beginPath();x.moveTo(0,y);x.quadraticCurveTo(acaso()*5-2,-h*.6,acaso()*6-3,-h);
+    x.stroke();x.translate(4+acaso()*4,0);
+   }
+   x.restore();
+  }
+ });
+ mapa.wrapS=mapa.wrapT=T.RepeatWrapping;
+ return mapa;
+}
+class TintaGarou extends T.MeshBasicMaterial{
+ onBeforeCompile(h){
+  super.onBeforeCompile(h);
+  h.uniforms.quadro=quadroGarou;
+  const borda=this.side===T.BackSide;
+  const dados='uniform float quadro; varying vec2 papel; varying vec3 normalTinta;\n';
+  h.vertexShader=dados+h.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   normalTinta=normalize(normalMatrix*normal);
+   papel=(mat3(modelViewMatrix)*position).xy;
+   vec2 ponto=papel*36.0+quadro*2.37;
+   vec2 tremor=sin(ponto.yx+sin(ponto.xy*.57));
+   mvPosition.xy+=.0024*tremor;
+   ${borda?`
+    float largura=.012+.004*tremor.x+.002*sin(ponto.y*2.3);
+    mvPosition.xy+=normalTinta.xy*largura;
+    mvPosition.z-=.006;`:''}
+   gl_Position=projectionMatrix*mvPosition;`);
+  if(!borda){
+   h.uniforms.hachuras={value:papelGarou??=hachurasGarou()};
+   h.fragmentShader=dados+'uniform sampler2D hachuras;\n'+h.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    vec3 n=normalize(normalTinta);
+    float luz=dot(n,vec3(-.42,.72,.55));
+    float sombra=1.-smoothstep(.12,.17,luz);
+    vec2 uvPapel=papel*1.17+vec2(.024,.013)*sin(quadro*2.5);
+    float risco=1.-texture2D(hachuras,uvPapel).r;
+    float grao=fract(52.982*fract(dot(floor(papel*273.+quadro),vec2(.06711,.00584))));
+    vec3 cor=diffuseColor.rgb;
+    float borda=1.-smoothstep(.18,.28,abs(n.z)+risco*.11);
+    cor*=1.-.155*sombra-.12*(1.-smoothstep(-.36,-.3,luz));
+    cor=mix(cor,vec3(.105,.077,.067),max(borda*.89,risco*(.18+.61*sombra)));
+    diffuseColor.rgb=cor+(grao-.5)*.047;`);
+  }
+ }
+}
+const nanquimGarou=new TintaGarou({color:0x211a18,side:T.BackSide});
+const corGarou=new TintaGarou({vertexColors:true});
+function desenharGarou(raiz){
+ const partes=[];
+ raiz.traverse(o=>{if(o.material===mPele)partes.push(o)});
+ for(const p of partes){
+  p.material=corGarou;
+  p.add(malha(p.geometry,nanquimGarou));
+ }
+}
+// Riscos de movimento no calcanhar, presos ao sapato.
+function riscosGarou(lado){
+ const riscos=[];
+ for(let i=0;i<3;i++){
+  const x=lado*(.11+i*.015),y=-.025+i*.049,z=.105-i*.022;
+  riscos.push(mecha([[x,y,z],[x+lado*.048,y+.003,z+.09],[x+lado*.098,y+.022,z+.18],[x+lado*(.17-i*.027),y+.074,z+.3-i*.05]],i===1?.009:.006,'#281d19'));
+ }
+ return riscos;
+}
 let materialRostoGarou;
 function vesteGarou(){
  const preto='#282326',creme='#f5dfca',pele='#efbe98',azul='#393952',branco='#fff0dc';
@@ -653,7 +734,7 @@ function vesteGarou(){
   // Mechas em camadas, com pontas voltadas para cima e um V na nuca.
   function fio(c,r,...pts){
    const g=mecha(pts.map(([x,y,z])=>[l*x,y,z]),r,c);
-   g.computeVertexNormals();cab.push(g);
+   cab.push(g);
   }
   fio('#88807e',.088,[.299,.027,.149],[.178,-.078,.227],[.084,-.148,.214],[0,-.241,.112]);
   fio('#827773',.11,[0,-.18,.168],[.19,-.085,.19],[.32,.003,.122],[.43,.089,.06]);
@@ -685,10 +766,21 @@ function vesteGarou(){
    lat([[.109,-.133],[.115,-.1],[.102,-.064],[.065,-.035],[0,-.03]],preto,0,0,-.063,0,0,0,1,1,1.68),
    lat([[0,-.158],[.106,-.158],[.116,-.148],[.116,-.13],[.109,-.126]],creme,0,0,-.063,0,0,0,1,1,1.68)
   ],creme,[.135,.14,.145,.149,.155,.162,.17,.18,.188,.194,.19,.17,.132,.082,.07]);
+  J.curvas.push(b.curvar,p.curvar);
+  if(!calm){
+   const riscos=malha(junta(riscosGarou(l)),corGarou);
+   riscos.visible=false;
+   p.ponta.add(riscos);
+   J.curvas.push(()=>{
+    riscos.visible=G.e==='corre'&&G.ch&&!G.des&&!G.pw.asa&&!G.pw.prancha&&p.raiz.rotation.x<-.08;
+    riscos.rotation.x=-p.raiz.rotation.x-p.ponta.rotation.x;
+    riscos.scale.z=.88+.075*quadroGarou.value;
+   });
+  }
   p.raiz.rotation.z=l*.094;
   J.b.push(b.raiz);J.f.push(b.ponta);J.p.push(p.raiz);J.k.push(p.ponta);
-  J.curvas.push(b.curvar,p.curvar);
  }
+ desenharGarou(q);
 }
 
 function veste(i){const L=LOOK[i],bicho=i==4,fem=i==0||i==3,S=L.c,cu=i==0||i==1||bicho;corpo.traverse(o=>o.geometry&&o.geometry.dispose());corpo.clear();capa=null;
@@ -1057,6 +1149,8 @@ function rastroFaisca(){
  }
 }
 function desenha(dt){
+ // Alterna cinco traços em 12 quadros por segundo, sem limitar a física.
+ quadroGarou.value=calm?0:Math.floor(G.t*12)%5;
  rastroFaisca();const men=G.e=='menu',D=men?G.t*3:G.d,t=G.t;if(men)des=t*3;
  for(const c of chao)c.material.map.offset.y=(D/(c===esp?c.rx:c.rx))%1;chao[2].material.map.offset.x=Math.sin(t*.4)*.05;
  clima(D);tuneis(D);
