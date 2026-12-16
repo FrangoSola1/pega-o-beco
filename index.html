@@ -566,9 +566,9 @@ function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(
 /* ---------- ranking no coin ----------
    Sem configurar nada, fica salvo no aparelho. Para ser o mesmo para todo mundo, preencha ONLINE com os dados
    do seu projeto no Supabase (o LEIA-ME explica). Essa chave é a pública ("anon"), feita para ficar no site. */
-const ONLINE={url:'',chave:''};
+const ONLINE={url:'https://arttdukyupkedhxvxurx.supabase.co',chave:'sb_publishable_hDeZtqVFt5XG-GbJrOG8DQ_y9j_HgRk'};
 const temNet=()=>!!(ONLINE.url&&ONLINE.chave),limpo=n=>String(n||'').replace(/[^\p{L}\p{N} _.-]/gu,'').trim().slice(0,12);
-const rede=(q,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);return fetch(ONLINE.url.replace(/\/$/,'')+'/rest/v1/ranking'+q,{...o,signal:c.signal,headers:{apikey:ONLINE.chave,Authorization:'Bearer '+ONLINE.chave,'Content-Type':'application/json',...o.headers}}).then(r=>{if(!r.ok)throw Error(r.status);return r}).finally(()=>clearTimeout(t))};
+const rede=(q,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);return fetch(ONLINE.url.replace(/\/$/,'')+'/rest/v1/ranking'+q,{...o,signal:c.signal,headers:{apikey:ONLINE.chave,...(ONLINE.chave.startsWith('eyJ')?{Authorization:'Bearer '+ONLINE.chave}:{}),'Content-Type':'application/json',...o.headers}}).then(r=>{if(!r.ok)throw Error(r.status);return r}).finally(()=>clearTimeout(t))};
 const tempo=s=>{s=Math.max(0,+s||0);const d=Math.floor(s*10+1e-6),m=Math.floor(d/600),q=d%600;return m?m+':'+String(Math.floor(q/10)).padStart(2,'0')+','+q%10:Math.floor(q/10)+','+q%10+' s'};
 /* um apelido aparece uma vez só no ranking, com o melhor tempo dele */
 const chave=n=>limpo(n).toLowerCase(),melhor=l=>{const b=new Map();for(const p of l){const k=chave(p.n);if(!k)continue;if(!b.has(k)||+p.m>+b.get(k).m)b.set(k,p)}return[...b.values()].sort((a,b)=>b.m-a.m)};
