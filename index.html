@@ -741,7 +741,27 @@ let ac,mast,pas=0,prox=0;
 function liga(){if(!ac){try{ac=new(window.AudioContext||webkitAudioContext)();mast=ac.createGain();mast.connect(ac.destination);prox=ac.currentTime+.1}catch(e){return}}if(ac.state!='running')ac.resume().catch(()=>{});mast.gain.value=sv.som?.5:0}
 function nota(f,d,tp='triangle',v=.2,f2=f,t=ac&&ac.currentTime){if(!ac||!sv.som)return;const o=ac.createOscillator(),g=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mast);o.start(t);o.stop(t+d)}
 const BAIXO=[[131,196],[110,165],[147,220],[98,196]],MEL=[523,0,659,784,0,659,0,587,523,0,440,0,523,0,0,0,587,0,698,880,0,698,0,659,587,0,494,0,587,0,0,0];
-function musica(){if(!ac||!sv.som||G.e!='corre')return;if(prox<ac.currentTime)prox=ac.currentTime+.05;while(prox<ac.currentTime+.15){const s=pas%16,b=BAIXO[(pas/16|0)%4];if(s%4==0)nota(b[s%8?1:0],.2,'sine',.34,b[s%8?1:0],prox);if([2,5,8,11,14].includes(s))nota(2400,.03,'square',.025,1800,prox);const m=MEL[pas%32];if(m&&(pas/64|0)%2==0)nota(m,.16,'triangle',.075,m,prox);prox+=.125;pas++}}
+/* jazz antigo do evento (composição original, feita na hora pelo navegador): baixo andando, piano nos tempos 2 e 4,
+   prato com swing e uma melodia de clarineta. Progressão em dó: C6 | A7 | D7 | G7, 16 compassos com uma "parada" no fim. */
+const hz=m=>440*Math.pow(2,(m-69)/12),JB=60/160,
+ JC=[{r:48,b:[48,52,55,46],c:[64,67,69]},{r:45,b:[45,49,52,51],c:[61,64,67]},{r:50,b:[50,54,57,44],c:[60,62,66]},{r:43,b:[43,47,50,47],c:[59,62,65]}],
+ JA=[[[0,67,1],[1,69,1],[2,72,2],[4,69,1],[5,67,1],[6,63,1],[7,64,1]],[[0,73,2],[2,76,1],[3,74,1],[4,73,2],[6,69,2]],[[0,66,1],[1,69,1],[2,72,1],[3,74,3],[6,72,1],[7,69,1]],[[0,71,2],[2,67,2],[4,65,1],[5,62,1]]],
+ JBm=[[[0,76,3],[3,75,1],[4,76,1],[5,79,3]],[[0,79,1],[1,76,1],[2,73,2],[4,69,4]],[[0,69,1],[1,71,1],[2,72,1],[3,74,1],[4,78,2],[6,76,1],[7,74,1]],[[0,77,2],[2,74,1],[3,71,1],[4,67,2],[6,72,2]]];
+let jz={c:0,t:0};
+const jt=(t0,e)=>t0+(e>>1)*JB+(e&1?JB*2/3:0);
+function jazz(){if(jz.t<ac.currentTime)jz.t=ac.currentTime+.08;
+ while(jz.t<ac.currentTime+.35){const c=jz.c%16,H=JC[c%4],nx=JC[(c+1)%4],t0=jz.t,para=c>=12;
+  /* baixo andando (na parada só marca o 1 e o 3) */
+  for(let b=0;b<4;b++){if(para&&b%2)continue;const m=b==3?nx.r+(H.b[3]<nx.r?-1:1):H.b[b];nota(hz(m),JB*.85,'triangle',.3,hz(m)*.995,t0+b*JB)}
+  /* piano: acorde curto nos tempos 2 e 4; na parada, um arpejo subindo */
+  if(!para)for(const b of[1,3])for(const m of H.c){nota(hz(m),.16,'square',.018,hz(m),t0+b*JB);nota(hz(m),.22,'triangle',.05,hz(m),t0+b*JB)}
+  else H.c.concat(H.c.map(m=>m+12)).forEach((m,i)=>nota(hz(m),.2,'triangle',.06,hz(m),jt(t0,i+1)));
+  /* bateria com escovinha: prato "tchi tchi-ka tchi" e caixa no 2 e no 4 */
+  for(let b=0;b<4;b++){nota(5200,.05,'square',.010,3800,t0+b*JB);if(b%2){nota(5200,.04,'square',.006,3800,jt(t0,b*2-1));nota(180,.09,'sawtooth',.03,70,t0+b*JB)}}
+  /* clarineta: frase A, frase B, A de novo, depois a parada */
+  if(!para){const fr=c<4||(c>=8&&c<12)?JA:JBm;for(const[e,m,l]of fr[c%4]){const d=l*JB/2*.95,f=hz(m);nota(f*.985,d,'triangle',.085,f,jt(t0,e));nota(f,d,'square',.012,f,jt(t0,e))}}
+  jz.t+=4*JB;jz.c++}}
+function musica(){if(!ac||!sv.som||G.e!='corre')return;if(typeof evOn=='function'&&evOn()){jazz();return}if(prox<ac.currentTime)prox=ac.currentTime+.05;while(prox<ac.currentTime+.15){const s=pas%16,b=BAIXO[(pas/16|0)%4];if(s%4==0)nota(b[s%8?1:0],.2,'sine',.34,b[s%8?1:0],prox);if([2,5,8,11,14].includes(s))nota(2400,.03,'square',.025,1800,prox);const m=MEL[pas%32];if(m&&(pas/64|0)%2==0)nota(m,.16,'triangle',.075,m,prox);prox+=.125;pas++}}
 /* ---------- painel ADM: vale só enquanto a página está aberta ---------- */
 const ADM={ok:false,inv:false,ima:false,dobro:false,siri:true,vel:1,ini:0},truca=()=>ADM.inv||ADM.ima||ADM.dobro||ADM.vel!=1||ADM.ini>0;
 /* ---------- jogo ---------- */
