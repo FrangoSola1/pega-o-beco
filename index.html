@@ -808,30 +808,38 @@ const moeda=(x,s,y=.65)=>{if(G.moe.length<NM)G.moe.push({x,s,y,r:y==.65||y==CH+.
    Cada trecho é um desenho das 3 pistas, em casas de 16 m (um vagão). As moedas ficam onde a corrida pede, sem pista reservada para fugir delas.
    . vazio   t bonde parado   k bonde com moedas no teto   r rampa para o bonde seguinte
    c fila longa de moedas  d fila curta  / moedas indo para a pista da direita   x barreira sorteada   s semáforo   O barreira baixa com arco de moedas   U barreira alta com moedas embaixo   A arco de moedas no vão entre dois tetos
-   < bonde vindo de frente   ! trilho por onde ele vem   $ idem, com moedas */
+   < bonde vindo de frente   ! trilho por onde ele vem   $ idem, com moedas
+   w fileira baixa de moedas (pule por cima)   v fileira alta de moedas (role por baixo)
+   Regra das moedas: dá para pegar jogando normal, mas sempre tem uma burla para não pegar nenhuma:
+   filas de até 3 moedas no chão ou no teto cabem num pulo; antes da barreira baixa, pule cedo;
+   antes do varal as moedas ficam no alto e dá para rolar cedo por baixo delas. */
 const TR=[
  [0,'.ttt...','.ccc...','....x..'],[0,'.ttt....','.cc/....','....cc..'],[0,'.cc..x.','...tt..','.tt.cc.'],[0,'.rkkk..','.ttt...','.c...cc'],[0,'.......','.cc.x..','.tt.tt.'],[0,'...cc..','.c/....','.tt.tt.'],
  [0,'.x..cc.','.ccc...','.x..tt.'],[120,'.ttttt.','.d.d.x.','.ttttt.'],[120,'.rkktt..','.tttt...','.ccc.s..'],[120,'.tttt...','.dd/....','.t..cc..'],
  [160,'.!!!<<<.','.ddd....','.tt..tt.'],[160,'.tt...cc','.!$$<<<.','...x....'],[200,'.!!!<<..','.c..cc..','.!!!<<<.'],[200,'.rkktt..','.ttttt..','.x..!!!<'],[200,'.ttt.tt.','.ddd.d..','.ttt.tt.'],
  [250,'.rkkkkk.','.ttt.tt.','.cc.s.c.'],[250,'.rkkttt.','.tttkkk.','.ttttt..'],[250,'.tttttt.','.tttttt.','.dd..x..'],[300,'.!!!<<<<','.tttt...','.dd.d...'],[300,'.ttttt..','.d......','.tt..ccc'],
  [350,'.rkAkk..','.tt.tt..','.ccc.x..'],[200,'.rkk.s...','.tttt..tt','.cc..x...'],[280,'.s.c..s.','.cc.s.x.','.tt...tt'],[350,'.x......','.tttkkk.','.rkkttt.'],[450,'.ttttttt.','.cc.x.cc.','.rkkkkkk.'],[450,'.!!!<<<..','.d.d.x.c.','.$$$<<<..'],[500,'.rkAkAk.','.ttttt..','.cc.s.c.'],
- [550,'.rtttttt.','.!!!<<<<.','.cc.x.c..'],[550,'.tttt....','.dd.d.ttt','.tt...cc.'],[600,'.ttttttt.','.ttttkkk.','.rkkkttt.'],[600,'.!!!<<<.','.c.x.cc.','.ttttt..']];
+ [550,'.rtttttt.','.!!!<<<<.','.cc.x.c..'],
+ [60,'..w..c.','..w....','..w.tt.'],[90,'.c..v..','...cv.x','.tt.v..'],[140,'.tt.w..tt','.c..w.c..','.tt.w..tt'],[180,'.rkk.v..','.ttt.v.c','.c...v.x'],
+ [220,'..w..v..','..w..v..','..w..v..'],[260,'.tt.c.tt.','.O..t..U.','.tt.c.tt.'],[300,'.!!!<<.w.','.c....w..','.tt..x.w.'],[340,'.ttw.ttt.','.c.w.c...','.ttw..tt.'],
+ [400,'.rkkkA.kk.','.tttt..tt.','.c.v...c..'],[450,'.x.w.x.v.','.c.w.c.v.','.x.w.x.v.'],[520,'.!!!<<<.','.U..w...','.tt.w.tt.'],[550,'.tttt....','.dd.d.ttt','.tt...cc.'],[600,'.ttttttt.','.ttttkkk.','.rkkkttt.'],[600,'.!!!<<<.','.c.x.cc.','.ttttt..']];
 const PASSO=16;
 function trecho(L){const s0=G.ger,n=L[0].length,tem=(c,i)=>'tkr<'.includes(c[i]||'.')&&c[i]!='r',livres=[];
  L.forEach((c,j)=>{const f=j-1;let cor=RG()*gBon.length|0,trem=null;
   for(let i=0;i<n;i++){const k=c[i],s=s0+i*PASSO,m=s+PASSO/2;
    if('tk<'.includes(k)){const ini=!tem(c,i-1);if(ini){cor=RG()*gBon.length|0;trem=k=='<'?{o:null,vai:false}:null}
     const o=obst((ini?'f':'n')+cor,f,s,c[i-1]=='r');o.cont=!ini;if(trem){o.trem=trem;if(ini)trem.o=o}
-    if(k=='k')for(let q=0;q<5;q++)moeda(f*PX,s+1.4+q*EM,CH+.65)}
-   else if(k=='c'||k=='$')for(let q=0;q<5;q++)moeda(f*PX,s+1.4+q*EM);
-   else if(k=='d')for(let q=0;q<4;q++)moeda(f*PX,s+3.2+q*EM);
-   else if(k=='A')for(let q=0;q<5;q++)moeda(f*PX,s+1.4+q*EM,CH+.65+Math.sin((q+.5)/5*PI)*1.9);
+    if(k=='k')for(let q=0;q<3;q++)moeda(f*PX,s+4.6+q*EM,CH+.65)}
+   else if(k=='c'||k=='$')for(let q=0;q<3;q++)moeda(f*PX,s+4.6+q*EM);
+   else if(k=='d')for(let q=0;q<2;q++)moeda(f*PX,s+6.3+q*EM);
+   else if(k=='w'||k=='v'){for(let q=0;q<2;q++)moeda(f*PX,s+6.3+q*EM,k=='w'?.65:1.9);if(!G['d'+k]&&f==0){G['d'+k]=1;G.dicas.push([s+6,k=='w'?'Burla: pule por cima das moedas!':'Burla: role por baixo das moedas!'])}}
+   else if(k=='A')for(let q=0;q<3;q++)moeda(f*PX,s+4.6+q*EM,CH+.65+Math.sin((q+.5)/3*PI)*2.9);
    else if(k=='/'||k=='\\')for(let q=0;q<5;q++){const t=q/4;moeda((f+(k=='/'?1:-1)*(t*t*(3-2*t)))*PX,s+1.4+q*EM)}
    else if(k=='L'||k=='H')obst(k=='L'?'baixo':'varal',f,m);
    else if(k=='s')obst('sem',f,m);
    else if(k=='x')obst(pickG(['baixo','varal','meio']),f,m);
-   else if(k=='O'){obst('baixo',f,m);for(let q=0;q<4;q++)moeda(f*PX,m-5.1+q*EM,.65+Math.sin((q+.5)/4*PI)*1.6)}
-   else if(k=='U'){obst('varal',f,m);for(let q=0;q<4;q++)moeda(f*PX,m-5.1+q*EM,.6)}
+   else if(k=='O'){obst('baixo',f,m);for(let q=0;q<2;q++)moeda(f*PX,m-6+q*EM,.65)}
+   else if(k=='U'){obst('varal',f,m);for(let q=0;q<2;q++)moeda(f*PX,m-6+q*EM,1.9)}
    else if(k=='.'&&i)livres.push([f,m])}});
  /* sempre gasta os mesmos sorteios: assim a pista é igual para todos no x1, peguem ou não os itens */
  if(s0>G.prxP&&livres.length){const[f,m]=pickG(livres),k=pickG(ITEM),r=RG();if(!G.x1nc&&!G.itens.some(i=>i.k==k)&&!(k=='asa'&&G.pw.asa>0))G.itens.push({k,x:f*PX,s:m,y:1.1});G.prxP=s0+200+r*140}
