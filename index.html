@@ -75,7 +75,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 @media(max-height:560px){h1{margin-top:4px;font-size:44px}#menu .b button:not(.p){min-height:40px;padding:8px 12px}}
 #codigos form{display:grid;gap:8px;margin-top:14px}
 #codigos label{font-weight:800;text-align:left}
-#codigos input{width:100%;min-height:46px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;font:600 18px "Baloo 2",system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+#codigos input,#codigos select{width:100%;min-height:46px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;font:600 18px "Baloo 2",system-ui,sans-serif;user-select:text;-webkit-user-select:text}
 #codigos .premios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #codigos .premios label{display:grid;gap:4px;min-width:0}
 #codigos h3{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
@@ -116,6 +116,8 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <label for="cpMoedas">Moedas<input id="cpMoedas" type="number" min="0" max="100000" value="0" required></label>
 <label for="cpPranchas">Pranchas<input id="cpPranchas" type="number" min="0" max="1000" value="0" required></label>
 </div>
+<label for="cpSkin">Skin</label>
+<select id="cpSkin"><option value="">Sem skin</option></select>
 <button id="cpCriar">Criar código</button>
 <p id="cpCriado" role="status"></p>
 </form>
@@ -744,6 +746,7 @@ $('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();$('ce').textConten
 /* ---------- códigos promocionais ---------- */
 const codigoRpc=async(id,nome,corpo={})=>(await api('rpc/'+nome,'',{method:'POST',body:JSON.stringify(corpo)},id)).json();
 const codigoNormalizado=id=>$(id).value.trim().toUpperCase();
+LOOK.forEach((skin,i)=>{if(skin.p>0)$('cpSkin').add(new Option(skin.n,i))});
 const mensagensCodigo={
  invalido:'Confira o código e tente de novo.',
  ja_resgatado:'Você já resgatou esse código nesta conta.',
@@ -756,12 +759,14 @@ function aplicaPremios(id,estado){
  if(cta?.id!==id||trava)return;
  // Cada versão do progresso guarda o total que já incorporou do histórico de resgates.
  const aplicados=sv.premiosCodigos||{},anterior=aplicados[id]||{moedas:0,pranchas:0};
- const {moedas,pranchas}=estado;
- if(moedas<anterior.moedas||pranchas<anterior.pranchas)return;
- if(moedas===anterior.moedas&&pranchas===anterior.pranchas)return;
- sv.moedas+=moedas-anterior.moedas;
- sv.pr+=pranchas-anterior.pranchas;
- sv.premiosCodigos={...aplicados,[id]:{moedas,pranchas}};
+ const {moedas,pranchas,skins=[]}=estado;
+ const novas=skins.filter(i=>LOOK[i]?.p>0&&!sv.tem.includes(i));
+ const novasMoedas=Math.max(0,moedas-anterior.moedas),novasPranchas=Math.max(0,pranchas-anterior.pranchas);
+ if(!novas.length&&!novasMoedas&&!novasPranchas)return;
+ sv.tem.push(...novas);
+ sv.moedas+=novasMoedas;
+ sv.pr+=novasPranchas;
+ sv.premiosCodigos={...aplicados,[id]:{moedas:anterior.moedas+novasMoedas,pranchas:anterior.pranchas+novasPranchas}};
  salva();
 }
 async function atualizaCodigos(){
@@ -804,12 +809,16 @@ $('cpResgate').onsubmit=async e=>{
   if(cta?.id!==id||trava)return;
   const dados=await codigoRpc(id,'beco_codigo_resgatar',{p_codigo:codigo});
   if(cta?.id!==id)return;
+  const skin=LOOK[dados.premio_skin],jaTem=sv.tem.includes(dados.premio_skin);
   if(dados.status==='resgatado'||dados.status==='ja_resgatado')aplicaPremios(id,dados);
   if(dados.status==='resgatado'){
    const premios=[];
    if(dados.premio_moedas)premios.push(fmt(dados.premio_moedas)+' moedas');
    if(dados.premio_pranchas)premios.push(fmt(dados.premio_pranchas)+(dados.premio_pranchas===1?' prancha':' pranchas'));
-   resposta.textContent='Você ganhou '+premios.join(' e ')+'!';
+   if(skin&&!jaTem)premios.push('a skin '+skin.n);
+   const ganho=premios.length?'Você ganhou '+premios.join(' e ')+'!':'';
+   const repetida=skin&&jaTem?'Você já tinha a skin '+skin.n+'.':'';
+   resposta.textContent=[ganho,repetida].filter(Boolean).join(' ');
    $('cpResgate').reset();
   }else resposta.textContent=mensagensCodigo[dados.status]||falhaCodigo;
  }catch(e){if(cta?.id===id)resposta.textContent=falhaCodigo}
@@ -820,11 +829,12 @@ $('cpCriacao').onsubmit=async e=>{
  const id=cta?.id,botao=$('cpCriar'),resposta=$('cpCriado');
  if(!id||botao.disabled)return;
  const codigo=codigoNormalizado('cpNovo'),moedas=$('cpMoedas').valueAsNumber,pranchas=$('cpPranchas').valueAsNumber;
- if(!moedas&&!pranchas){resposta.textContent='Escolha pelo menos uma moeda ou uma prancha.';return}
+ const skin=$('cpSkin').value===''?null:Number($('cpSkin').value);
+ if(!moedas&&!pranchas&&skin===null){resposta.textContent='Escolha moedas, pranchas ou uma skin.';return}
  botao.disabled=true;
  resposta.textContent='Criando…';
  try{
-  const status=await codigoRpc(id,'beco_codigo_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas});
+  const status=await codigoRpc(id,'beco_codigo_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas,p_skin:skin});
   if(cta?.id!==id)return;
   if(status==='criado'){
    resposta.textContent='Código '+codigo+' criado. Já pode compartilhar!';
