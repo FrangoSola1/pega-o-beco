@@ -116,8 +116,10 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <label for="cpMoedas">Moedas<input id="cpMoedas" type="number" min="0" max="100000" value="0" required></label>
 <label for="cpPranchas">Pranchas<input id="cpPranchas" type="number" min="0" max="1000" value="0" required></label>
 </div>
-<label for="cpSkin">Skin</label>
+<label for="cpSkin">Skin de personagem</label>
 <select id="cpSkin"><option value="">Sem skin</option></select>
+<label for="cpPranchaSkin">Skin de prancha</label>
+<select id="cpPranchaSkin"><option value="">Sem skin</option><option value="yatta">YATTA</option></select>
 <button id="cpCriar">Criar código</button>
 <p id="cpCriado" role="status"></p>
 </form>
@@ -306,7 +308,28 @@ const LOOK=[{n:'Nina',d:'Corredora do bairro, cabelão cacheado',p:0,c:'#b06f48'
  {n:'YATTA',d:'Cabelo de neve e jaqueta com faixa coral',codigo:true,c:'#ffdacb',a:'#12505b',b:'#252941',t:'#fff5e6',h:'#fffaff'}];
 const capi=new T.Group(),giro=new T.Group(),corpo=new T.Group();capi.add(giro);giro.add(corpo);sc.add(capi);
 const MEIO=.95;giro.position.y=MEIO;capi.scale.setScalar(.82);let J={};
-const prM=malha(gPr);prM.position.y=.06;prM.visible=false;capi.add(prM);
+function criaPranchaYatta(){
+ const verde='#12505b',coral='#ff493e',marfim='#fff5e6',escuro='#0b3540';
+ const pecas=[
+  bx(.69,.102,1.56,verde),bx(.56,.06,1.49,escuro,0,-.065,0),
+  bx(.732,.012,.214,coral,0,.056,0,0,.51),
+  bx(.754,.012,.036,marfim,0,.056,.19,0,.51)
+ ];
+ for(const lado of [-1,1]){
+  pecas.push(es(.345,verde,0,0,lado*.78,1,.148,.94),
+   bx(.035,.078,1.55,marfim,lado*.339,0,0),
+   bx(.05,.084,.37,coral,lado*.34,0,-lado*.18),
+   bx(.067,.063,.68,escuro,lado*.231,.047,.56),
+   bx(.029,.021,.54,marfim,lado*.231,.084,.56),
+   bx(.083,.056,.43,coral,lado*.149,.055,.853,0,-lado*.77),
+   es(.104,coral,lado*.186,-.04,.914,1,.59,1.24),
+   es(.061,marfim,lado*.186,-.04,1.018,1,.53,.35));
+ }
+ return junta(pecas);
+}
+const gYatta=criaPranchaYatta();
+const usaYatta=()=>sv.temPranchaYatta&&sv.pranchaYattaAtiva;
+const prM=malha(usaYatta()?gYatta:gPr);prM.position.y=.06;prM.visible=false;capi.add(prM);
 /* materiais com luz pintada: tecido/pele e metal */
 const luz=f=>{const x=tela(256,256,f);return new T.MeshMatcapMaterial({matcap:x,vertexColors:true})};
 const mPele=luz(x=>{let g=x.createRadialGradient(96,72,10,128,128,150);g.addColorStop(0,'#fff');g.addColorStop(.45,'#fbf3ea');g.addColorStop(.75,'#cdb9bd');g.addColorStop(1,'#8f7f9f');x.fillStyle=g;x.fillRect(0,0,256,256);x.strokeStyle='#ffe9c9';x.lineWidth=9;x.filter='blur(5px)';x.beginPath();x.arc(128,128,117,-.9,1.1);x.stroke()});
@@ -806,7 +829,9 @@ function aplicaPremios(id,estado){
  const {moedas,pranchas,skins=[]}=estado;
  const novas=skins.filter(i=>(LOOK[i]?.codigo||LOOK[i]?.p>0)&&!sv.tem.includes(i));
  const novasMoedas=Math.max(0,moedas-anterior.moedas),novasPranchas=Math.max(0,pranchas-anterior.pranchas);
- if(!novas.length&&!novasMoedas&&!novasPranchas)return;
+ const novaPrancha=estado.prancha_yatta&&!sv.temPranchaYatta;
+ if(!novas.length&&!novasMoedas&&!novasPranchas&&!novaPrancha)return;
+ if(novaPrancha)sv.temPranchaYatta=true;
  sv.tem.push(...novas);
  sv.moedas+=novasMoedas;
  sv.pr+=novasPranchas;
@@ -853,6 +878,7 @@ $('cpResgate').onsubmit=async e=>{
   if(cta?.id!==id||trava)return;
   const dados=await codigoRpc(id,'beco_codigo_resgatar',{p_codigo:codigo});
   if(cta?.id!==id)return;
+  const jaTemPrancha=sv.temPranchaYatta;
   const skin=LOOK[dados.premio_skin],jaTem=sv.tem.includes(dados.premio_skin);
   if(dados.status==='resgatado'||dados.status==='ja_resgatado')aplicaPremios(id,dados);
   if(dados.status==='resgatado'){
@@ -860,9 +886,11 @@ $('cpResgate').onsubmit=async e=>{
    if(dados.premio_moedas)premios.push(fmt(dados.premio_moedas)+' moedas');
    if(dados.premio_pranchas)premios.push(fmt(dados.premio_pranchas)+(dados.premio_pranchas===1?' prancha':' pranchas'));
    if(skin&&!jaTem)premios.push('a skin '+skin.n);
+   if(dados.premio_yatta&&!jaTemPrancha)premios.push('a skin de prancha YATTA');
+   const avisoPrancha=dados.premio_yatta?(jaTemPrancha?'Você já tinha a prancha YATTA.':'Equipe a prancha YATTA na Loja.'):'';
    const ganho=premios.length?'Você ganhou '+premios.join(' e ')+'!':'';
    const repetida=skin&&jaTem?'Você já tinha a skin '+skin.n+'.':'';
-   resposta.textContent=[ganho,repetida].filter(Boolean).join(' ');
+   resposta.textContent=[ganho,repetida,avisoPrancha].filter(Boolean).join(' ');
    $('cpResgate').reset();
   }else resposta.textContent=mensagensCodigo[dados.status]||falhaCodigo;
  }catch(e){if(cta?.id===id)resposta.textContent=falhaCodigo}
@@ -874,11 +902,12 @@ $('cpCriacao').onsubmit=async e=>{
  if(!id||botao.disabled)return;
  const codigo=codigoNormalizado('cpNovo'),moedas=$('cpMoedas').valueAsNumber,pranchas=$('cpPranchas').valueAsNumber;
  const skin=$('cpSkin').value===''?null:Number($('cpSkin').value);
- if(!moedas&&!pranchas&&skin===null){resposta.textContent='Escolha moedas, pranchas ou uma skin.';return}
+ const comYatta=$('cpPranchaSkin').value==='yatta';
+ if(!moedas&&!pranchas&&skin===null&&!comYatta){resposta.textContent='Escolha moedas, pranchas ou uma skin.';return}
  botao.disabled=true;
  resposta.textContent='Criando…';
  try{
-  const status=await codigoRpc(id,'beco_codigo_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas,p_skin:skin});
+  const status=await codigoRpc(id,comYatta?'beco_codigo_yatta':'beco_codigo_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas,p_skin:skin});
   if(cta?.id!==id)return;
   if(status==='criado'){
    resposta.textContent='Código '+codigo+' criado. Já pode compartilhar!';
@@ -903,13 +932,20 @@ function loja(){retratos();$('lm').textContent=fmt(sv.moedas);$('sk').innerHTML=
 const fotos={};function foto(k,g,bg,es=1,rx=.35,ry=.6){if(fotos[k])return fotos[k];const n=160,rt=new T.WebGLRenderTarget(n,n),s2=new T.Scene(),ca=new T.PerspectiveCamera(30,1,.1,20),bu=new Uint8Array(n*n*4),uc=UC.value,m=malha(g);UC.value=0;
  s2.add(new T.HemisphereLight('#fff3dc','#b58a80',.85));const dl=new T.DirectionalLight('#fff',.55);dl.position.set(-2,3,3);s2.add(dl,m);m.rotation.set(rx,ry,0);m.scale.setScalar(es);s2.background=new T.Color(bg);ca.position.set(0,0,3.4);ca.lookAt(0,0,0);
  ren.setRenderTarget(rt);ren.render(s2,ca);ren.readRenderTargetPixels(rt,0,0,n,n,bu);ren.setRenderTarget(null);rt.dispose();UC.value=uc;const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let y=0;y<n;y++)d.data.set(bu.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);x.putImageData(d,0,0);return fotos[k]=c.toDataURL()}
-const FOTO={prancha:[gPr,'#ffd98a',.85,.9,.5],ima:[PW.ima.g,'#f7b7a3',1.3,.2,.3],dobro:[estG,'#8fd8cf',1.2,.1,.4],boia:[PW.boia.g,'#a9d4f2',1,.3,.2],mola:[gMola,'#b5e0c0',1.3,.3,.8],asa:[gAsa,'#e2c4f2',.36,.75,.25]};
+const FOTO={yatta:[gYatta,'#ffd5bf',.81,1.15,.62],prancha:[gPr,'#ffd98a',.85,.9,.5],ima:[PW.ima.g,'#f7b7a3',1.3,.2,.3],dobro:[estG,'#8fd8cf',1.2,.1,.4],boia:[PW.boia.g,'#a9d4f2',1,.3,.2],mola:[gMola,'#b5e0c0',1.3,.3,.8],asa:[gAsa,'#e2c4f2',.36,.75,.25]};
 const fo=k=>foto(k,...FOTO[k]);
 function loja2(){$('om').textContent=fmt(sv.moedas);
- const linhas=[`<div><img src="${fo('prancha')}" alt="" width="76" height="76"><span><b>Prancha</b><small>Você tem ${sv.pr}. Toque 2 vezes na corrida: aguenta uma batida por ${PW.prancha.t} s.</small></span><button data-c="prancha" ${sv.moedas<PPR?'disabled':''}><span class="m"></span>${PPR}</button></div>`];
+ const linhas=[`<div><img src="${fo(usaYatta()?'yatta':'prancha')}" alt="" width="76" height="76"><span><b>Prancha</b><small>Você tem ${sv.pr}. Toque 2 vezes na corrida: aguenta uma batida por ${PW.prancha.t} s.</small></span><button data-c="prancha" ${sv.moedas<PPR?'disabled':''}><span class="m"></span>${PPR}</button></div>`];
+ const acao=usaYatta()?'Padrão':sv.temPranchaYatta?'Equipar':'Por código';
+ linhas.push(`<div><img src="${fo('yatta')}" alt="" width="76" height="76"><span><b>Prancha YATTA</b><small>${usaYatta()?'Skin em uso':'Skin permanente'}</small></span><button data-c="yatta" ${sv.temPranchaYatta?'':'disabled'}>${acao}</button></div>`);
  for(const k of UPG){const lv=sv.up[k]||0,max=lv>=PRECO.length;linhas.push(`<div><img src="${fo(k)}" alt="" width="76" height="76"><span><b>${PW[k].n}</b><small>Dura ${String(dur(k)).replace('.',',')} s</small><em>${PRECO.map((_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</em></span><button data-c="${k}" ${max||sv.moedas<PRECO[lv]?'disabled':''}>${max?'Máximo':`<span class="m"></span>${fmt(PRECO[lv])}`}</button></div>`)}
  $('sl').innerHTML=linhas.join('');tela2('shop')}
-$('sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;if(k=='prancha'){if(sv.moedas<PPR)return;sv.moedas-=PPR;sv.pr++}else{const lv=sv.up[k]||0,c=PRECO[lv];if(c==null||sv.moedas<c)return;sv.moedas-=c;sv.up[k]=lv+1}salva();nota(440,.35,'triangle',.22,1320);loja2()};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;
+ if(k==='yatta'){
+  if(!sv.temPranchaYatta)return;
+  sv.pranchaYattaAtiva=!sv.pranchaYattaAtiva;
+  prM.geometry=usaYatta()?gYatta:gPr;
+ }else if(k=='prancha'){if(sv.moedas<PPR)return;sv.moedas-=PPR;sv.pr++}else{const lv=sv.up[k]||0,c=PRECO[lv];if(c==null||sv.moedas<c)return;sv.moedas-=c;sv.up[k]=lv+1}salva();nota(440,.35,'triangle',.22,1320);loja2()};
 function missoes(){$('mx').textContent='Multiplicador x'+sv.mult;$('ml').innerHTML=misHTML();tela2('miss')}
 $('bo').onclick=loja2;$('bdd').onclick=desafioTela;$('dv').onclick=()=>menu();$('ov').onclick=()=>menu();$('bmi').onclick=missoes;$('mv').onclick=()=>menu();
 $('bpr').onclick=usaPrancha;
