@@ -66,18 +66,23 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 #hud #bpr{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:auto;min-height:56px;padding:0 16px;display:flex;align-items:center;gap:8px;font-size:21px;background:var(--creme)}
 #hud #bpr small{font-size:13px;line-height:1;opacity:.75}
 .a2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.a2 button{font-size:16px;padding:10px 8px;line-height:1.15}.a2 .w{grid-column:1/-1}.a2 [aria-pressed=true]{background:var(--sol);box-shadow:0 4px 0 #d98a12}
-#af,#cf{display:grid;gap:10px;margin-top:10px}#cf label{font-weight:700;text-align:left}#ce{color:#c0392b;font-weight:700;min-height:1.2em;margin:0}#af input,#cf input{font:600 18px "Baloo 2",system-ui,sans-serif;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}#ae{min-height:1.3em;color:#b23220}
+#af,#cf{display:grid;gap:10px;margin-top:10px}
+#xf{margin-top:14px;background:#fff;border-radius:16px;padding:12px;font-weight:700}#xf span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}#xf input{font:700 22px "Baloo 2",system-ui,sans-serif;min-height:48px;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;background:#fff;color:var(--ink);text-transform:uppercase;letter-spacing:4px;text-align:center;user-select:text;-webkit-user-select:text;min-width:0}
+#xcod{font:400 52px/1 Chango,"Baloo 2",sans-serif;letter-spacing:6px;color:var(--coral);margin:4px 0}
+.xl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}.xl li{background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;display:flex;justify-content:space-between;gap:10px}.xl li.eu{background:#ffe7a8}
+#xe{color:#c0392b;font-weight:700;min-height:1.2em;margin:8px 0 0}#x1p{margin-top:10px}#x1p>p{font-weight:800;font-size:20px}
+#x1h{margin-top:10px;display:grid;gap:4px;width:170px}#x1h div{background:var(--creme);border-radius:10px;padding:3px 10px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px}#x1h div.eu{background:#ffe7a8}#cf label{font-weight:700;text-align:left}#ce{color:#c0392b;font-weight:700;min-height:1.2em;margin:0}#af input,#cf input{font:600 18px "Baloo 2",system-ui,sans-serif;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}#ae{min-height:1.3em;color:#b23220}
 @media(max-height:560px){h1{margin-top:4px;font-size:44px}#menu .b button:not(.p){min-height:40px;padding:8px 12px}}
 </style></head><body>
 <canvas id="c" aria-label="Jogo Pega o Beco!"></canvas>
 <div id="hud" hidden><div class="l"><div class="n" id="pts">0</div><div class="n" id="mu">x1</div><div class="n"><span class="m"></span><span id="moe">0</span></div><div class="n" id="nt" aria-label="Tempo sem moeda"></div>
-<button id="bfh" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#23304a" stroke-width="2.6"/></svg></button><button id="bp" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h5v18H3zM12 1h5v18h-5z" fill="#23304a"/></svg></button></div><div id="pw"></div>
+<button id="bfh" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#23304a" stroke-width="2.6"/></svg></button><button id="bp" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h5v18H3zM12 1h5v18h-5z" fill="#23304a"/></svg></button></div><div id="pw"></div><div id="x1h" hidden></div>
 <button id="bpr" aria-label="Usar prancha"><svg width="38" height="16" viewBox="0 0 38 16"><rect x="1" y="3" width="36" height="10" rx="5" fill="#f2543d"/><rect x="4" y="7" width="30" height="2.4" fill="#ffc53a"/></svg><span id="npr">0</span><small>2 toques</small></button></div>
 <div id="msg" role="status"></div>
 <section class="t" id="menu"><h1>Pega o Beco!</h1>
-<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
+<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
 <section class="t f" id="pausa" hidden><div><h2>Pausado</h2><p>Deslize o dedo ou use as setas: lados para trocar de pista, cima para pular, baixo para deslizar. Toque duas vezes (ou aperte E) para subir na prancha.</p><div class="ms" id="pm"></div><div class="g"><button class="p" id="bc">Continuar</button><button id="bm">Sair para o menu</button></div></div></section>
-<section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><form id="rn" hidden><label for="ni" id="rt"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
+<section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><div id="x1p" hidden></div><form id="rn" hidden><label for="ni" id="rt"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
 <section class="t f" id="rank" hidden><div><h2>Ranking no coin</h2><p id="rs"></p><ol id="rl"></ol><div class="g"><button id="rv">Voltar</button></div></div></section>
 <section class="t f" id="loja" hidden><div><h2>Personagens</h2><p><span class="m"></span><span id="lm">0</span> moedas</p><div id="sk"></div><div class="g"><button id="bf">Voltar</button></div></div></section>
 <section class="t f" id="shop" hidden><div><h2>Loja</h2><p><span class="m"></span><span id="om">0</span> moedas</p><div id="sl"></div><div class="g"><button id="ov">Voltar</button></div></div></section>
@@ -86,6 +91,11 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <form id="cf"><p>Crie uma conta para salvar seu progresso e continuar em outro aparelho. O seu nick fica só seu no ranking.</p><label for="cn">Nick</label><input id="cn" maxlength="12" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="3 a 12 letras, números ou _"><label for="cs">Senha</label><input id="cs" type="password" maxlength="72" autocomplete="current-password" placeholder="pelo menos 6 caracteres"><p id="ce" role="alert"></p><div class="g"><button class="p" id="ce1">Entrar</button><button type="button" id="cc">Criar conta</button></div><p><small>Guarde a sua senha: sem e-mail, não dá para recuperar pelo jogo.</small></p></form>
 <div id="cl" hidden><p id="ci"></p><div class="g"><button id="cx">Sair da conta</button></div></div>
 <div class="g"><button id="cv">Voltar</button></div></div></section>
+<section class="t f" id="x1" hidden><div><h2>Corrida x1</h2>
+<div id="xa"><p>Corra na mesma pista que seus amigos, de 2 a 4 jogadores. Ganha quem for mais longe.</p><div class="g"><button class="p" id="xc">Criar sala</button></div><form id="xf"><label for="xk">Tem um código? Entre na sala:</label><span><input id="xk" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: K7PX"><button>Entrar</button></span></form></div>
+<div id="xo" hidden><p>Entre numa conta para jogar x1. É o seu nick que aparece para os outros.</p><div class="g"><button class="p" id="xir">Entrar numa conta</button></div></div>
+<div id="xb" hidden><p>Código da sala</p><div id="xcod"></div><p><small>Mande esse código para os amigos.</small></p><ol class="xl" id="xl"></ol><p id="xs"></p><div class="g"><button class="p" id="xg" hidden>Começar corrida</button></div></div>
+<p id="xe" role="alert"></p><div class="g"><button id="xv">Sair</button></div></div></section>
 <section class="t f" id="miss" hidden><div><h2>Missões</h2><p class="mx" id="mx">x1</p><p>Complete as três para aumentar o multiplicador de pontos e ganhar uma prancha.</p><div class="ms" id="ml"></div><div class="g"><button id="mv">Voltar</button></div></div></section>
 <!--ADM--><section class="t f" id="adm" hidden><div><h2>Painel ADM</h2>
 <form id="af"><label for="as">Senha</label><input id="as" type="password" autocomplete="off" autocapitalize="off"><p id="ae" role="alert"></p><button class="p">Entrar</button></form>
@@ -106,6 +116,9 @@ const T=THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- dados salvos no aparelho ---------- */
 const sv={rankT:[],nick:'',rec:0,recN:0,moedas:0,sk:0,tem:[0],som:true,pr:3,mult:1,mis:null,up:{}};
 try{Object.assign(sv,JSON.parse(localStorage.getItem('corre-capi')||'{}'))}catch(e){}
+/* sorteio da pista: aleatório no solo, com semente no x1 */
+let RG=Math.random;const pickG=a=>a[RG()*a.length|0],semente=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const X={ws:null,sala:'',ref:0,pres:{},pronto:new Set(),jog:{},ids:[],fant:{},emJogo:false,fimEm:0,iv:0,hb:0,t0:0};
 let aoSalvar=null,trava=false;const salva=()=>{if(trava)return;sv.atu=Date.now();try{localStorage.setItem('corre-capi',JSON.stringify(sv))}catch(e){}aoSalvar&&aoSalvar()};
 /* ---------- mundo curvo: a pista some no horizonte ---------- */
 const UC={value:0};T.Material.prototype.onBeforeCompile=h=>{h.uniforms.uC=UC};T.ShaderChunk.common='uniform float uC;\n'+T.ShaderChunk.common;
@@ -423,7 +436,7 @@ function mis(k,v=1){if(G.adm||G.treino||G.e!='corre')return;diaP(k,v);let mud=0;
  if(mud){if(sv.mis.every(m=>m.c)){sv.mult++;sv.pr++;avisa('Multiplicador x'+sv.mult+'!');avisa('+1 prancha');novaMis()}salva()}}
 const misHTML=()=>diaHTML()+sv.mis.map(m=>`<div class="${m.c?'ok':''}">${m.c?'✓ ':''}${MIS[m.k].t(m.n)}<i><b style="width:${Math.min(100,m.p/m.n*100)}%"></b></i></div>`).join('');
 function limpa(){G.obs.forEach(o=>{larga(o.m);if(o.r)larga(o.r)});G.itens.forEach(i=>{PW[i.k].m.visible=false});G.obs=[];G.moe=[];G.itens=[]}
-function comeca(){limpa();fila.length=0;Object.assign(G,{e:'corre',tf:0,d:0,v:17,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},ger:18,livre:pick([-1,1]),ult:-1,dicas:[],ncd:null,enc:0,encx:0,quer:0,qt:0,sem:0,vx:0,sq:0,tonto:0,em:-1,emd:0,cac:3,rol:0,coy:0,gi:0,fase:0,prxP:150,reviveu:false,t:0,combo:0,buf:0,n:0,pwM:{},tt:-99,voa:false,pego:false,zc:null,nrev:0,tw:null});capi.rotation.set(0,0,0);tela2('corre');diz('Desvie para os lados!',2000);filaT=performance.now()+2300;if(sv.pr>0&&(sv.dpr|0)<4&&!G.treino){sv.dpr=(sv.dpr|0)+1;avisa('Toque 2 vezes: prancha!')}}
+function comeca(){limpa();RG=Math.random;fila.length=0;Object.assign(G,{e:'corre',tf:0,d:0,v:17,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},ger:18,livre:pick([-1,1]),ult:-1,dicas:[],ncd:null,enc:0,encx:0,quer:0,qt:0,sem:0,vx:0,sq:0,tonto:0,em:-1,emd:0,cac:3,rol:0,coy:0,gi:0,fase:0,prxP:150,reviveu:false,t:0,combo:0,buf:0,n:0,pwM:{},tt:-99,voa:false,pego:false,zc:null,nrev:0,tw:null,x1:false});capi.rotation.set(0,0,0);tela2('corre');diz('Desvie para os lados!',2000);filaT=performance.now()+2300;if(sv.pr>0&&(sv.dpr|0)<4&&!G.treino){sv.dpr=(sv.dpr|0)+1;avisa('Toque 2 vezes: prancha!')}}
 const obst=(k,f,s,ramp)=>{const m=pega(k),D=DEF[k],o={k:D.l==CL?'tru':k,f,s,l:D.l,h:D.h,y:D.y,m};m.position.x=f*PX;if(ramp){o.r=pega('ramp');o.r.position.x=f*PX;o.rl=RL}G.obs.push(o);return o};
 const moeda=(x,s,y=.65)=>{if(G.moe.length<NM)G.moe.push({x,s,y,r:y==.65||y==CH+.65})};
 /* ---------- geração ----------
@@ -440,9 +453,9 @@ const TR=[
  [550,'.rtttttt.','.!!!<<<<.','.cc.x.c..'],[550,'.tttt....','.dd.d.ttt','.tt...cc.'],[600,'.ttttttt.','.ttttkkk.','.rkkkttt.'],[600,'.!!!<<<.','.c.x.cc.','.ttttt..']];
 const PASSO=16;
 function trecho(L){const s0=G.ger,n=L[0].length,tem=(c,i)=>'tkr<'.includes(c[i]||'.')&&c[i]!='r',livres=[];
- L.forEach((c,j)=>{const f=j-1;let cor=R()*gBon.length|0,trem=null;
+ L.forEach((c,j)=>{const f=j-1;let cor=RG()*gBon.length|0,trem=null;
   for(let i=0;i<n;i++){const k=c[i],s=s0+i*PASSO,m=s+PASSO/2;
-   if('tk<'.includes(k)){const ini=!tem(c,i-1);if(ini){cor=R()*gBon.length|0;trem=k=='<'?{o:null,vai:false}:null}
+   if('tk<'.includes(k)){const ini=!tem(c,i-1);if(ini){cor=RG()*gBon.length|0;trem=k=='<'?{o:null,vai:false}:null}
     const o=obst((ini?'f':'n')+cor,f,s,c[i-1]=='r');o.cont=!ini;if(trem){o.trem=trem;if(ini)trem.o=o}
     if(k=='k')for(let q=0;q<6;q++)moeda(f*PX,s+1.4+q*2.67,CH+.65)}
    else if(k=='c'||k=='$')for(let q=0;q<6;q++)moeda(f*PX,s+1.4+q*2.67);
@@ -451,16 +464,17 @@ function trecho(L){const s0=G.ger,n=L[0].length,tem=(c,i)=>'tkr<'.includes(c[i]|
    else if(k=='/'||k=='\\')for(let q=0;q<6;q++){const t=q/5;moeda((f+(k=='/'?1:-1)*(t*t*(3-2*t)))*PX,s+1.4+q*2.67)}
    else if(k=='L'||k=='H')obst(k=='L'?'baixo':'varal',f,m);
    else if(k=='s')obst('sem',f,m);
-   else if(k=='x')obst(pick(['baixo','varal','meio']),f,m);
+   else if(k=='x')obst(pickG(['baixo','varal','meio']),f,m);
    else if(k=='O'){obst('baixo',f,m);for(let q=0;q<5;q++)moeda(f*PX,m-5.2+q*2.6,.65+Math.sin((q+.5)/5*PI)*1.6)}
    else if(k=='U'){obst('varal',f,m);for(let q=0;q<4;q++)moeda(f*PX,m-3.9+q*2.6,.6)}
    else if(k=='.'&&i)livres.push([f,m])}});
- if(s0>G.prxP&&livres.length){const[f,m]=pick(livres),k=pick(ITEM);if(!G.itens.some(i=>i.k==k)&&!(k=='asa'&&G.pw.asa>0)){G.itens.push({k,x:f*PX,s:m,y:1.1});G.prxP=s0+200+R()*140}}
+ /* sempre gasta os mesmos sorteios: assim a pista é igual para todos no x1, peguem ou não os itens */
+ if(s0>G.prxP&&livres.length){const[f,m]=pickG(livres),k=pickG(ITEM),r=RG();if(!G.itens.some(i=>i.k==k)&&!(k=='asa'&&G.pw.asa>0))G.itens.push({k,x:f*PX,s:m,y:1.1});G.prxP=s0+200+r*140}
  G.ger+=n*PASSO}
 function gera(){if(G.treino){trecho(['tttttt','cccccc','tttttt']);G.prxP=1e9;return}
  if(!G.n++){trecho(['.t..o..u.','....O..U.','..c.o..u.'].map(c=>c.replace('o','L').replace('u','H')));G.dicas=[[G.ger-9*PASSO+PASSO*4.5,'Para cima: pule!'],[G.ger-9*PASSO+PASSO*7.5,'Para baixo: deslize!']];return}
- let i;do i=R()*TR.length|0;while(TR[i][0]>G.ger||i==G.ult);G.ult=i;let L=TR[i].slice(1);
- if(R()<.5)L=L.reverse().map(c=>c.replace('/','\\'));trecho(L)}
+ let i;do i=RG()*TR.length|0;while(TR[i][0]>G.ger||i==G.ult);G.ult=i;let L=TR[i].slice(1);
+ if(RG()<.5)L=L.reverse().map(c=>c.replace('/','\\'));trecho(L)}
 /* sobe rápido no começo e continua subindo devagar até o teto */
 const vel=d=>(G.treino?17:Math.min(40,17+12*(1-Math.exp(-d/1800))+d*.0014))*ADM.vel;
 const COLA=.36,TROCA=.19;/* segundos encostado na lateral depois da batida; nesse tempo as moedas do meio do trilho passam ao lado */
@@ -562,14 +576,14 @@ function desenha(dt){const men=G.e=='menu',D=men?G.t*3:G.d,t=G.t;if(men)des=t*3;
  UC.value=men?0:Math.sin(D/150)*.0016+Math.sin(D/61)*.0004;cam.position.copy(cp);G.cv=(G.cv||0)+((men?0:G.vx||0)-(G.cv||0))*(1-Math.exp(-10*dt));cam.position.y+=men?0:G.sq*.35;if(G.e=='cai'&&!calm)cam.position.x+=Math.sin(G.tf*60)*.12*Math.max(0,.4-G.tf)*2;cam.lookAt(cl2);if(!calm&&!men)cam.rotateZ(-G.cv*.0016);ren.render(sc,cam)}
 let hp='',hm=-1,hmu='',hpr=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;const pr=G.treino||G.pw.prancha>0||sv.pr<1?'':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.t);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
 /* ---------- telas ---------- */
-function tela2(n){for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
+function tela2(n){for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
 function menu(){limpa();dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
 const CUSTO=50,custo=()=>CUSTO*2**(G.nrev|0);
 function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(nr)sv.rec=Math.floor(G.pts);if(lim)sv.moedas+=G.m-(G.pago||0);G.pago=G.m;salva();const nm=Math.floor((G.ncd??G.t)*10)/10,vale=lim&&!G.reviveu&&nm>=5;G.nm=nm;$('rn').hidden=!(vale&&entra(nm));$('rt').textContent=`Você ficou ${tempo(nm)} sem pegar moeda. Entre no ranking:`;$('ni').value=cta?cta.n:sv.nick;$('ni').readOnly=!!cta;
  /* já tem nick (conta ou apelido usado antes): salva sozinho, sem clicar */
  /* ranking é por conta: quem está logado salva sozinho; visitante é convidado a criar conta */
  {const sp=$('rn').querySelector('span');sp.hidden=true;if(vale&&entra(nm)){if(cta){$('rt').textContent='Salvando no ranking…';mandaRank(limpo(cta.n),nm).then(eu=>{if(eu)$('rt').textContent=`Salvo no ranking como ${eu.n}: ${tempo(eu.m)} sem pegar moeda.`})}else if(temNet())$('rt').textContent=`Você ficou ${tempo(nm)} sem pegar moeda! Entre numa conta (menu > Conta) para aparecer no ranking.`;else{sp.hidden=false}}}$('ft').textContent=nr?'Novo recorde!':G.pego?'O siri te pegou!':'Fim da corrida';$('fp').textContent=fmt(G.pts);$('fi').textContent=`${fmt(G.d)} metros, ${fmt(G.m)} moedas. No coin: ${tempo(nm)}. Recorde: ${fmt(sv.rec)}. Você tem ${fmt(sv.moedas)} moedas. Missões: ${sv.mis.filter(m=>m.c).length}/3, multiplicador x${sv.mult}.`;
- $('br').hidden=false;$('br').disabled=sv.moedas<custo();$('br').innerHTML=`Continuar por <span class="m" style="margin-left:.25em"></span>${fmt(custo())}`;tela2('fim')}
+ $('br').hidden=false;$('br').disabled=sv.moedas<custo();$('br').innerHTML=`Continuar por <span class="m" style="margin-left:.25em"></span>${fmt(custo())}`;if(G.x1)xFim();else{$('x1p').hidden=true;$('bd').textContent='Correr de novo'}tela2('fim')}
 /* ---------- ranking no coin ----------
    Sem configurar nada, fica salvo no aparelho. Para ser o mesmo para todo mundo, preencha ONLINE com os dados
    do seu projeto no Supabase (o LEIA-ME explica). Essa chave é a pública ("anon"), feita para ficar no site. */
@@ -610,6 +624,65 @@ async function entra2(novo){const n=$('cn').value.trim(),s=$('cs').value,er=$('c
  catch(e){cta=null;guardaConta();const c=String(e.cod||'')+' '+e.message;
   er.textContent=/already|exists|registered/i.test(c)?'Esse nick já tem dono. Se a conta é sua, toque em Entrar.':/invalid_credentials|invalid login/i.test(c)?'Nick ou senha errados.':/weak|password/i.test(c)?'Senha fraca demais. Use pelo menos 6 caracteres.':/confirmar|not.confirmed/i.test(c)?'A conta precisa de confirmação por e-mail. O dono do jogo precisa desligar isso no Supabase.':/rate|too many/i.test(c)?'Muitas tentativas. Espere um pouco e tente de novo.':e.st==23505||e.st==409?'Esse nick já tem dono.':'Não deu certo. Confira a internet e tente de novo.'}
  finally{for(const b of['ce1','cc'])$(b).disabled=false}}
+/* ---------- corrida x1: sala por código no tempo real do Supabase ----------
+   Todos recebem a mesma semente, então a pista é igual. Cada um manda a posição 4 vezes por segundo
+   e vê os outros como fantasmas; um não esbarra no outro. Ganha quem for mais longe. */
+const xTop=()=>'realtime:x1-'+X.sala,eu1=()=>cta?cta.n:'';
+const xEnvia=(event,payload,topic)=>{if(X.ws&&X.ws.readyState==1)X.ws.send(JSON.stringify({topic:topic||xTop(),event,payload,ref:String(++X.ref),join_ref:'1'}))};
+const xBc=(ev,p)=>xEnvia('broadcast',{type:'broadcast',event:ev,payload:p});
+function xLimpaF(){for(const n in X.fant){const F=X.fant[n];sc.remove(F.g);F.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}})}X.fant={};$('x1h').hidden=true}
+function xSai(){clearInterval(X.hb);clearInterval(X.iv);const w=X.ws;X.ws=null;if(w){w.onclose=null;try{if(w.readyState==1)w.send(JSON.stringify({topic:xTop(),event:'phx_leave',payload:{},ref:'9',join_ref:'1'}));w.close()}catch(e){}}X.sala='';X.pres={};X.pronto=new Set();X.jog={};X.ids=[];X.emJogo=false;xLimpaF()}
+const xOrdem=()=>Object.values(X.pres).sort((a,b)=>a.t-b.t||(a.n<b.n?-1:1)),xDono=()=>{const o=xOrdem();return o.length&&o[0].n==eu1()};
+function xTela(){const ok=!!cta,naSala=!!X.sala;$('xo').hidden=ok;$('xa').hidden=!ok||naSala;$('xb').hidden=!naSala;if(naSala)xLista()}
+function xLista(){if(!X.sala)return;$('xcod').textContent=X.sala;const o=xOrdem(),d=xDono(),me=eu1();
+ $('xl').replaceChildren(...o.map((p,i)=>{const li=document.createElement('li');if(p.n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span');a.textContent=limpo(p.n)+(i==0?' (dono)':'');b.textContent=X.pronto.has(p.n)?'na sala':'correndo';li.append(a,b);return li}));
+ const prontos=o.filter(p=>X.pronto.has(p.n)).length;$('xg').hidden=!d;$('xg').disabled=prontos<2;
+ $('xs').textContent=o.length<2?'Esperando alguém entrar com o código…':!d?'Esperando o dono da sala começar…':prontos<2?'Esperando os outros voltarem para a sala…':`${Math.min(4,prontos)} jogadores prontos. Pode começar!`}
+function xEntra(cod){xSai();X.sala=cod;X.t0=Date.now();$('xe').textContent='Entrando na sala…';xTela();
+ const ws=new WebSocket(BASE.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(ONLINE.chave)+'&vsn=1.0.0');X.ws=ws;
+ ws.onopen=()=>{X.ref=0;xEnvia('phx_join',{config:{broadcast:{self:false},presence:{key:eu1()},private:false}});X.hb=setInterval(()=>xEnvia('heartbeat',{},'phoenix'),25000)};
+ ws.onclose=()=>{if(X.ws===ws){xSai();$('xe').textContent='A conexão com a sala caiu.';if(!$('x1').hidden)xTela()}};
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.topic!==xTop()||X.ws!==ws)return;const P=m.payload||{};
+  if(m.event=='phx_reply'&&m.ref=='1'){if(P.status!='ok'){$('xe').textContent='Não deu para entrar na sala.';xSai();xTela();return}
+   xEnvia('presence',{type:'presence',event:'track',payload:{n:eu1(),sk:sv.sk|0,t:X.t0}});X.pronto.add(eu1());xBc('pronto',{n:eu1()});
+   setTimeout(()=>{if(X.ws!==ws)return;const n=Object.keys(X.pres).length;if(n>4){xSai();$('xe').textContent='Essa sala já está cheia (4 jogadores).';xTela()}else if(n<2&&X.criou!==cod){xSai();$('xe').textContent='Não achei ninguém nessa sala. Confira o código.';xTela()}else{$('xe').textContent='';xLista()}},1800);return}
+  if(m.event=='presence_state'||m.event=='presence_diff'){const J=m.event=='presence_state'?P:P.joins||{},L=m.event=='presence_diff'?P.leaves||{}:{};
+   for(const k in L){delete X.pres[k];X.pronto.delete(k);if(X.jog[k]&&!X.jog[k].fim)X.jog[k].saiu=true}
+   let novo=false;for(const k in J){const mt=(J[k].metas||[])[0];if(mt&&mt.n){if(!X.pres[k])novo=true;X.pres[k]={n:limpo(mt.n),sk:mt.sk|0,t:+mt.t||0}}}
+   if(novo&&X.pronto.has(eu1())&&!$('x1').hidden)xBc('pronto',{n:eu1()});xLista();return}
+  if(m.event!='broadcast')return;const ev=P.event,d=P.payload||{},n=limpo(d.n);
+  if(ev=='pronto'&&n){X.pronto.add(n);xLista()}
+  else if(ev=='inicio'&&Array.isArray(d.ids)){const ids=d.ids.map(limpo).slice(0,4);ids.forEach(i=>X.pronto.delete(i));if(ids.includes(eu1())&&!$('x1').hidden&&!X.emJogo)xCorre(d.seed|0,ids);else xLista()}
+  else if(ev=='pos'&&X.jog[n]&&!X.jog[n].fim){const j=X.jog[n];j.d=+d.d||0;j.x=cl(+d.x||0,-5,5);j.y=cl(+d.y||0,0,12);j.r=!!d.r;j.v=cl(+d.v||0,0,60);j.ts=performance.now()}
+  else if(ev=='fim'&&X.jog[n]){const j=X.jog[n];j.fim=true;j.dF=+d.d||j.d;xPlacar()}};
+ X.iv=setInterval(xTick,250)}
+function xCorre(seed,ids){X.emJogo=true;X.ids=ids;X.jog={};ids.forEach(n=>X.jog[n]={d:0,x:0,y:0,r:false,v:0,ts:performance.now(),fim:false,saiu:false,dF:0});
+ liga();G.pago=0;G.treino=false;comeca();G.adm=truca();G.x1=true;RG=semente(seed);fila.length=0;conta();xMontaF();$('x1h').hidden=false}
+function xLobby(){X.emJogo=false;xLimpaF();menu();tela2('x1');X.pronto.add(eu1());xBc('pronto',{n:eu1()});xTela()}
+/* fantasma: cópia transparente do personagem do outro jogador, com o nick em cima */
+function xMontaF(){xLimpaF();const me=eu1();
+ for(const n of X.ids){if(n==me)continue;const sk=X.pres[n]?X.pres[n].sk:0;veste(LOOK[sk]?sk:0);const c=corpo.clone(true),mc={};
+  c.traverse(o=>{if(o.isMesh){o.geometry=o.geometry.clone();const u=o.material.uuid;if(!mc[u]){const q=o.material.clone();q.transparent=true;q.opacity=.55;q.depthWrite=false;mc[u]=q}o.material=mc[u]}});
+  const g=new T.Group(),gi=new T.Group();gi.position.y=MEIO;gi.add(c);g.add(gi);g.scale.setScalar(.82);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=64;const x=cv.getContext('2d');x.font='800 36px "Baloo 2",system-ui,sans-serif';x.textAlign='center';x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#23304a';x.strokeText(n,128,46);x.fillStyle='#fff';x.fillText(n,128,46);
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),depthTest:false,transparent:true}));sp.scale.set(1.9,.48,1);sp.position.y=2.7;sp.renderOrder=9;g.add(sp);
+  sc.add(g);X.fant[n]={g,gi,x:0,y:0,d:0}}
+ veste(LOOK[sv.sk]?sv.sk:0)}
+function xDesenha(dt){if(!G.x1)return;const now=performance.now(),k=Math.min(1,dt*10);
+ for(const n in X.fant){const F=X.fant[n],j=X.jog[n];if(!j)continue;const td=j.d+(j.fim?0:Math.min(.6,(now-j.ts)/1000)*j.v);F.d=Math.abs(td-F.d)>30?td:F.d+(td-F.d)*k;F.x+=(j.x-F.x)*k;F.y+=(j.y-F.y)*k;
+  const z=-(F.d-G.d);F.g.visible=!j.fim&&!j.saiu&&z<7&&z>-230;F.g.position.set(F.x,F.y,z);F.gi.scale.y+=((j.r?.55:1)-F.gi.scale.y)*k;F.gi.rotation.x=Math.sin(now/95+n.length)*.05}}
+const xDist=n=>{const j=X.jog[n];return n==eu1()?(j&&j.fim?j.dF:G.d):j?(j.fim?j.dF:j.d):0};
+function xTick(){if(!X.sala||!G.x1||!X.emJogo)return;const me=eu1(),j=X.jog[me];
+ if(G.e=='corre'&&j){xBc('pos',{n:me,d:Math.round(G.d*10)/10,x:Math.round(G.x*100)/100,y:Math.round(G.y*100)/100,r:G.rol>0,v:Math.round(G.v)});j.d=G.d}
+ if(G.e=='corre'||G.e=='pausa'||G.e=='conta'||G.e=='cai'){const ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a));$('x1h').replaceChildren(...ls.map((n,i)=>{const dv=document.createElement('div');if(n==me)dv.className='eu';const a=document.createElement('span'),b=document.createElement('span');a.textContent=`${i+1}º ${n==me?'Você':n}`;const jj=X.jog[n];b.textContent=jj&&jj.saiu?'saiu':jj&&jj.fim?'caiu':fmt(xDist(n))+' m';dv.append(a,b);return dv}))}
+ if(G.e=='fim')xPlacar()}
+function xFim(){const me=eu1(),j=X.jog[me];if(j){j.fim=true;j.dF=G.d}xBc('fim',{n:me,d:Math.round(G.d*10)/10});X.fimEm=Date.now()+60000;
+ $('x1h').hidden=true;$('br').hidden=true;$('rn').hidden=true;$('ft').textContent='Corrida x1';$('bd').textContent='Voltar para a sala';$('x1p').hidden=false;xPlacar()}
+function xPlacar(){if(!G.x1||G.e!='fim'||!X.ids.length)return;const me=eu1(),ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a)),fimT=ls.every(n=>{const j=X.jog[n];return!j||j.fim||j.saiu})||Date.now()>X.fimEm;
+ const h=document.createElement('p');h.textContent=fimT?(ls[0]==me?'Você venceu! 🏆':ls[0]+' venceu!'):'Esperando os outros terminarem…';
+ const ol=document.createElement('ol');ol.className='xl';ol.append(...ls.map((n,i)=>{const li=document.createElement('li');if(n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span'),j=X.jog[n];a.textContent=`${i+1}º ${n==me?n+' (você)':n}`;b.textContent=fmt(xDist(n))+' m'+(j&&j.saiu?' (saiu)':j&&!j.fim&&!fimT?' correndo':'');li.append(a,b);return li}));
+ $('x1p').replaceChildren(h,ol)}
+const xCodigo=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=A[Math.random()*A.length|0];return c};
 function contaUI(){const ok=!!cta;$('cf').hidden=ok;$('cl').hidden=!ok;$('ci').textContent=ok?`Você está na conta ${cta.n}. Seu progresso é salvo na nuvem sozinho.`:'';$('bco').textContent=ok?'Conta: '+cta.n:'Conta'}
 const tempo=s=>{s=Math.max(0,+s||0);const d=Math.floor(s*10+1e-6),m=Math.floor(d/600),q=d%600;return m?m+':'+String(Math.floor(q/10)).padStart(2,'0')+','+q%10:Math.floor(q/10)+','+q%10+' s'};
 /* um apelido aparece uma vez só no ranking, com o melhor tempo dele */
@@ -620,7 +693,11 @@ const lista=(l,eu)=>{$('rl').replaceChildren(...l.map((p,i)=>{const li=document.
 async function ranking(eu){tela2('rank');lista(melhor(sv.rankT),eu);const vazio='Ninguém ainda. Fique 5 segundos ou mais sem pegar moeda!';
  if(!temNet()){$('rs').textContent=sv.rankT.length?'Quem ficou mais tempo sem pegar moeda neste aparelho.':vazio;return}
  $('rs').textContent='Buscando o ranking…';try{const r=await(await rede('?select=n:nome,m:segundos&order=segundos.desc&limit=300')).json(),l=melhor(r).slice(0,20);lista(l,eu);$('rs').textContent=l.length?'Os 20 do mundo que ficaram mais tempo sem pegar moeda.':vazio}catch(e){$('rs').textContent='Sem conexão com o ranking. Mostrando só este aparelho.'}}
-$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();puxa();$('rv').onclick=()=>menu();
+$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();puxa();
+$('bx1').hidden=!temNet();$('bx1').onclick=()=>{$('xe').textContent='';tela2('x1');xTela()};$('xir').onclick=()=>{contaUI();tela2('conta')};
+$('xv').onclick=()=>{xSai();menu()};$('xc').onclick=()=>{const c=xCodigo();X.criou=c;xEntra(c)};
+$('xf').onsubmit=e=>{e.preventDefault();const c=$('xk').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=4){$('xe').textContent='O código tem 4 letras ou números.';return}$('xk').blur();xEntra(c)};
+$('xg').onclick=()=>{if(!xDono())return;const ids=xOrdem().map(p=>p.n).filter(n=>X.pronto.has(n)).slice(0,4);if(ids.length<2)return;const seed=Math.random()*2**31|0;ids.forEach(i=>X.pronto.delete(i));xBc('inicio',{seed,ids});xCorre(seed,ids)};$('rv').onclick=()=>menu();
 /* manda o tempo para o ranking; devolve null se o apelido for de uma conta de outra pessoa */
 async function mandaRank(n,m){const eu={n,m};
  if(temNet())try{await rede('',{method:'POST',body:JSON.stringify({nome:n,segundos:m}),headers:{Prefer:'return=minimal'}})}catch(x){if(x.st==401||x.st==403){$('rt').textContent='Não deu para salvar no ranking. Entre de novo na sua conta (menu > Conta).';return null}}
@@ -645,7 +722,7 @@ $('bo').onclick=loja2;$('bdd').onclick=desafioTela;$('dv').onclick=()=>menu();$(
 $('bpr').onclick=usaPrancha;
 $('sk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!sv.tem.includes(i)){if(sv.moedas<LOOK[i].p)return;sv.moedas-=LOOK[i].p;sv.tem.push(i);nota(440,.35,'triangle',.22,1320)}sv.sk=i;salva();veste(i);loja()};
 const ini=()=>{liga();G.pago=0;G.treino=false;comeca();G.adm=truca();if(ADM.ini){G.d=ADM.ini;G.ger+=ADM.ini;G.n=1;limpa();G.dicas=[];G.prxP=G.d+150}};
-$('bj').onclick=$('bd').onclick=ini;$('bl').onclick=loja;$('bn').onclick=$('bm').onclick=$('bf').onclick=menu;
+$('bj').onclick=ini;$('bd').onclick=()=>G.x1&&X.sala?xLobby():ini();$('bl').onclick=loja;$('bn').onclick=$('bm').onclick=()=>{if(X.sala)xSai();menu()};$('bf').onclick=menu;
 /*ADM*/const admV=()=>{$('af').hidden=ADM.ok;$('ap').hidden=!ADM.ok;$('am').textContent=fmt(sv.moedas);const L={inv:['Invencível',ADM.inv],ima:['Ímã infinito',ADM.ima],dobro:['Pontos em dobro',ADM.dobro],siri:['Siri',ADM.siri]};
  for(const b of $('ap').querySelectorAll('button')){const a=b.dataset.a;if(L[a]){b.textContent=L[a][0]+': '+(L[a][1]?'sim':'não');b.setAttribute('aria-pressed',L[a][1])}if(a=='vel')b.textContent='Velocidade: '+String(ADM.vel).replace('.',',')+'x';if(a=='ini')b.textContent='Começar em: '+fmt(ADM.ini)+' m';if(a=='zera')b.textContent='Apagar progresso'}};
 const abreAdm=()=>{$('ae').textContent='';$('as').value='';admV();tela2('adm')};$('ba').onclick=abreAdm;
@@ -694,7 +771,7 @@ function quadro(n){requestAnimationFrame(quadro);const br=Math.min(.05,(n-ul)/10
  if(++qt>70&&md>20&&dpr>.8){dpr=Math.max(.8,dpr*.8);qt=0;lw=0;tam()}
  if(G.e=='conta'){const a=Math.ceil(G.ct);G.ct-=dt;const b=Math.ceil(G.ct);if(G.ct<=0){G.e='corre';diz('Vai!',600);nota(780,.2,'sine',.2)}else if(b!=a){diz(''+b,800);nota(520,.12,'sine',.18)}}
  if(fila.length&&G.e=='corre'&&n>filaT){diz(fila.shift(),1600);filaT=n+1800}
- if(G.e!='pausa'){const n=Math.max(1,Math.ceil(dt/.0085));for(let i=0;i<n;i++)passo(dt/n)}musica();desenha(dt);if(G.e=='corre'||G.e=='conta')hud()}
+ if(G.e!='pausa'){const n=Math.max(1,Math.ceil(dt/.0085));for(let i=0;i<n;i++)passo(dt/n)}musica();desenha(dt);xDesenha(dt);if(G.e=='corre'||G.e=='conta')hud()}
 requestAnimationFrame(quadro);
 }}
 </script></body></html>
