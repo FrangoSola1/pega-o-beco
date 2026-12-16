@@ -840,7 +840,7 @@ function trecho(L){const s0=G.ger,n=L[0].length,tem=(c,i)=>'tkr<'.includes(c[i]|
    else if(k=='d')for(let q=0;q<2;q++)moeda(f*PX,s+6.3+q*EM);
    else if(k=='w'||k=='v'){for(let q=0;q<2;q++)moeda(f*PX,s+6.3+q*EM,k=='w'?.65:1.9);if(!G['d'+k]&&f==0){G['d'+k]=1;G.dicas.push([s+6,k=='w'?'Burla: pule por cima das moedas!':'Burla: role por baixo das moedas!'])}}
    else if(k=='A')for(let q=0;q<3;q++)moeda(f*PX,s+4.6+q*EM,CH+.65+Math.sin((q+.5)/3*PI)*2.9);
-   else if(k=='/'||k=='\\')for(let q=0;q<5;q++){const t=q/4;moeda((f+(k=='/'?1:-1)*(t*t*(3-2*t)))*PX,s+1.4+q*EM)}
+   else if(k=='/'||k=='\\')for(let q=1;q<4;q++){const t=q/4;moeda((f+(k=='/'?1:-1)*(t*t*(3-2*t)))*PX,s+1.4+q*EM)}
    else if(k=='L'||k=='H')obst(k=='L'?'baixo':'varal',f,m);
    else if(k=='s')obst('sem',f,m);
    else if(k=='x')obst(pickG(['baixo','varal','meio']),f,m);
@@ -850,8 +850,33 @@ function trecho(L){const s0=G.ger,n=L[0].length,tem=(c,i)=>'tkr<'.includes(c[i]|
  /* sempre gasta os mesmos sorteios: assim a pista é igual para todos no x1, peguem ou não os itens */
  if(s0>G.prxP&&livres.length){const[f,m]=pickG(livres),k=pickG(ITEM),r=RG();if(!G.x1nc&&!G.itens.some(i=>i.k==k)&&!(k=='asa'&&G.pw.asa>0))G.itens.push({k,x:f*PX,s:m,y:1.1});G.prxP=s0+200+r*140}
  G.ger+=n*PASSO}
+
+/* ---------- gerador procedural de pista ----------
+   Monta um trecho de 9 a 12 casas de 16 m:
+   1) sorteia um CAMINHO SEGURO que troca de trilho de vez em quando (a casa da troca fica livre nos dois trilhos);
+   2) enche os outros trilhos com trens compridos (às vezes com rampa e moedas no teto), barreiras, semáforos e bondes vindo de frente;
+   3) as moedas desenham o caminho: grupos de até 3 no chão (cabem num pulo), diagonais na troca de trilho,
+      barreiras com moedas de burla e, às vezes, uma fileira nos 3 trilhos (pular ou rolar).
+   Usa só RG(), então no x1 todo mundo recebe a mesma pista. */
+function proc(){const N=9+(RG()*4|0),dif=Math.min(1,G.ger/2500),L=[0,1,2].map(()=>Array(N).fill('.')),use=[0,1,2].map(()=>Array(N).fill(false)),path=[],sw=[];
+ let a=RG()*3|0;
+ for(let i=0;i<N;i++){path[i]=a;use[a][i]=true;if(i>1&&i<N-2&&RG()<.26+.16*dif){const b=a==1?(RG()<.5?0:2):1;sw[i]=b;use[b][i]=true;a=b}}
+ let wc=-1;if(N>6&&RG()<.3+.1*dif){wc=3+(RG()*(N-5)|0);if(sw[wc]!==undefined||sw[wc-1]!==undefined)wc=-1}
+ if(wc>=0)for(let f=0;f<3;f++)use[f][wc]=true;
+ for(let f=0;f<3;f++){let i=1;while(i<N){if(use[f][i]){i++;continue}let j=i;while(j<N&&!use[f][j])j++;const run=j-i,r=RG();
+   if(run>=5&&G.ger>150&&r<.08+.2*dif){const k=Math.min(run-3,2+(RG()*2|0));for(let q=0;q<3;q++)L[f][i+q]='!';for(let q=0;q<k;q++)L[f][i+3+q]='<';i+=4+k;continue}
+   if(run>=2&&r<.5+.3*dif){const ramp=run>=3&&RG()<.45;let st=i;if(ramp){L[f][i]='r';st++}const len=Math.min(j-st,2+(RG()*3|0)),moe=ramp&&RG()<.65;for(let q=0;q<len;q++)L[f][st+q]=moe?'k':'t';i=st+len+1;continue}
+   if(r<.7+.15*dif){L[f][i]=RG()<.75?'x':'s';i+=2;continue}
+   i++}}
+ for(let i=1;i<N;i++){const f=path[i];if(i==wc)continue;const r=RG();
+  if(sw[i]!==undefined){if(r<.65)L[f][i]=sw[i]>f?'/':'\\';continue}
+  if(sw[i-1]!==undefined||sw[i+1]!==undefined){if(r<.5)L[f][i]='d';continue}
+  if(r<.05+.15*dif)L[f][i]=RG()<.4?'x':RG()<.5?'O':'U';else if(r<.55)L[f][i]='c';else if(r<.7)L[f][i]='d'}
+ if(wc>=0){const k=RG()<.5?'w':'v';for(let f=0;f<3;f++)L[f][wc]=k}
+ return L.map(c=>c.join(''))}
 function gera(){if(G.treino){trecho(['tttttt','cccccc','tttttt']);G.prxP=1e9;return}
  if(!G.n++){trecho(['.t..o..u.','....O..U.','..c.o..u.'].map(c=>c.replace('o','L').replace('u','H')));G.dicas=[[G.ger-9*PASSO+PASSO*4.5,'Para cima: pule!'],[G.ger-9*PASSO+PASSO*7.5,'Para baixo: deslize!']];return}
+ if(RG()<.7){trecho(proc());return}
  let i;do i=RG()*TR.length|0;while(TR[i][0]>G.ger||i==G.ult);G.ult=i;let L=TR[i].slice(1);
  if(RG()<.5)L=L.reverse().map(c=>c.replace('/','\\'));trecho(L)}
 /* sobe rápido no começo e continua subindo devagar até o teto */
