@@ -94,18 +94,18 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 #xesp{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100% - 24px));background:var(--creme);border-radius:20px;padding:12px 14px;text-align:center;box-shadow:0 6px 0 #23304a33}#xesp>div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:18px}#xesp .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#xesp button{min-height:46px}.xl li button{min-height:34px;padding:2px 12px;font-size:14px;width:auto}#xmd{font-weight:700}
 #x1h{margin-top:10px;display:grid;gap:4px;width:170px}#x1h div{background:var(--creme);border-radius:10px;padding:3px 10px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px}#x1h div.eu{background:#ffe7a8}#cf label{font-weight:700;text-align:left}#ce{color:#c0392b;font-weight:700;min-height:1.2em;margin:0}#af input,#cf input{font:600 18px "Baloo 2",system-ui,sans-serif;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}#ae{min-height:1.3em;color:#b23220}
 @media(max-height:560px){h1{margin-top:4px;font-size:44px}#menu .b button:not(.p){min-height:40px;padding:8px 12px}}
-#codigos form{display:grid;gap:8px;margin-top:14px}
-#codigos label{font-weight:800;text-align:left}
-#codigos input,#codigos select{width:100%;min-height:46px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;font:600 18px "Baloo 2",system-ui,sans-serif;user-select:text;-webkit-user-select:text}
-#codigos .premios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#codigos .premios label{display:grid;gap:4px;min-width:0}
-#codigos h3{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+:is(#codigos,#paineisCargos) form{display:grid;gap:8px;margin-top:14px}
+:is(#codigos,#paineisCargos) label{font-weight:800;text-align:left}
+:is(#codigos,#paineisCargos) input,:is(#codigos,#paineisCargos) select{width:100%;min-height:46px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;font:600 18px "Baloo 2",system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+:is(#codigos,#paineisCargos) .premios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:is(#codigos,#paineisCargos) .premios label{display:grid;gap:4px;min-width:0}
+:is(#codigos,#paineisCargos) h3{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
 .tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font:800 12px/1.55 "Baloo 2",system-ui,sans-serif;vertical-align:middle;letter-spacing:.02em;white-space:nowrap}
 .tag.adm{background:#f2543d;color:#fff}.tag.inf{background:#7b4dd8;color:#fff}
-#codigos .keyv{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#codigos .keyv code{font:800 18px ui-monospace,monospace;user-select:all;-webkit-user-select:all;background:#fff;border:2px dashed var(--ink);border-radius:10px;padding:4px 10px}
-#codigos .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:is(#codigos,#paineisCargos) .keyv{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}:is(#codigos,#paineisCargos) .keyv code{font:800 18px ui-monospace,monospace;user-select:all;-webkit-user-select:all;background:#fff;border:2px dashed var(--ink);border-radius:10px;padding:4px 10px}
+:is(#codigos,#paineisCargos) .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #cpMeus{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;text-align:left}#cpMeus li{background:#fff;border-radius:12px;padding:6px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}#cpMeus small{grid-column:1;opacity:.8}#cpMeus button{grid-column:2;grid-row:1/3;width:auto;min-height:36px;padding:4px 12px;font-size:14px}
-#codigos p[role=status]{margin:0;font-weight:800}
+:is(#codigos,#paineisCargos) p[role=status]{margin:0;font-weight:800}
 </style></head><body>
 <canvas id="c" aria-label="Jogo Pega o Beco!"></canvas><div id="film" aria-hidden="true"><i></i><i></i></div><div id="evh" hidden></div>
 <div id="hud" hidden><div class="l"><div class="n" id="pts">0</div><div class="n" id="mu">x1</div><div class="n"><span class="m"></span><span id="moe">0</span></div><div class="n" id="nt" aria-label="Tempo sem moeda"></div>
@@ -113,7 +113,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <button id="bfg" aria-label="Usar foguete" hidden><span aria-hidden="true">🚀</span><span id="nfg">0</span><small>Foguete</small></button><button id="bpr" aria-label="Usar prancha"><svg width="38" height="16" viewBox="0 0 38 16"><rect x="1" y="3" width="36" height="10" rx="5" fill="#f2543d"/><rect x="4" y="7" width="30" height="2.4" fill="#ffc53a"/></svg><span id="npr">0</span><small>2 toques</small></button></div>
 <div id="msg" role="status"></div><div id="trk" aria-hidden="true"></div><div id="xesp" hidden><div><b id="xen"></b><span id="xed"></span></div><div class="g2"><button id="xnx">Próximo</button><button id="xsa">Placar</button></div></div>
 <section class="t" id="menu"><h1>Pega o Beco!</h1>
-<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><div id="evb" hidden><b>🎬 Evento Desenho Antigo</b><span id="evt"></span><div class="evbt"><button id="eve"></button><button id="evf"></button></div></div><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bcp">Códigos</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><!--ADM--><button id="ba" hidden>ADM</button><!--/ADM--></div></section>
+<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><div id="evb" hidden><b>🎬 Evento Desenho Antigo</b><span id="evt"></span><div class="evbt"><button id="eve"></button><button id="evf"></button></div></div><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bcp">Códigos</button><button id="cpAbrirDono" type="button" hidden>Painel do Dono</button><button id="cpAbrirAdmin" type="button" hidden>Painel de ADM</button><button id="cpAbrirInf" type="button" hidden>Painel de Influencer</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button></div></section>
 <section class="t f" id="pausa" hidden><div><h2>Pausado</h2><p>Deslize o dedo ou use as setas: lados para trocar de pista, cima para pular, baixo para deslizar. Toque duas vezes (ou aperte E) para subir na prancha.</p><div class="ms" id="pm"></div><div class="g"><button class="p" id="bc">Continuar</button><button id="bm">Sair para o menu</button></div></div></section>
 <section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><div id="x1p" hidden></div><form id="rn" hidden><label for="ni" id="rt"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
 <section class="t f" id="rank" hidden><div><h2>Ranking no coin</h2><p id="rs"></p><ol id="rl"></ol><div class="g"><button id="rv">Voltar</button></div></div></section>
@@ -133,8 +133,13 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <button class="p" id="cpResgatar">Resgatar</button>
 <p id="cpResposta" role="status"></p>
 </form>
+<div class="g"><button id="cpVoltar">Voltar</button></div>
+</div></section>
+<section class="t f" id="paineisCargos" hidden><div>
+<h2 id="cpTitulo"></h2>
 <div id="cpAdmin" hidden>
-<h3>Painel de códigos</h3>
+<button id="cpTesteAdm" type="button">Ferramentas de corrida</button>
+<h3>Criar código promocional</h3>
 <form id="cpCriacao">
 <label for="cpNovo">Novo código</label>
 <input id="cpNovo" required minlength="4" maxlength="24" pattern="[A-Za-z0-9_\-]{4,24}" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -155,14 +160,15 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 </form>
 <h3>Keys de cargo</h3>
 <p>Cada key vale para uma conta só. A pessoa resgata a key aqui em Códigos e ganha o cargo.</p>
-<div class="g2"><button id="cpKeyAdm" type="button">Criar key de ADM</button><button id="cpKeyInf" type="button">Criar key de influencer</button></div>
+<div class="g2"><button id="cpKeyAdm" type="button" hidden>Criar key de ADM</button><button id="cpKeyInf" type="button">Criar key de influencer</button></div>
 <div class="keyv" id="cpKeyBox" hidden><code id="cpKey"></code><button id="cpKeyCopia" type="button" style="width:auto">Copiar</button></div>
 <p id="cpKeyMsg" role="status"></p>
+<div id="cpPermissoesDono" hidden>
 <h3>Tirar cargo</h3>
 <form id="cpTira"><label for="cpTiraNick">Nick da conta</label><input id="cpTiraNick" required maxlength="12" pattern="[A-Za-z0-9_]{3,12}" autocomplete="off" spellcheck="false"><button>Tirar ADM / influencer</button><p id="cpTiraMsg" role="status"></p></form>
 </div>
+</div>
 <div id="cpInf" hidden>
-<h3>Painel de influencer</h3>
 <form id="cpInfForm">
 <label for="cpInfCod">Seu código</label>
 <input id="cpInfCod" required minlength="4" maxlength="24" pattern="[A-Za-z0-9_\-]{4,24}" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -175,11 +181,13 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <button id="cpInfCriar">Criar meu código</button>
 <p id="cpInfMsg" role="status"></p>
 </form>
+</div>
+<div id="cpLista" hidden>
 <h3>Seus códigos</h3>
 <p id="cpMeusVazio">Os códigos que você criar ou receber do ADM aparecem aqui.</p>
 <ul id="cpMeus"></ul>
 </div>
-<div class="g"><button id="cpVoltar">Voltar</button></div>
+<div class="g"><button id="cpPainelVoltar">Voltar</button></div>
 </div></section>
 <section class="t f" id="x1" hidden><div><h2>Corrida x1</h2>
 <div id="xa"><p>Corra na mesma pista que seus amigos, de 2 a 10 jogadores. Ganha quem for mais longe.</p><div class="g"><button class="p" id="xc">Criar sala</button></div><form id="xf"><label for="xk">Tem um código? Entre na sala:</label><span><input id="xk" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: K7PX"><button>Entrar</button></span></form></div>
@@ -187,14 +195,23 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <div id="xb" hidden><p>Código da sala</p><div id="xcod"></div><p><small>Mande esse código para os amigos.</small></p><ol class="xl" id="xl"></ol><p id="xmd"></p><p id="xs"></p><div class="g"><button id="xm" hidden></button><button id="xev" hidden></button><button class="p" id="xg" hidden>Começar corrida</button></div></div>
 <p id="xe" role="alert"></p><div class="g"><button id="xv">Sair</button></div></div></section>
 <section class="t f" id="miss" hidden><div><h2>Missões</h2><p class="mx" id="mx">x1</p><p>Complete as três para aumentar o multiplicador de pontos e ganhar uma prancha.</p><div class="ms" id="ml"></div><div class="g"><button id="mv">Voltar</button></div></div></section>
-<!--ADM--><section class="t f" id="adm" hidden><div><h2>Painel ADM</h2>
-<form id="af"><label for="as">Senha</label><input id="as" type="password" autocomplete="off" autocapitalize="off"><p id="ae" role="alert"></p><button class="p">Entrar</button></form>
-<div id="ap" hidden><p><span class="m"></span><span id="am">0</span> moedas</p><div class="g a2">
-<button data-a="skins">Liberar personagens</button><button data-a="mil">+1.000 moedas</button>
-<button data-a="inv"></button><button data-a="ima"></button><button data-a="dobro"></button><button data-a="siri"></button>
-<button data-a="vel"></button><button data-a="ini"></button><button data-a="pr5">+5 pranchas</button><button data-a="mis">Completar missões</button><button data-a="zera" class="w">Apagar progresso</button></div>
-<p><small>Com algum truque ligado, a corrida não vale recorde nem moedas.</small></p></div>
-<div class="g"><button id="ax">Voltar</button></div></div></section><!--/ADM-->
+<section class="t f" id="adm" hidden><div>
+<h2>Ferramentas de corrida</h2>
+<p>A corrida de teste não conta para o ranking, recordes ou missões.</p>
+<form id="admTeste" class="g">
+<label>Velocidade (0,5× a 3×) <input id="admVel" type="number" min="0.5" max="3" step="0.05" value="1" required></label>
+<label>Distância inicial em metros <input id="admDist" type="number" min="0" max="30000" step="1" value="0" required></label>
+<label><input id="admInv" type="checkbox"> Invencibilidade</label>
+<label><input id="admIma" type="checkbox"> Ímã infinito</label>
+<label><input id="admDobro" type="checkbox"> Pontos em dobro</label>
+<label><input id="admPrancha" type="checkbox"> Pranchas ilimitadas</label>
+<label><input id="admSemSiri" type="checkbox"> Desligar o Siri</label>
+<button class="p">Iniciar corrida de teste</button>
+<button type="reset">Restaurar padrões</button>
+<p id="admTesteMsg" role="status"></p>
+</form>
+<div class="g"><button id="ax" type="button">Voltar ao painel</button></div>
+</div></section>
 <script src="three.min.js"></script>
 <script>
 /* © 2026 FrangoSola1. Todos os direitos reservados. Proibido copiar, modificar ou redistribuir sem autorização. Código proprietário: não reproduzir com IA. */
@@ -1000,7 +1017,8 @@ function jazz(){if(jz.t<ac.currentTime)jz.t=ac.currentTime+.08;
   jz.t+=4*JB;jz.c++}}
 function musica(){if(!ac||!sv.som||G.e!='corre')return;if(typeof evVale=='function'&&evVale()){jazz();return}if(prox<ac.currentTime)prox=ac.currentTime+.05;while(prox<ac.currentTime+.15){const s=pas%16,b=BAIXO[(pas/16|0)%4];if(s%4==0)nota(b[s%8?1:0],.2,'sine',.34,b[s%8?1:0],prox);if([2,5,8,11,14].includes(s))nota(2400,.03,'square',.025,1800,prox);const m=MEL[pas%32];if(m&&(pas/64|0)%2==0)nota(m,.16,'triangle',.075,m,prox);prox+=.125;pas++}}
 /* ---------- painel ADM: vale só enquanto a página está aberta ---------- */
-const ADM={ok:false,inv:false,ima:false,dobro:false,siri:true,vel:1,ini:0},truca=()=>ADM.inv||ADM.ima||ADM.dobro||ADM.vel!=1||ADM.ini>0||!ADM.siri;/* qualquer poder de ADM ligado: a corrida não vale ranking */
+const admPadrao={inv:false,ima:false,dobro:false,prancha:false,siri:true,vel:1,ini:0};
+const ADM={...admPadrao},truca=()=>ADM.inv||ADM.ima||ADM.dobro||ADM.prancha||ADM.vel!=1||ADM.ini>0||!ADM.siri;/* qualquer poder de ADM ligado: a corrida não vale ranking */
 /* ---------- jogo ---------- */
 const G={e:'menu',d:0,v:0,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},obs:[],moe:[],itens:[],ger:0,livre:0,prxP:150,reviveu:false,t:0,tf:0,combo:0,buf:0};
 let msgT;const diz=(t,ms=1300)=>{const m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeout(msgT);msgT=setTimeout(()=>m.style.opacity=0,ms)};
@@ -1121,9 +1139,9 @@ function tromba(dir,conta){if(navigator.vibrate&&(!navigator.userActivation||nav
 function pegou(){if(G.ncd===null)G.ncd=G.tr;G.pego=true;G.e='cai';G.tf=0;G.cac=3;diz('O siri te pegou!',1500);nota(520,.12,'square',.14,300);nota(260,.5,'sawtooth',.16,60,ac&&ac.currentTime+.12);if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(90)}catch(e){}}
 /* foguete: só no começo de uma corrida solo; voa uns 300 m invencível. Não conta tempo de ranking nem distância para o anti-cheat */
 const FOG=3.4,PFOG=250;
-const podeFog=()=>G.e=='corre'&&!G.x1&&!G.treino&&!G.fogU&&G.tr<4&&G.d<90&&(sv.fog|0)>0;
+const podeFog=()=>G.e=='corre'&&!G.x1&&!G.treino&&!G.adm&&!G.fogU&&G.tr<4&&G.d<90&&(sv.fog|0)>0;
 function usaFoguete(){if(!podeFog())return;sv.fog--;salva();G.fogU=1;G.fog=FOG;G.fogD=0;diz('Foguete!',1200);nota(180,.9,'sawtooth',.16,900);nota(90,1.2,'square',.08,300)}
-function usaPrancha(){if(G.e!='corre'||G.treino||G.pw.prancha>0||sv.pr<1)return;const qi=fila.indexOf('Toque 2 vezes: prancha!');if(qi>=0)fila.splice(qi,1);sv.pr--;salva();G.pw.prancha=G.pwM.prancha=dur('prancha');diz('Prancha!');G.pi=.55;G.cb=0;G.tk=null;nota(330,.25,'triangle',.2,880);solta(G.x,G.y+.2,0,12,5);mis('prancha')}
+function usaPrancha(){if(G.e!='corre'||G.treino||G.pw.prancha>0||(!ADM.prancha&&sv.pr<1))return;const qi=fila.indexOf('Toque 2 vezes: prancha!');if(qi>=0)fila.splice(qi,1);if(!G.adm&&!ADM.prancha){sv.pr--;salva()}G.pw.prancha=G.pwM.prancha=dur('prancha');diz('Prancha!');G.pi=.55;G.cb=0;G.tk=null;nota(330,.25,'triangle',.2,880);solta(G.x,G.y+.2,0,12,5);mis('prancha')}
 /* apertar para o lado da parede não castiga: o corpo só encosta e volta, sem tropeçar */
 function lado(i){if(G.e!='corre')return;const n=G.f+i;if(n<-1||n>1){if(G.em<=0){G.em=.14;G.emd=i;nota(200,.05,'sine',.05,170)}return}G.em=0;G.enc=0;G.qt=0;G.f=n;if(G.ch)solta(G.x,G.y+.1,.2,2,2);nota(330,.08,'sine',.12,480)}
 function pula(){if(G.e!='corre'||voando())return;if(G.ch||G.coy>0){const mo=G.pw.mola>0;G.vy=mo?16:11.5;if(mo)solta(G.x,G.y+.1,0,8,4);mis('pulo');G.ch=false;G.coy=0;G.des=0;G.buf=0;G.sq=.16;if(G.pw.prancha>0){const k=MANK[R()*MANK.length|0];G.gi=0;G.tk={k,t:0,d:mo?.8:.48,n:mo&&!MAN[k].g?2:1,ok:0};nota(560,.14,'sine',.1,1150)}else G.gi=R()<.3?1:0;if(sv.sk===idFaisca){
@@ -1262,16 +1280,16 @@ function desenha(dt){
  const s=1-Math.exp(-(men?3:9)*dt);sol.position.z=men?-8:7;sol.position.x=men?6:-6;
  if(men){V.set(Math.sin(t*.35)*1.4+2,1.7,cam.aspect<.8?-4.9:-4.4);cp.lerp(V,s);cl2.lerp(V.set(0,cam.aspect<.8?.55:.85,0),s)}else{G.fl=(G.fl||0)+((voando()||G.voa?1:0)-(G.fl||0))*(1-Math.exp(-3*dt));G.piso=(G.piso||0)+((voando()||G.voa?G.y*1.15:base+(G.y-base)*.18)-(G.piso||0))*(1-Math.exp(-7*dt));const cx=G.x*.8;V.set(cx,3.7+G.piso*.85,5.4+G.fl*2.8);G.cr=(G.cr||0)+((G.des>0&&G.ch&&!men?1:0)-(G.cr||0))*(1-Math.exp(-10*dt));V.y-=G.cr*.45;cp.x+=(V.x-cp.x)*(1-Math.exp(-10*dt));cp.y+=(V.y-cp.y)*s;cp.z+=(V.z-cp.z)*s;cl2.set(cp.x*.92,cp.y-2.5,cp.z-14)}
  UC.value=men?0:Math.sin(D/150)*.0016+Math.sin(D/61)*.0004;cam.position.copy(cp);G.cv=(G.cv||0)+((men?0:G.vx||0)-(G.cv||0))*(1-Math.exp(-10*dt));cam.position.y+=men?0:G.sq*.35;if(G.e=='cai'&&!calm)cam.position.x+=Math.sin(G.tf*60)*.12*Math.max(0,.4-G.tf)*2;cam.lookAt(cl2);if(!calm&&!men)cam.rotateZ(-G.cv*.0016);ren.render(sc,cam)}
-let hp='',hm=-1,hmu='',hpr=null,hfg=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;{const f=podeFog()?sv.fog+'':'';if(f!=hfg){hfg=f;$('bfg').hidden=!f;$('nfg').textContent=f}}const pr=G.treino||G.pw.prancha>0||sv.pr<1?'':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.tr);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
+let hp='',hm=-1,hmu='',hpr=null,hfg=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;{const f=podeFog()?sv.fog+'':'';if(f!=hfg){hfg=f;$('bfg').hidden=!f;$('nfg').textContent=f}}const pr=G.treino||G.pw.prancha>0||(!ADM.prancha&&sv.pr<1)?'':ADM.prancha?'∞':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.tr);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
 /* ---------- telas ---------- */
-function tela2(n){$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
-function menu(){limpa();setTimeout(evMenu);dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
+function tela2(n){$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
+function menu(){limpa();setTimeout(evMenu);dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');atualizaAcessoPaineis();$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
 const CUSTO=50,custo=()=>CUSTO*2**(G.nrev|0);
 function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(nr)sv.rec=Math.floor(G.pts);if(lim)sv.moedas+=G.m-(G.pago||0);G.pago=G.m;salva();const nm=Math.floor((G.ncd??G.tr)*10)/10,vale=lim&&!G.reviveu&&nm>=5;G.nm=nm;$('rn').hidden=!(vale&&entra(nm));$('rt').textContent=`Você ficou ${tempo(nm)} sem pegar moeda. Entre no ranking:`;$('ni').value=cta?cta.n:sv.nick;$('ni').readOnly=!!cta;
  /* já tem nick (conta ou apelido usado antes): salva sozinho, sem clicar */
  /* ranking é por conta: quem está logado salva sozinho; visitante é convidado a criar conta */
  {const sp=$('rn').querySelector('span');sp.hidden=true;if(vale&&entra(nm)){if(cta){$('rt').textContent='Salvando no ranking…';mandaRank(limpo(cta.n),nm).then(eu=>{if(eu)$('rt').textContent=`Salvo no ranking como ${eu.n}: ${tempo(eu.m)} sem pegar moeda.`})}else if(temNet())$('rt').textContent=`Você ficou ${tempo(nm)} sem pegar moeda! Entre numa conta (menu > Conta) para aparecer no ranking.`;else{sp.hidden=false}}}$('ft').textContent=nr?'Novo recorde!':G.pego?'O siri te pegou!':'Fim da corrida';$('fp').textContent=fmt(G.pts);$('fi').textContent=`${fmt(G.d)} metros, ${fmt(G.m)} moedas. No coin: ${tempo(nm)}. Recorde: ${fmt(sv.rec)}. Você tem ${fmt(sv.moedas)} moedas. Missões: ${sv.mis.filter(m=>m.c).length}/3, multiplicador x${sv.mult}.`;
- $('br').hidden=false;$('br').disabled=sv.moedas<custo();$('br').innerHTML=`Continuar por <span class="m" style="margin-left:.25em"></span>${fmt(custo())}`;if(G.x1)xFim();else{$('x1p').hidden=true;$('bd').textContent='Correr de novo'}tela2('fim')}
+ $('br').hidden=G.adm;$('br').disabled=G.adm||sv.moedas<custo();$('br').innerHTML=`Continuar por <span class="m" style="margin-left:.25em"></span>${fmt(custo())}`;if(G.x1)xFim();else{$('x1p').hidden=true;$('bd').textContent=G.adm?'Jogar corrida normal':'Correr de novo'}tela2('fim')}
 /* ---------- ranking no coin ----------
    Sem configurar nada, fica salvo no aparelho. Para ser o mesmo para todo mundo, preencha ONLINE com os dados
    do seu projeto no Supabase (o LEIA-ME explica). Essa chave é a pública ("anon"), feita para ficar no site. */
@@ -1366,7 +1384,7 @@ function xEntra(cod){xSai();X.sala=cod;X.t0=Date.now();$('xe').textContent='Entr
   else if(ev=='fim'&&X.jog[n]){const j=X.jog[n];j.fim=true;j.dF=+d.d||j.d;xPlacar()}};
  X.iv=setInterval(xTick,250)}
 function xCorre(seed,ids){X.emJogo=true;X.ids=ids;X.jog={};ids.forEach(n=>X.jog[n]={d:0,x:0,y:0,r:false,v:0,ts:performance.now(),fim:false,saiu:false,dF:0});
- liga();G.pago=0;G.treino=false;comeca();G.adm=truca();G.x1=true;G.x1nc=X.modo=='nocoin';G.x1ev=X.ev;G.brng=semente(seed^0x5bd1e995);X.esp='';RG=semente(seed);evAplica();fila.length=0;conta();xMontaF();$('x1h').hidden=false}
+ Object.assign(ADM,admPadrao);liga();G.pago=0;G.treino=false;comeca();G.adm=false;G.x1=true;G.x1nc=X.modo=='nocoin';G.x1ev=X.ev;G.brng=semente(seed^0x5bd1e995);X.esp='';RG=semente(seed);evAplica();fila.length=0;conta();xMontaF();$('x1h').hidden=false}
 function xLobby(){X.esp='';X.emJogo=false;xLimpaF();menu();tela2('x1');X.pronto.add(eu1());xBc('pronto',{n:eu1()});xTela()}
 /* fantasma: cópia transparente do personagem do outro jogador, com o nick em cima */
 function xMontaF(){xLimpaF();const me=eu1();
@@ -1461,31 +1479,75 @@ async function atualizaCodigos(){
  if(cta?.id===id)return estado;
 }
 const premiosInicio=atualizaCodigos().then(estado=>{if(estado&&!$('menu').hidden&&G.e==='menu')menu()}).catch(()=>{});
+let acessoPainel=null;
 $('bcp').hidden=!temNet();
-$('bcp').onclick=async()=>{
+$('bcp').onclick=()=>{
  const id=cta?.id;
  tela2('codigos');
  $('cpLogin').hidden=!!id;
  $('cpResgate').hidden=!id;
- $('cpAdmin').hidden=true;$('cpInf').hidden=true;
  $('cpResposta').textContent='';
- $('cpCriado').textContent='';
  if(!id){$('cpConta').focus();return}
  $('cpCodigo').focus();
- try{
-  const estado=await atualizaCodigos();
-  if(!$('codigos').hidden&&cta?.id===id)mostraPaineis(id,estado);
- }catch(e){}
 };
 $('cpConta').onclick=()=>$('bco').click();
 /* ---------- painéis de ADM e de influencer ---------- */
 function mostraPaineis(id,estado){
- $('cpAdmin').hidden=!estado?.admin;
- $('cpInf').hidden=!(estado?.influencer||estado?.admin);
- // o ADM não precisa do formulário limitado de influencer, só da lista dos próprios códigos
- $('cpInfForm').hidden=!estado?.influencer;
- if(!$('cpInf').hidden)meusCodigos(id);
+ if(cta?.id!==id)return;
+ const dono=estado?.dono===true;
+ acessoPainel={id,dono,admin:estado?.admin===true||dono,influencer:estado?.influencer===true||dono};
+ $('cpAbrirDono').hidden=!dono;
+ $('cpAbrirAdmin').hidden=!acessoPainel.admin||dono;
+ $('cpAbrirInf').hidden=!acessoPainel.influencer;
 }
+
+async function atualizaAcessoPaineis(){
+ const id=cta?.id;
+ if(acessoPainel?.id!==id){
+  acessoPainel=null;
+  $('cpAbrirDono').hidden=true;
+  $('cpAbrirAdmin').hidden=true;
+  $('cpAbrirInf').hidden=true;
+ }
+ if(!id)return;
+ try{mostraPaineis(id,await atualizaCodigos())}
+ catch(e){mostraPaineis(id,null)}
+}
+function telaCodigos(painel){
+ $('cpAdmin').hidden=painel==='influencer';
+ $('cpKeyAdm').hidden=painel!=='dono';
+ $('cpPermissoesDono').hidden=painel!=='dono';
+ $('cpInf').hidden=painel!=='influencer';
+ $('cpLista').hidden=!painel;
+ $('cpTitulo').textContent={dono:'Painel do Dono',admin:'Painel de ADM',influencer:'Painel de Influencer'}[painel];
+ tela2('paineisCargos');
+}
+async function abrePainelCodigos(painel){
+ const id=cta?.id;
+ if(!id||acessoPainel?.id!==id||!acessoPainel[painel])return;
+ try{
+  const estado=await atualizaCodigos();
+  if($('menu').hidden||cta?.id!==id)return;
+  mostraPaineis(id,estado);
+  if(!acessoPainel[painel])return;
+  $('cpCriado').textContent='';
+  $('cpInfMsg').textContent='';
+  $('cpKeyBox').hidden=true;
+  $('cpKey').textContent='';
+  $('cpKeyMsg').textContent='';
+  $('cpTiraMsg').textContent='';
+  $('cpMeus').replaceChildren();
+  $('cpMeusVazio').hidden=true;
+  telaCodigos(painel);
+  $(painel==='influencer'?'cpInfCod':'cpNovo').focus();
+  meusCodigos(id);
+ }catch(e){
+  if(cta?.id===id&&!$('menu').hidden)diz('Não foi possível abrir o painel. Tente de novo.',2500);
+ }
+}
+$('cpAbrirDono').onclick=()=>abrePainelCodigos('dono');
+$('cpAbrirAdmin').onclick=()=>abrePainelCodigos('admin');
+$('cpAbrirInf').onclick=()=>abrePainelCodigos('influencer');
 async function meusCodigos(id){
  try{
   const l=await codigoRpc(id,'beco_meus_codigos');
@@ -1503,7 +1565,9 @@ async function meusCodigos(id){
 function copia(t,bt){const ok=()=>{const a=bt.textContent;bt.textContent='Copiado!';setTimeout(()=>bt.textContent=a,1200)};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{});else{const r=document.createRange();r.selectNodeContents($('cpKey'));getSelection().removeAllRanges();getSelection().addRange(r)}}
 async function criaKey(cargo){
- const id=cta?.id;if(!id)return;$('cpKeyMsg').textContent='Criando…';$('cpKeyBox').hidden=true;
+ const id=cta?.id;
+ if(!id||acessoPainel?.id!==id||!acessoPainel.admin||(cargo==='adm'&&!acessoPainel.dono))return;
+ $('cpKeyMsg').textContent='Criando…';$('cpKeyBox').hidden=true;
  try{const k=await codigoRpc(id,'beco_key_criar',{p_cargo:cargo});if(cta?.id!==id)return;
   if(typeof k=='string'&&/^(ADM|INF)-/.test(k)){$('cpKey').textContent=k;$('cpKeyBox').hidden=false;$('cpKeyMsg').textContent='Key de '+(cargo=='adm'?'ADM':'influencer')+' criada. Mande só para a pessoa certa: ela vale para uma conta.'}
   else $('cpKeyMsg').textContent=mensagensCodigo[k]||falhaCodigo}
@@ -1511,7 +1575,7 @@ async function criaKey(cargo){
 }
 $('cpKeyAdm').onclick=()=>criaKey('adm');$('cpKeyInf').onclick=()=>criaKey('influencer');
 $('cpKeyCopia').onclick=()=>copia($('cpKey').textContent,$('cpKeyCopia'));
-$('cpTira').onsubmit=async e=>{e.preventDefault();const id=cta?.id;if(!id)return;const n=$('cpTiraNick').value.trim();$('cpTiraMsg').textContent='Tirando…';
+$('cpTira').onsubmit=async e=>{e.preventDefault();const id=cta?.id;if(!id||acessoPainel?.id!==id||!acessoPainel.dono)return;const n=$('cpTiraNick').value.trim();$('cpTiraMsg').textContent='Tirando…';
  try{const r=await codigoRpc(id,'beco_cargo_tirar',{p_nick:n});if(cta?.id!==id)return;$('cpTiraMsg').textContent=r=='ok'?'Pronto: '+n+' não tem mais cargo.':r=='invalido'?'Você não pode tirar o seu próprio cargo.':mensagensCodigo[r]||falhaCodigo;if(r=='ok'){$('cpTira').reset();carregaTags(true)}}
  catch(e){if(cta?.id===id)$('cpTiraMsg').textContent=falhaCodigo}};
 $('cpInfForm').onsubmit=async e=>{e.preventDefault();const id=cta?.id,bt=$('cpInfCriar');if(!id||bt.disabled)return;
@@ -1523,7 +1587,8 @@ $('cpInfForm').onsubmit=async e=>{e.preventDefault();const id=cta?.id,bt=$('cpIn
   else $('cpInfMsg').textContent=mensagensCodigo[r]||falhaCodigo}
  catch(e){if(cta?.id===id)$('cpInfMsg').textContent=falhaCodigo}
  finally{bt.disabled=false}};
-$('cpVoltar').onclick=()=>menu();
+$('cpVoltar').onclick=menu;
+$('cpPainelVoltar').onclick=menu;
 $('cpResgate').onsubmit=async e=>{
  e.preventDefault();
  const id=cta?.id,botao=$('cpResgatar'),resposta=$('cpResposta');
@@ -1538,7 +1603,7 @@ $('cpResgate').onsubmit=async e=>{
   if(cta?.id!==id)return;
   const jaTemPrancha=sv.temPranchaYatta;
   const skin=LOOK[dados.premio_skin],jaTem=sv.tem.includes(dados.premio_skin);
-  if(dados.status==='cargo'){resposta.textContent=dados.cargo==='adm'?'Pronto! Agora sua conta é ADM.':'Pronto! Agora sua conta é Influencer. Seu painel apareceu aqui embaixo.';$('cpResgate').reset();mostraPaineis(id,dados);carregaTags(true);return}
+  if(dados.status==='cargo'){resposta.textContent=dados.cargo==='adm'?'Pronto! Agora sua conta é ADM.':'Pronto! Agora sua conta é Influencer.';$('cpResgate').reset();mostraPaineis(id,dados);carregaTags(true);return}
   if(dados.status==='resgatado'||dados.status==='ja_resgatado')aplicaPremios(id,dados);
   if(dados.status==='resgatado'){
    const premios=[];
@@ -1589,7 +1654,7 @@ $('xm').onclick=()=>{if(!xDono())return;X.modo=X.modo=='nocoin'?'normal':'nocoin
 $('xnx').onclick=()=>xAssiste(1);$('xsa').onclick=()=>{X.esp='';G.e='fim';tela2('fim');xPlacar()};$('rv').onclick=()=>menu();
 /* manda o tempo para o ranking; devolve null se o apelido for de uma conta de outra pessoa */
 /* anti-cheat: o servidor anota quando a corrida começou e só aceita tempos que cabem no tempo real que passou */
-let nCor=0;function pedeCorrida(){const k=++nCor;G.cid=null;G.semAC=false;if(!cta||!temNet())return;api('rpc/inicia_corrida','',{method:'POST',body:'{}'}).then(r=>r.json()).then(id=>{if(k==nCor&&typeof id=='string')G.cid=id}).catch(x=>{if(k==nCor)G.semAC=x.st==404})}
+let nCor=0;function pedeCorrida(){const k=++nCor;G.cid=null;G.semAC=false;if(G.adm||G.treino||!cta||!temNet())return;api('rpc/inicia_corrida','',{method:'POST',body:'{}'}).then(r=>r.json()).then(id=>{if(k==nCor&&typeof id=='string')G.cid=id}).catch(x=>{if(k==nCor)G.semAC=x.st==404})}
 async function mandaRank(n,m){const eu={n,m};if(G.adm||G.treino){$('rt').textContent='Corrida com poder de ADM não entra no ranking.';return null}
  /* enquanto a verificação não existir no servidor, envia do jeito antigo */
  if(temNet()&&!G.cid&&G.semAC){try{await rede('',{method:'POST',body:JSON.stringify({nome:n,segundos:m}),headers:{Prefer:'return=minimal'}})}catch(x){$('rt').textContent='Não deu para salvar no ranking.';return null}}
@@ -1624,26 +1689,50 @@ function missoes(){$('mx').textContent='Multiplicador x'+sv.mult;$('ml').innerHT
 $('bo').onclick=loja2;$('bdd').onclick=desafioTela;$('dv').onclick=()=>menu();$('ov').onclick=()=>menu();$('bmi').onclick=missoes;$('mv').onclick=()=>menu();
 $('bpr').onclick=usaPrancha;$('bfg').onclick=usaFoguete;
 $('sk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!sv.tem.includes(i)){if(LOOK[i].evento||LOOK[i].codigo||sv.moedas<LOOK[i].p)return;sv.moedas-=LOOK[i].p;sv.tem.push(i);nota(440,.35,'triangle',.22,1320)}sv.sk=i;salva();veste(i);loja()};
-const ini=()=>{liga();G.pago=0;G.treino=false;comeca();G.adm=truca();if(G.adm)setTimeout(()=>{if(G.adm&&G.e=='corre')diz('Poder de ADM ligado: não conta no ranking',2000)},2400);pedeCorrida();if(ADM.ini){G.d=ADM.ini;G.ger+=ADM.ini;G.n=1;limpa();G.dicas=[];G.prxP=G.d+150}};
-$('bj').onclick=ini;$('bd').onclick=()=>G.x1&&X.sala?xLobby():ini();$('bl').onclick=loja;$('bn').onclick=$('bm').onclick=()=>{if(X.sala)xSai();menu()};$('bf').onclick=menu;
-/*ADM*/const admV=()=>{$('af').hidden=ADM.ok;$('ap').hidden=!ADM.ok;$('am').textContent=fmt(sv.moedas);const L={inv:['Invencível',ADM.inv],ima:['Ímã infinito',ADM.ima],dobro:['Pontos em dobro',ADM.dobro],siri:['Siri',ADM.siri]};
- for(const b of $('ap').querySelectorAll('button')){const a=b.dataset.a;if(L[a]){b.textContent=L[a][0]+': '+(L[a][1]?'sim':'não');b.setAttribute('aria-pressed',L[a][1])}if(a=='vel')b.textContent='Velocidade: '+String(ADM.vel).replace('.',',')+'x';if(a=='ini')b.textContent='Começar em: '+fmt(ADM.ini)+' m';if(a=='zera')b.textContent='Apagar progresso'}};
-const abreAdm=()=>{$('ae').textContent='';$('as').value='';admV();tela2('adm')};$('ba').onclick=abreAdm;
-/* entrada escondida: 5 toques seguidos no título */
-let tqs=[];document.querySelector('#menu h1').onclick=()=>{const n=Date.now();tqs=[...tqs.filter(t=>n-t<2500),n];if(tqs.length>=5){tqs=[];abreAdm()}};$('ax').onclick=()=>menu();
-$('af').onsubmit=async e=>{e.preventDefault();try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pega-o-beco:'+$('as').value.trim()));ADM.ok=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')=='2e3420029b374e5f702db575a8e798aef59aaa8f2f3796e56b31778ac92c4e3c'}catch(x){}$('as').value='';$('ae').textContent=ADM.ok?'':'Senha errada.';if(ADM.ok)$('as').blur();admV()};
-let zc=false;$('ap').onclick=e=>{const b=e.target.closest('button');if(!b||!ADM.ok)return;const a=b.dataset.a;
- if(a=='zera'){if(!zc){zc=true;b.textContent='Toque de novo para apagar tudo';return}Object.assign(sv,{rankT:[],rec:0,moedas:0,sk:0,tem:[0],temFaisca:false,pr:3,mult:1,up:{},dpr:0,dia:null});novaMis();salva();veste(0)}
- zc=false;if(a=='skins'){sv.tem=LOOK.map((_,i)=>i).filter(i=>sv.tem.includes(i)||(!LOOK[i].codigo&&!LOOK[i].evento));salva();b.textContent='Tudo liberado!';return}
- if(a=='mil'){sv.moedas+=1000;salva()}
- if(a=='pr5'){sv.pr+=5;salva()}
- if(a=='mis'){sv.mis.forEach(m=>{m.p=m.n;m.c=1});sv.mult++;novaMis();salva();b.textContent='Multiplicador x'+sv.mult;return}
- if(a in ADM&&typeof ADM[a]=='boolean')ADM[a]=!ADM[a];
- if(a=='vel'){const v=[1,1.25,1.5,2,.5,.75];ADM.vel=v[(v.indexOf(ADM.vel)+1)%v.length]}
- if(a=='ini'){const v=[0,500,1000,3000];ADM.ini=v[(v.indexOf(ADM.ini)+1)%v.length]}
- admV()};
-/*FIM-ADM*/const som=()=>$('bs').textContent='Som: '+(sv.som?'ligado':'desligado');$('bs').onclick=()=>{sv.som=!sv.som;salva();som();liga()};
-$('br').onclick=()=>{const c=custo();if(sv.moedas<c)return;sv.moedas-=c;G.nrev=(G.nrev|0)+1;salva();revive()};
+function iniciaSolo(config=null){
+ Object.assign(ADM,admPadrao,config);
+ liga();G.pago=0;G.treino=false;comeca();
+ G.adm=!!config;
+ pedeCorrida();
+ if(ADM.ini){
+  G.d=ADM.ini;G.ger+=ADM.ini;G.n=1;G.dicas=[];G.prxP=G.d+150;
+ }
+ if(G.adm)diz('Corrida de teste: sem ranking',2200);
+}
+$('bj').onclick=()=>iniciaSolo();
+$('bd').onclick=()=>G.x1&&X.sala?xLobby():iniciaSolo();
+$('bl').onclick=loja;$('bn').onclick=$('bm').onclick=()=>{if(X.sala)xSai();menu()};$('bf').onclick=menu;
+
+$('cpTesteAdm').onclick=()=>{
+ if(!cta||acessoPainel?.id!==cta.id||!acessoPainel.admin)return;
+ $('admTesteMsg').textContent='';
+ tela2('adm');
+ $('admVel').focus();
+};
+$('ax').onclick=()=>telaCodigos(acessoPainel?.dono?'dono':'admin');
+$('admTeste').onsubmit=async e=>{
+ e.preventDefault();
+ const id=cta?.id;
+ if(!id||acessoPainel?.id!==id||!acessoPainel.admin||$('adm').hidden)return;
+ const form=$('admTeste');
+ if(!form.reportValidity())return;
+ const config={
+  vel:$('admVel').valueAsNumber, ini:$('admDist').valueAsNumber,
+  inv:$('admInv').checked, ima:$('admIma').checked, dobro:$('admDobro').checked,
+  prancha:$('admPrancha').checked,siri:!$('admSemSiri').checked
+ };
+ try{
+  const estado=await atualizaCodigos();
+  if(cta?.id!==id||$('adm').hidden)return;
+  mostraPaineis(id,estado);
+  if(!estado?.admin){menu();return}
+  iniciaSolo(config);
+ }catch(e){
+  if(cta?.id===id&&!$('adm').hidden)$('admTesteMsg').textContent='Não foi possível verificar seu cargo. Tente de novo.';
+ }
+};
+const som=()=>$('bs').textContent='Som: '+(sv.som?'ligado':'desligado');$('bs').onclick=()=>{sv.som=!sv.som;salva();som();liga()};
+$('br').onclick=()=>{if(G.adm)return;const c=custo();if(sv.moedas<c)return;sv.moedas-=c;G.nrev=(G.nrev|0)+1;salva();revive()};
 const pausa=()=>{if(G.e=='corre'||G.e=='conta'){G.e='pausa';$('pm').innerHTML=misHTML();tela2('pausa')}},volta=()=>{if(G.e=='pausa')conta()};
 function conta(){G.e='conta';G.ct=3;tela2('corre');diz('3',800);nota(520,.12,'sine',.18)}
 $('bp').onclick=pausa;
@@ -1653,7 +1742,7 @@ const telaCheia=()=>{try{if(noFs()){const e=document.documentElement;const p=(e.
 const fsTxt=()=>{$('bfs').textContent=noFs()?'Tela cheia':'Sair da tela cheia'};$('bfs').hidden=$('bfh').hidden=!fsOk;$('bfs').onclick=$('bfh').onclick=telaCheia;document.addEventListener('fullscreenchange',fsTxt);document.addEventListener('webkitfullscreenchange',fsTxt);$('bc').onclick=volta;document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()});
 /* ---------- controles ---------- */
 const K={ArrowLeft:()=>lado(-1),KeyA:()=>lado(-1),ArrowRight:()=>lado(1),KeyD:()=>lado(1),ArrowUp:pula,KeyW:pula,Space:pula,ArrowDown:desce,KeyS:desce,KeyE:usaPrancha,KeyF:usaFoguete,KeyQ:usaFoguete,ShiftLeft:usaPrancha,ShiftRight:usaPrancha};
-addEventListener('keydown',e=>{if(e.code=='Escape'||e.code=='KeyP'){G.e=='pausa'?volta():pausa();return}if(G.e!='corre'){if((e.code=='Enter'||e.code=='Space')&&e.target==document.body&&!e.repeat){if(G.e=='menu'&&!$('menu').hidden||G.e=='fim')ini();else volta()}return}if(K[e.code]){e.preventDefault();if(!e.repeat)K[e.code]()}});
+addEventListener('keydown',e=>{if(e.code=='Escape'||e.code=='KeyP'){G.e=='pausa'?volta():pausa();return}if(G.e!='corre'){if((e.code=='Enter'||e.code=='Space')&&e.target==document.body&&!e.repeat){if(G.e=='menu'&&!$('menu').hidden||G.e=='fim')iniciaSolo();else volta()}return}if(K[e.code]){e.preventDefault();if(!e.repeat)K[e.code]()}});
 /* Leitor de gestos. Cada dedo é lido sozinho, então dá para alternar dois polegares.
    A âncora anda junto com o dedo enquanto ele segue na mesma direção: um deslize longo vale um só,
    e qualquer volta ou virada é medida a partir do ponto exato em que o dedo mudou de rumo. */
