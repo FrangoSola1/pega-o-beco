@@ -100,6 +100,11 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 #codigos .premios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #codigos .premios label{display:grid;gap:4px;min-width:0}
 #codigos h3{margin:14px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font:800 12px/1.55 "Baloo 2",system-ui,sans-serif;vertical-align:middle;letter-spacing:.02em;white-space:nowrap}
+.tag.adm{background:#f2543d;color:#fff}.tag.inf{background:#7b4dd8;color:#fff}
+#codigos .keyv{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#codigos .keyv code{font:800 18px ui-monospace,monospace;user-select:all;-webkit-user-select:all;background:#fff;border:2px dashed var(--ink);border-radius:10px;padding:4px 10px}
+#codigos .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cpMeus{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;text-align:left}#cpMeus li{background:#fff;border-radius:12px;padding:6px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}#cpMeus small{grid-column:1;opacity:.8}#cpMeus button{grid-column:2;grid-row:1/3;width:auto;min-height:36px;padding:4px 12px;font-size:14px}
 #codigos p[role=status]{margin:0;font-weight:800}
 </style></head><body>
 <canvas id="c" aria-label="Jogo Pega o Beco!"></canvas><div id="film" aria-hidden="true"><i></i><i></i></div><div id="evh" hidden></div>
@@ -143,9 +148,36 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <select id="cpPranchaSkin"><option value="">Sem skin</option><option value="yatta">YATTA</option></select>
 <label for="cpLimite">Quantas pessoas podem usar</label>
 <input id="cpLimite" type="number" min="1" max="1000000" placeholder="Vazio = sem limite">
+<label for="cpPara">Entregar para um influencer (nick, opcional)</label>
+<input id="cpPara" maxlength="12" pattern="[A-Za-z0-9_]{3,12}" autocomplete="off" spellcheck="false" placeholder="Fica com você se ficar vazio">
 <button id="cpCriar">Criar código</button>
 <p id="cpCriado" role="status"></p>
 </form>
+<h3>Keys de cargo</h3>
+<p>Cada key vale para uma conta só. A pessoa resgata a key aqui em Códigos e ganha o cargo.</p>
+<div class="g2"><button id="cpKeyAdm" type="button">Criar key de ADM</button><button id="cpKeyInf" type="button">Criar key de influencer</button></div>
+<div class="keyv" id="cpKeyBox" hidden><code id="cpKey"></code><button id="cpKeyCopia" type="button" style="width:auto">Copiar</button></div>
+<p id="cpKeyMsg" role="status"></p>
+<h3>Tirar cargo</h3>
+<form id="cpTira"><label for="cpTiraNick">Nick da conta</label><input id="cpTiraNick" required maxlength="12" pattern="[A-Za-z0-9_]{3,12}" autocomplete="off" spellcheck="false"><button>Tirar ADM / influencer</button><p id="cpTiraMsg" role="status"></p></form>
+</div>
+<div id="cpInf" hidden>
+<h3>Painel de influencer</h3>
+<form id="cpInfForm">
+<label for="cpInfCod">Seu código</label>
+<input id="cpInfCod" required minlength="4" maxlength="24" pattern="[A-Za-z0-9_\-]{4,24}" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<div class="premios">
+<label for="cpInfMoedas">Moedas (até 500)<input id="cpInfMoedas" type="number" min="0" max="500" value="100" required></label>
+<label for="cpInfPranchas">Pranchas (até 3)<input id="cpInfPranchas" type="number" min="0" max="3" value="0" required></label>
+</div>
+<label for="cpInfLimite">Quantas pessoas podem usar (até 500)</label>
+<input id="cpInfLimite" type="number" min="1" max="500" value="100" required>
+<button id="cpInfCriar">Criar meu código</button>
+<p id="cpInfMsg" role="status"></p>
+</form>
+<h3>Seus códigos</h3>
+<p id="cpMeusVazio">Os códigos que você criar ou receber do ADM aparecem aqui.</p>
+<ul id="cpMeus"></ul>
 </div>
 <div class="g"><button id="cpVoltar">Voltar</button></div>
 </div></section>
@@ -968,7 +1000,7 @@ function jazz(){if(jz.t<ac.currentTime)jz.t=ac.currentTime+.08;
   jz.t+=4*JB;jz.c++}}
 function musica(){if(!ac||!sv.som||G.e!='corre')return;if(typeof evVale=='function'&&evVale()){jazz();return}if(prox<ac.currentTime)prox=ac.currentTime+.05;while(prox<ac.currentTime+.15){const s=pas%16,b=BAIXO[(pas/16|0)%4];if(s%4==0)nota(b[s%8?1:0],.2,'sine',.34,b[s%8?1:0],prox);if([2,5,8,11,14].includes(s))nota(2400,.03,'square',.025,1800,prox);const m=MEL[pas%32];if(m&&(pas/64|0)%2==0)nota(m,.16,'triangle',.075,m,prox);prox+=.125;pas++}}
 /* ---------- painel ADM: vale só enquanto a página está aberta ---------- */
-const ADM={ok:false,inv:false,ima:false,dobro:false,siri:true,vel:1,ini:0},truca=()=>ADM.inv||ADM.ima||ADM.dobro||ADM.vel!=1||ADM.ini>0;
+const ADM={ok:false,inv:false,ima:false,dobro:false,siri:true,vel:1,ini:0},truca=()=>ADM.inv||ADM.ima||ADM.dobro||ADM.vel!=1||ADM.ini>0||!ADM.siri;/* qualquer poder de ADM ligado: a corrida não vale ranking */
 /* ---------- jogo ---------- */
 const G={e:'menu',d:0,v:0,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},obs:[],moe:[],itens:[],ger:0,livre:0,prxP:150,reviveu:false,t:0,tf:0,combo:0,buf:0};
 let msgT;const diz=(t,ms=1300)=>{const m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeout(msgT);msgT=setTimeout(()=>m.style.opacity=0,ms)};
@@ -1118,7 +1150,7 @@ function passo(dt){G.t+=dt;
  G.v=vel(G.d);if(G.fog>0){G.fog-=dt;const k=Math.max(0,Math.min(1,(FOG-G.fog)*2.2,G.fog*1.5));G.v+=(95-G.v)*k;G.fogD+=G.v*dt;if((G.fb=(G.fb||0)+dt)>.03){G.fb=0;solta(G.x+(R()-.5)*.3,G.y+1.05,.9,1,1.4,1)}}G.d+=G.v*dt;G.pts+=G.v*dt*(G.pw.dobro>0?2:1)*sv.mult;mis('dist',G.d);mis('pts',G.pts);
  if(G.pw.prancha>0&&(G.pb=(G.pb||0)+dt)>.07){G.pb=0;solta(G.x+(R()-.5)*.5,G.y+.08,.6,1,1.2)}
  if(sv.sk==5&&(G.br=(G.br||0)+dt)>.045){G.br=0;solta(G.x+(R()-.5)*.4,G.y+.25+R()*.7,.35,1,1.6,1)}
- if(ADM.ima)G.pw.ima=G.pwM.ima=dur('ima');if(ADM.dobro)G.pw.dobro=G.pwM.dobro=dur('dobro');if(!ADM.siri)G.cac=0;if(truca())G.adm=true;
+ if(ADM.ima)G.pw.ima=G.pwM.ima=dur('ima');if(ADM.dobro)G.pw.dobro=G.pwM.dobro=dur('dobro');if(!ADM.siri)G.cac=0;if(truca()&&!G.adm){G.adm=true;diz('Poder de ADM: essa corrida não conta no ranking',1800)}
  G.trop-=dt;G.inv-=dt;G.des-=dt;G.buf-=dt;G.coy-=dt;G.tonto-=dt;for(const k in G.pw)G.pw[k]-=dt;
  while(G.ger<G.d+155)gera();
  {const q=zona(G.d);if(q.t<0&&q.z!==G.zc){if(G.zc!=null){diz(LOOKS[q.z].n,1600);mis('tun')}G.zc=q.z}}
@@ -1306,9 +1338,9 @@ function xLimpaF(){for(const n in X.fant){const F=X.fant[n];sc.remove(F.g);F.g.t
 function xExpulsa(n){if(!xDono())return;X.ban.add(n);xBc('expulsa',{n,por:eu1()});delete X.pres[n];X.pronto.delete(n);xLista()}
 function xSai(){X.ban=new Set();X.esp='';X.modo='normal';X.ev=true;clearInterval(X.hb);clearInterval(X.iv);const w=X.ws;X.ws=null;if(w){w.onclose=null;try{if(w.readyState==1)w.send(JSON.stringify({topic:xTop(),event:'phx_leave',payload:{},ref:'9',join_ref:'1'}));w.close()}catch(e){}}X.sala='';X.pres={};X.pronto=new Set();X.jog={};X.ids=[];X.emJogo=false;xLimpaF()}
 const xOrdem=()=>Object.values(X.pres).sort((a,b)=>a.t-b.t||(a.n<b.n?-1:1)),xDono=()=>{const o=xOrdem();return o.length&&o[0].n==eu1()};
-function xTela(){const ok=!!cta,naSala=!!X.sala;$('xo').hidden=ok;$('xa').hidden=!ok||naSala;$('xb').hidden=!naSala;if(naSala)xLista()}
+function xTela(){carregaTags().then(()=>{if(X.sala)xLista()});const ok=!!cta,naSala=!!X.sala;$('xo').hidden=ok;$('xa').hidden=!ok||naSala;$('xb').hidden=!naSala;if(naSala)xLista()}
 function xLista(){if(!X.sala)return;$('xcod').textContent=X.sala;const o=xOrdem(),d=xDono(),me=eu1();
- $('xl').replaceChildren(...o.map((p,i)=>{const li=document.createElement('li');if(p.n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span');a.textContent=limpo(p.n)+(i==0?' (dono)':'');b.textContent=X.pronto.has(p.n)?'na sala':'correndo';li.append(a,b);if(d&&p.n!=me){const r=document.createElement('button');r.textContent='Remover';r.onclick=()=>xExpulsa(p.n);li.append(r)}return li}));
+ $('xl').replaceChildren(...o.map((p,i)=>{const li=document.createElement('li');if(p.n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span');a.textContent=limpo(p.n)+(i==0?' (dono)':'');comTag(a,p.n);b.textContent=X.pronto.has(p.n)?'na sala':'correndo';li.append(a,b);if(d&&p.n!=me){const r=document.createElement('button');r.textContent='Remover';r.onclick=()=>xExpulsa(p.n);li.append(r)}return li}));
  $('xm').hidden=!d;$('xm').textContent='Modo: '+(X.modo=='nocoin'?'No coin':'Normal')+' (trocar)';$('xev').hidden=!d||!evOn();$('xev').textContent='Evento Desenho Antigo: '+(X.ev?'ligado':'desligado')+' (trocar)';$('xmd').textContent=(evOn()?(X.ev?'Com o evento (filtro, jazz e chefão). ':'Sem o evento. '):'')+(X.modo=='nocoin'?'Modo No coin: pegou moeda, perdeu! Sem itens na pista.':'Modo normal: ganha quem for mais longe.');
  const prontos=o.filter(p=>X.pronto.has(p.n)).length;$('xg').hidden=!d;$('xg').disabled=prontos<2;
  $('xs').textContent=o.length<2?'Esperando alguém entrar com o código…':!d?'Esperando o dono da sala começar…':prontos<2?'Esperando os outros voltarem para a sala…':`${Math.min(10,prontos)} jogadores prontos. Pode começar!`}
@@ -1355,7 +1387,7 @@ const xDist=n=>{const j=X.jog[n];return n==eu1()?(j&&j.fim?j.dF:G.d):j?(j.fim?j.
 function xTick(){if(!X.sala||!G.x1||!X.emJogo)return;const me=eu1(),j=X.jog[me];
  X.k=(X.k||0)+1;const cada=X.ids.length>7?3:X.ids.length>4?2:1;if(G.e=='corre'&&j&&X.k%cada==0){xBc('pos',{n:me,d:Math.round(G.d*10)/10,x:Math.round(G.x*100)/100,y:Math.round(G.y*100)/100,r:G.rol>0,v:Math.round(G.v)});j.d=G.d}
  if(G.e=='esp'){const j=X.jog[X.esp];if(j)$('xed').textContent=fmt(j.d)+' m'}
- if(G.e=='corre'||G.e=='pausa'||G.e=='conta'||G.e=='cai'){const ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a));$('x1h').replaceChildren(...ls.map((n,i)=>[n,i]).filter(([n,i])=>i<5||n==me).map(([n,i])=>{const dv=document.createElement('div');if(n==me)dv.className='eu';const a=document.createElement('span'),b=document.createElement('span');a.textContent=`${i+1}º ${n==me?'Você':n}`;const jj=X.jog[n];b.textContent=jj&&jj.saiu?'saiu':jj&&jj.fim?'caiu':fmt(xDist(n))+' m';dv.append(a,b);return dv}))}
+ if(G.e=='corre'||G.e=='pausa'||G.e=='conta'||G.e=='cai'){const ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a));$('x1h').replaceChildren(...ls.map((n,i)=>[n,i]).filter(([n,i])=>i<5||n==me).map(([n,i])=>{const dv=document.createElement('div');if(n==me)dv.className='eu';const a=document.createElement('span'),b=document.createElement('span');a.textContent=`${i+1}º ${n==me?'Você':n}`;comTag(a,n);const jj=X.jog[n];b.textContent=jj&&jj.saiu?'saiu':jj&&jj.fim?'caiu':fmt(xDist(n))+' m';dv.append(a,b);return dv}))}
  if(G.e=='fim')xPlacar()}
 /* espectador: depois de perder, a câmera segue quem ainda está correndo (a pista é a mesma, então dá para mostrar tudo) */
 const xVivos=()=>X.ids.filter(n=>n!=eu1()&&X.jog[n]&&!X.jog[n].fim&&!X.jog[n].saiu&&X.fant[n]);
@@ -1367,20 +1399,25 @@ function xFim(){const me=eu1(),j=X.jog[me];if(j){j.fim=true;j.dF=G.d}xBc('fim',{
 function xPlacar(){if(!G.x1||G.e!='fim'||!X.ids.length)return;const me=eu1(),ls=X.ids.slice().sort((a,b)=>xDist(b)-xDist(a)),fimT=ls.every(n=>{const j=X.jog[n];return!j||j.fim||j.saiu})||Date.now()>X.fimEm;
  let bt=null;if(!fimT&&xVivos().length){bt=document.createElement('button');bt.className='p';bt.textContent='Assistir quem está correndo';bt.onclick=()=>xAssiste(0)}
  const h=document.createElement('p');h.textContent=fimT?(ls[0]==me?'Você venceu! 🏆':ls[0]+' venceu!'):'Esperando os outros terminarem…';
- const ol=document.createElement('ol');ol.className='xl';ol.append(...ls.map((n,i)=>{const li=document.createElement('li');if(n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span'),j=X.jog[n];a.textContent=`${i+1}º ${n==me?n+' (você)':n}`;b.textContent=fmt(xDist(n))+' m'+(j&&j.saiu?' (saiu)':j&&!j.fim&&!fimT?' correndo':'');li.append(a,b);return li}));
+ const ol=document.createElement('ol');ol.className='xl';ol.append(...ls.map((n,i)=>{const li=document.createElement('li');if(n==me)li.className='eu';const a=document.createElement('b'),b=document.createElement('span'),j=X.jog[n];a.textContent=`${i+1}º ${n==me?n+' (você)':n}`;comTag(a,n);b.textContent=fmt(xDist(n))+' m'+(j&&j.saiu?' (saiu)':j&&!j.fim&&!fimT?' correndo':'');li.append(a,b);return li}));
  $('x1p').replaceChildren(...(bt?[h,ol,bt]:[h,ol]))}
 const xCodigo=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<4;i++)c+=A[Math.random()*A.length|0];return c};
-function contaUI(){const ok=!!cta;$('cf').hidden=ok;$('cl').hidden=!ok;$('ci').textContent=ok?`Você está na conta ${cta.n}. Seu progresso é salvo na nuvem sozinho.`:'';$('bco').textContent=ok?'Conta: '+cta.n:'Conta'}
+function contaUI(){const ok=!!cta;$('cf').hidden=ok;$('cl').hidden=!ok;$('ci').textContent=ok?`Você está na conta ${cta.n}. Seu progresso é salvo na nuvem sozinho.`:'';if(ok){const t=tagEl(cta.n);if(t)$('ci').append(' Cargo: ',t)}$('bco').textContent=ok?'Conta: '+cta.n:'Conta'}
 const tempo=s=>{s=Math.max(0,+s||0);const d=Math.floor(s*10+1e-6),m=Math.floor(d/600),q=d%600;return m?m+':'+String(Math.floor(q/10)).padStart(2,'0')+','+q%10:Math.floor(q/10)+','+q%10+' s'};
 /* um apelido aparece uma vez só no ranking, com o melhor tempo dele */
 const chave=n=>limpo(n).toLowerCase(),melhor=l=>{const b=new Map();for(const p of l){const k=chave(p.n);if(!k)continue;if(!b.has(k)||+p.m>+b.get(k).m)b.set(k,p)}return[...b.values()].sort((a,b)=>b.m-a.m)};
 sv.rankT=melhor(sv.rankT||[]).slice(0,10);
 const entra=m=>temNet()||sv.rankT.length<10||m>sv.rankT[sv.rankT.length-1].m;
-const lista=(l,eu)=>{$('rl').replaceChildren(...l.map((p,i)=>{const li=document.createElement('li');if(eu&&chave(p.n)==chave(eu.n))li.className='eu';for(const t of[i+1,limpo(p.n)||'Sem nome',tempo(p.m)]){const b=document.createElement('b');b.textContent=t;li.append(b)}return li}))};
-async function ranking(eu){tela2('rank');lista(melhor(sv.rankT),eu);const vazio='Ninguém ainda. Fique 5 segundos ou mais sem pegar moeda!';
+/* tags de cargo (ADM / Influencer) do lado do nick; a lista vem do servidor e fica guardada 1 minuto */
+let TAGS={},tagsT=0;
+async function carregaTags(forca){if(!temNet()||!forca&&Date.now()-tagsT<6e4)return;tagsT=Date.now();try{const t=await(await api('rpc/beco_tags','',{method:'POST',body:'{}'})).json();if(t&&typeof t=='object'&&!Array.isArray(t)){TAGS=t;contaUI()}}catch(e){tagsT=0}}
+function tagEl(n){const k=TAGS[String(n||'').toLowerCase()];if(k!='adm'&&k!='inf')return null;const t=document.createElement('span');t.className='tag '+k;t.textContent=k=='adm'?'ADM':'Influencer';return t}
+const comTag=(el,n)=>{const t=tagEl(n);if(t)el.append(t);return el};
+const lista=(l,eu)=>{$('rl').replaceChildren(...l.map((p,i)=>{const li=document.createElement('li');if(eu&&chave(p.n)==chave(eu.n))li.className='eu';[i+1,limpo(p.n)||'Sem nome',tempo(p.m)].forEach((t,j)=>{const b=document.createElement('b');b.textContent=t;if(j==1)comTag(b,p.n);li.append(b)});return li}))};
+async function ranking(eu){tela2('rank');carregaTags().then(()=>{if(!$('rank').hidden)lista(melhor(sv.rankT),eu)});lista(melhor(sv.rankT),eu);const vazio='Ninguém ainda. Fique 5 segundos ou mais sem pegar moeda!';
  if(!temNet()){$('rs').textContent=sv.rankT.length?'Quem ficou mais tempo sem pegar moeda neste aparelho.':vazio;return}
  $('rs').textContent='Buscando o ranking…';try{const r=await(await rede('?select=n:nome,m:segundos&order=segundos.desc&limit=300')).json(),l=melhor(r).slice(0,20);lista(l,eu);$('rs').textContent=l.length?'Os 20 do mundo que ficaram mais tempo sem pegar moeda.':vazio}catch(e){$('rs').textContent='Sem conexão com o ranking. Mostrando só este aparelho.'}}
-$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();const progressoInicial=puxa();
+$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();carregaTags();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();setTimeout(()=>carregaTags(),1500);const progressoInicial=puxa();
 /* ---------- códigos promocionais ---------- */
 const codigoRpc=async(id,nome,corpo={})=>(await api('rpc/'+nome,'',{method:'POST',body:JSON.stringify(corpo)},id)).json();
 const codigoNormalizado=id=>$(id).value.trim().toUpperCase();
@@ -1391,7 +1428,11 @@ const mensagensCodigo={
  sem_conta:'Entre na sua conta para resgatar.',
  sem_permissao:'Sua conta não tem permissão para criar códigos.',
  ja_existe:'Esse código já existe.',
- esgotado:'Esse código já foi usado pelo número máximo de pessoas.'
+ esgotado:'Esse código já foi usado pelo número máximo de pessoas.',
+ key_usada:'Essa key já foi usada por outra conta.',
+ nao_achou:'Não achei nenhuma conta com esse nick.',
+ nao_influencer:'Essa conta não é influencer. Mande uma key de influencer para ela primeiro.',
+ muitos:'Você já tem 30 códigos. Esse é o máximo.'
 };
 const falhaCodigo='Não foi possível conectar ao serviço de códigos. Tente de novo.';
 function aplicaPremios(id,estado){
@@ -1426,17 +1467,62 @@ $('bcp').onclick=async()=>{
  tela2('codigos');
  $('cpLogin').hidden=!!id;
  $('cpResgate').hidden=!id;
- $('cpAdmin').hidden=true;
+ $('cpAdmin').hidden=true;$('cpInf').hidden=true;
  $('cpResposta').textContent='';
  $('cpCriado').textContent='';
  if(!id){$('cpConta').focus();return}
  $('cpCodigo').focus();
  try{
   const estado=await atualizaCodigos();
-  if(!$('codigos').hidden&&cta?.id===id)$('cpAdmin').hidden=!estado?.admin;
+  if(!$('codigos').hidden&&cta?.id===id)mostraPaineis(id,estado);
  }catch(e){}
 };
 $('cpConta').onclick=()=>$('bco').click();
+/* ---------- painéis de ADM e de influencer ---------- */
+function mostraPaineis(id,estado){
+ $('cpAdmin').hidden=!estado?.admin;
+ $('cpInf').hidden=!(estado?.influencer||estado?.admin);
+ // o ADM não precisa do formulário limitado de influencer, só da lista dos próprios códigos
+ $('cpInfForm').hidden=!estado?.influencer;
+ if(!$('cpInf').hidden)meusCodigos(id);
+}
+async function meusCodigos(id){
+ try{
+  const l=await codigoRpc(id,'beco_meus_codigos');
+  if(cta?.id!==id||!Array.isArray(l))return;
+  $('cpMeusVazio').hidden=l.length>0;
+  $('cpMeus').replaceChildren(...l.map(c=>{
+   const li=document.createElement('li'),b=document.createElement('b'),sm=document.createElement('small'),bt=document.createElement('button');
+   b.textContent=c.codigo;
+   const pr=[];if(c.moedas)pr.push(fmt(c.moedas)+' moedas');if(c.pranchas)pr.push(c.pranchas+(c.pranchas==1?' prancha':' pranchas'));if(c.skin!=null&&LOOK[c.skin])pr.push('skin '+LOOK[c.skin].n);if(c.prancha_yatta)pr.push('prancha YATTA');
+   sm.textContent=pr.join(' + ')+' · usado por '+fmt(c.usados)+(c.limite?' de '+fmt(c.limite)+' pessoas':' pessoas (sem limite)');
+   bt.type='button';bt.textContent='Copiar';bt.onclick=()=>copia(c.codigo,bt);
+   li.append(b,sm,bt);return li}));
+ }catch(e){}
+}
+function copia(t,bt){const ok=()=>{const a=bt.textContent;bt.textContent='Copiado!';setTimeout(()=>bt.textContent=a,1200)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{});else{const r=document.createRange();r.selectNodeContents($('cpKey'));getSelection().removeAllRanges();getSelection().addRange(r)}}
+async function criaKey(cargo){
+ const id=cta?.id;if(!id)return;$('cpKeyMsg').textContent='Criando…';$('cpKeyBox').hidden=true;
+ try{const k=await codigoRpc(id,'beco_key_criar',{p_cargo:cargo});if(cta?.id!==id)return;
+  if(typeof k=='string'&&/^(ADM|INF)-/.test(k)){$('cpKey').textContent=k;$('cpKeyBox').hidden=false;$('cpKeyMsg').textContent='Key de '+(cargo=='adm'?'ADM':'influencer')+' criada. Mande só para a pessoa certa: ela vale para uma conta.'}
+  else $('cpKeyMsg').textContent=mensagensCodigo[k]||falhaCodigo}
+ catch(e){if(cta?.id===id)$('cpKeyMsg').textContent='Não deu para criar a key. Rode o SQL novo de cargos no Supabase.'}
+}
+$('cpKeyAdm').onclick=()=>criaKey('adm');$('cpKeyInf').onclick=()=>criaKey('influencer');
+$('cpKeyCopia').onclick=()=>copia($('cpKey').textContent,$('cpKeyCopia'));
+$('cpTira').onsubmit=async e=>{e.preventDefault();const id=cta?.id;if(!id)return;const n=$('cpTiraNick').value.trim();$('cpTiraMsg').textContent='Tirando…';
+ try{const r=await codigoRpc(id,'beco_cargo_tirar',{p_nick:n});if(cta?.id!==id)return;$('cpTiraMsg').textContent=r=='ok'?'Pronto: '+n+' não tem mais cargo.':r=='invalido'?'Você não pode tirar o seu próprio cargo.':mensagensCodigo[r]||falhaCodigo;if(r=='ok'){$('cpTira').reset();carregaTags(true)}}
+ catch(e){if(cta?.id===id)$('cpTiraMsg').textContent=falhaCodigo}};
+$('cpInfForm').onsubmit=async e=>{e.preventDefault();const id=cta?.id,bt=$('cpInfCriar');if(!id||bt.disabled)return;
+ const codigo=codigoNormalizado('cpInfCod'),moedas=$('cpInfMoedas').valueAsNumber,pranchas=$('cpInfPranchas').valueAsNumber,limite=$('cpInfLimite').valueAsNumber;
+ if(!moedas&&!pranchas){$('cpInfMsg').textContent='Coloque moedas ou pranchas.';return}
+ bt.disabled=true;$('cpInfMsg').textContent='Criando…';
+ try{const r=await codigoRpc(id,'beco_codigo_inf_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas,p_limite:limite});if(cta?.id!==id)return;
+  if(r=='criado'){$('cpInfMsg').textContent='Código '+codigo+' criado para até '+fmt(limite)+' pessoas. Já pode divulgar!';$('cpInfForm').reset();meusCodigos(id)}
+  else $('cpInfMsg').textContent=mensagensCodigo[r]||falhaCodigo}
+ catch(e){if(cta?.id===id)$('cpInfMsg').textContent=falhaCodigo}
+ finally{bt.disabled=false}};
 $('cpVoltar').onclick=()=>menu();
 $('cpResgate').onsubmit=async e=>{
  e.preventDefault();
@@ -1452,6 +1538,7 @@ $('cpResgate').onsubmit=async e=>{
   if(cta?.id!==id)return;
   const jaTemPrancha=sv.temPranchaYatta;
   const skin=LOOK[dados.premio_skin],jaTem=sv.tem.includes(dados.premio_skin);
+  if(dados.status==='cargo'){resposta.textContent=dados.cargo==='adm'?'Pronto! Agora sua conta é ADM.':'Pronto! Agora sua conta é Influencer. Seu painel apareceu aqui embaixo.';$('cpResgate').reset();mostraPaineis(id,dados);carregaTags(true);return}
   if(dados.status==='resgatado'||dados.status==='ja_resgatado')aplicaPremios(id,dados);
   if(dados.status==='resgatado'){
    const premios=[];
@@ -1474,6 +1561,7 @@ $('cpCriacao').onsubmit=async e=>{
  if(!id||botao.disabled)return;
  const codigo=codigoNormalizado('cpNovo'),moedas=$('cpMoedas').valueAsNumber,pranchas=$('cpPranchas').valueAsNumber;
  const skin=$('cpSkin').value===''?null:Number($('cpSkin').value);
+ const para=$('cpPara').value.trim();
  const comYatta=$('cpPranchaSkin').value==='yatta',limite=$('cpLimite').value===''?null:$('cpLimite').valueAsNumber;
  if(limite!==null&&!(limite>=1&&limite<=1e6&&Number.isInteger(limite))){resposta.textContent='O limite de pessoas tem que ser um número inteiro de 1 para cima.';return}
  if(!moedas&&!pranchas&&skin===null&&!comYatta){resposta.textContent='Escolha moedas, pranchas ou uma skin.';return}
@@ -1484,7 +1572,9 @@ $('cpCriacao').onsubmit=async e=>{
   if(cta?.id!==id)return;
   if(status==='criado'){
    let lim='ok';if(limite!==null){try{lim=await codigoRpc(id,'beco_codigo_limite',{p_codigo:codigo,p_limite:limite})}catch(e){lim=null}}
+   let ent='';if(para){try{const r=await codigoRpc(id,'beco_codigo_entregar',{p_codigo:codigo,p_nick:para});ent=r=='ok'?' Entregue para '+para+': já aparece no painel dele.':' Não entreguei para '+para+': '+(mensagensCodigo[r]||falhaCodigo)}catch(e){ent=' Não entreguei para '+para+': rode o SQL novo de cargos no Supabase.'}}
    resposta.textContent=lim==='ok'?'Código '+codigo+' criado'+(limite!==null?' para até '+fmt(limite)+(limite==1?' pessoa':' pessoas'):' sem limite de pessoas')+'. Já pode compartilhar!':'Código '+codigo+' criado, mas o limite de pessoas não foi salvo. Rode o SQL novo no Supabase e crie de novo com outro nome.';
+   resposta.textContent+=ent;
    $('cpCriacao').reset();
   }else resposta.textContent=mensagensCodigo[status]||falhaCodigo;
  }catch(e){if(cta?.id===id)resposta.textContent=falhaCodigo}
@@ -1500,7 +1590,7 @@ $('xnx').onclick=()=>xAssiste(1);$('xsa').onclick=()=>{X.esp='';G.e='fim';tela2(
 /* manda o tempo para o ranking; devolve null se o apelido for de uma conta de outra pessoa */
 /* anti-cheat: o servidor anota quando a corrida começou e só aceita tempos que cabem no tempo real que passou */
 let nCor=0;function pedeCorrida(){const k=++nCor;G.cid=null;G.semAC=false;if(!cta||!temNet())return;api('rpc/inicia_corrida','',{method:'POST',body:'{}'}).then(r=>r.json()).then(id=>{if(k==nCor&&typeof id=='string')G.cid=id}).catch(x=>{if(k==nCor)G.semAC=x.st==404})}
-async function mandaRank(n,m){const eu={n,m};
+async function mandaRank(n,m){const eu={n,m};if(G.adm||G.treino){$('rt').textContent='Corrida com poder de ADM não entra no ranking.';return null}
  /* enquanto a verificação não existir no servidor, envia do jeito antigo */
  if(temNet()&&!G.cid&&G.semAC){try{await rede('',{method:'POST',body:JSON.stringify({nome:n,segundos:m}),headers:{Prefer:'return=minimal'}})}catch(x){$('rt').textContent='Não deu para salvar no ranking.';return null}}
  else if(temNet()){if(!G.cid){$('rt').textContent='Não deu para conferir essa corrida no servidor (internet?). O tempo não entrou no ranking.';return null}
@@ -1534,7 +1624,7 @@ function missoes(){$('mx').textContent='Multiplicador x'+sv.mult;$('ml').innerHT
 $('bo').onclick=loja2;$('bdd').onclick=desafioTela;$('dv').onclick=()=>menu();$('ov').onclick=()=>menu();$('bmi').onclick=missoes;$('mv').onclick=()=>menu();
 $('bpr').onclick=usaPrancha;$('bfg').onclick=usaFoguete;
 $('sk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!sv.tem.includes(i)){if(LOOK[i].evento||LOOK[i].codigo||sv.moedas<LOOK[i].p)return;sv.moedas-=LOOK[i].p;sv.tem.push(i);nota(440,.35,'triangle',.22,1320)}sv.sk=i;salva();veste(i);loja()};
-const ini=()=>{liga();G.pago=0;G.treino=false;comeca();G.adm=truca();pedeCorrida();if(ADM.ini){G.d=ADM.ini;G.ger+=ADM.ini;G.n=1;limpa();G.dicas=[];G.prxP=G.d+150}};
+const ini=()=>{liga();G.pago=0;G.treino=false;comeca();G.adm=truca();if(G.adm)setTimeout(()=>{if(G.adm&&G.e=='corre')diz('Poder de ADM ligado: não conta no ranking',2000)},2400);pedeCorrida();if(ADM.ini){G.d=ADM.ini;G.ger+=ADM.ini;G.n=1;limpa();G.dicas=[];G.prxP=G.d+150}};
 $('bj').onclick=ini;$('bd').onclick=()=>G.x1&&X.sala?xLobby():ini();$('bl').onclick=loja;$('bn').onclick=$('bm').onclick=()=>{if(X.sala)xSai();menu()};$('bf').onclick=menu;
 /*ADM*/const admV=()=>{$('af').hidden=ADM.ok;$('ap').hidden=!ADM.ok;$('am').textContent=fmt(sv.moedas);const L={inv:['Invencível',ADM.inv],ima:['Ímã infinito',ADM.ima],dobro:['Pontos em dobro',ADM.dobro],siri:['Siri',ADM.siri]};
  for(const b of $('ap').querySelectorAll('button')){const a=b.dataset.a;if(L[a]){b.textContent=L[a][0]+': '+(L[a][1]?'sim':'não');b.setAttribute('aria-pressed',L[a][1])}if(a=='vel')b.textContent='Velocidade: '+String(ADM.vel).replace('.',',')+'x';if(a=='ini')b.textContent='Começar em: '+fmt(ADM.ini)+' m';if(a=='zera')b.textContent='Apagar progresso'}};
