@@ -104,10 +104,20 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 .tag.adm{background:#f2543d;color:#fff}.tag.inf{background:#7b4dd8;color:#fff}
 :is(#codigos,#paineisCargos) .keyv{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}:is(#codigos,#paineisCargos) .keyv code{font:800 18px ui-monospace,monospace;user-select:all;-webkit-user-select:all;background:#fff;border:2px dashed var(--ink);border-radius:10px;padding:4px 10px}
 :is(#codigos,#paineisCargos) .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#paineisCargos textarea{width:100%;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;font:600 17px "Baloo 2",system-ui,sans-serif;resize:vertical;user-select:text;-webkit-user-select:text}
+#paineisCargos input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0 8px 0 0;padding:0;flex:none}
+#paineisCargos .chk{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#paineisCargos .chk label,#paineisCargos label.ck{display:flex;align-items:center;font-weight:600}
+#paineisCargos .lb{margin:4px 0 0;font-weight:800;text-align:left}
+#aviso{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);z-index:9999;width:min(560px,calc(100% - 20px));background:var(--ink);color:#fff;border-radius:16px;padding:10px 48px 10px 14px;box-shadow:0 6px 18px #0006;text-align:left;line-height:1.3;font-size:17px;animation:avIn .35s ease-out;pointer-events:auto}
+#aviso.corre{top:calc(env(safe-area-inset-top) + 112px);font-size:15px;padding-right:14px}#aviso.corre button{display:none}
+#aviso b{display:block;font-size:13px;opacity:.9;margin-bottom:2px}#aviso span#avT{overflow-wrap:anywhere}
+#aviso button{position:absolute;right:8px;top:8px;width:34px;min-height:34px;padding:0;border-radius:50%;font-size:16px;background:#ffffff26;color:#fff;box-shadow:none}
+@keyframes avIn{from{opacity:0;transform:translate(-50%,-12px)}}
 #cpMeus{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;text-align:left}#cpMeus li{background:#fff;border-radius:12px;padding:6px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}#cpMeus small{grid-column:1;opacity:.8}#cpMeus button{grid-column:2;grid-row:1/3;width:auto;min-height:36px;padding:4px 12px;font-size:14px}
 :is(#codigos,#paineisCargos) p[role=status]{margin:0;font-weight:800}
 </style></head><body>
 <canvas id="c" aria-label="Jogo Pega o Beco!"></canvas><div id="film" aria-hidden="true"><i></i><i></i></div><div id="evh" hidden></div>
+<div id="aviso" role="status" aria-live="polite" hidden><b id="avDe"></b><span id="avT"></span><button id="avX" type="button" aria-label="Fechar aviso">✕</button></div>
 <div id="hud" hidden><div class="l"><div class="n" id="pts">0</div><div class="n" id="mu">x1</div><div class="n"><span class="m"></span><span id="moe">0</span></div><div class="n" id="nt" aria-label="Tempo sem moeda"></div>
 <button id="bfh" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#23304a" stroke-width="2.6"/></svg></button><button id="bp" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h5v18H3zM12 1h5v18h-5z" fill="#23304a"/></svg></button></div><div id="pw"></div><div id="x1h" hidden></div>
 <button id="bfg" aria-label="Usar foguete" hidden><span aria-hidden="true">🚀</span><span id="nfg">0</span><small>Foguete</small></button><button id="bpr" aria-label="Usar prancha"><svg width="38" height="16" viewBox="0 0 38 16"><rect x="1" y="3" width="36" height="10" rx="5" fill="#f2543d"/><rect x="4" y="7" width="30" height="2.4" fill="#ffc53a"/></svg><span id="npr">0</span><small>2 toques</small></button></div>
@@ -163,7 +173,30 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <div class="g2"><button id="cpKeyAdm" type="button" hidden>Criar key de ADM</button><button id="cpKeyInf" type="button">Criar key de influencer</button></div>
 <div class="keyv" id="cpKeyBox" hidden><code id="cpKey"></code><button id="cpKeyCopia" type="button" style="width:auto">Copiar</button></div>
 <p id="cpKeyMsg" role="status"></p>
+<h3>Aviso para todos</h3>
+<form id="cpAviso">
+<label for="cpAvTexto">Mensagem (aparece para todo mundo que estiver jogando)</label>
+<textarea id="cpAvTexto" required maxlength="160" rows="2" placeholder="Ex.: Oi pessoal! Evento novo começando hoje!"></textarea>
+<label for="cpAvDur">Fica na tela por</label>
+<select id="cpAvDur"><option value="10">10 minutos</option><option value="60" selected>1 hora</option><option value="360">6 horas</option><option value="1440">1 dia</option><option value="10080">7 dias</option></select>
+<div class="g2"><button>Mandar aviso</button><button type="button" id="cpAvApaga">Tirar aviso da tela</button></div>
+<p id="cpAvMsg" role="status"></p>
+</form>
 <div id="cpPermissoesDono" hidden>
+<h3>O que os códigos de influencer podem dar</h3>
+<form id="cpLim">
+<div class="premios">
+<label for="cpLimMoedas">Moedas no máximo<input id="cpLimMoedas" type="number" min="0" max="100000" required></label>
+<label for="cpLimPranchas">Pranchas no máximo<input id="cpLimPranchas" type="number" min="0" max="1000" required></label>
+<label for="cpLimPessoas">Pessoas por código<input id="cpLimPessoas" type="number" min="1" max="1000000" required></label>
+<label for="cpLimCodigos">Códigos por influencer<input id="cpLimCodigos" type="number" min="1" max="1000" required></label>
+</div>
+<p class="lb">Skins que eles podem dar</p>
+<div class="chk" id="cpLimSkins"></div>
+<label class="ck"><input type="checkbox" id="cpLimYatta"> Prancha YATTA</label>
+<button>Salvar limites</button>
+<p id="cpLimMsg" role="status"></p>
+</form>
 <h3>Tirar cargo</h3>
 <form id="cpTira"><label for="cpTiraNick">Nick da conta</label><input id="cpTiraNick" required maxlength="12" pattern="[A-Za-z0-9_]{3,12}" autocomplete="off" spellcheck="false"><button>Tirar ADM / influencer</button><p id="cpTiraMsg" role="status"></p></form>
 </div>
@@ -173,11 +206,15 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <label for="cpInfCod">Seu código</label>
 <input id="cpInfCod" required minlength="4" maxlength="24" pattern="[A-Za-z0-9_\-]{4,24}" autocomplete="off" autocapitalize="characters" spellcheck="false">
 <div class="premios">
-<label for="cpInfMoedas">Moedas (até 500)<input id="cpInfMoedas" type="number" min="0" max="500" value="100" required></label>
-<label for="cpInfPranchas">Pranchas (até 3)<input id="cpInfPranchas" type="number" min="0" max="3" value="0" required></label>
+<label for="cpInfMoedas">Moedas (até <span id="cpInfMaxM">500</span>)<input id="cpInfMoedas" type="number" min="0" max="500" value="100" required></label>
+<label for="cpInfPranchas">Pranchas (até <span id="cpInfMaxP">3</span>)<input id="cpInfPranchas" type="number" min="0" max="3" value="0" required></label>
 </div>
-<label for="cpInfLimite">Quantas pessoas podem usar (até 500)</label>
+<label for="cpInfSkin" id="cpInfSkinL" hidden>Skin de personagem</label>
+<select id="cpInfSkin" hidden><option value="">Sem skin</option></select>
+<label class="ck" id="cpInfYattaL" hidden><input type="checkbox" id="cpInfYatta"> Dar a prancha YATTA</label>
+<label for="cpInfLimite">Quantas pessoas podem usar (até <span id="cpInfMaxL">500</span>)</label>
 <input id="cpInfLimite" type="number" min="1" max="500" value="100" required>
+<p id="cpInfRegras"></p>
 <button id="cpInfCriar">Criar meu código</button>
 <p id="cpInfMsg" role="status"></p>
 </form>
@@ -1282,7 +1319,7 @@ function desenha(dt){
  UC.value=men?0:Math.sin(D/150)*.0016+Math.sin(D/61)*.0004;cam.position.copy(cp);G.cv=(G.cv||0)+((men?0:G.vx||0)-(G.cv||0))*(1-Math.exp(-10*dt));cam.position.y+=men?0:G.sq*.35;if(G.e=='cai'&&!calm)cam.position.x+=Math.sin(G.tf*60)*.12*Math.max(0,.4-G.tf)*2;cam.lookAt(cl2);if(!calm&&!men)cam.rotateZ(-G.cv*.0016);ren.render(sc,cam)}
 let hp='',hm=-1,hmu='',hpr=null,hfg=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;{const f=podeFog()?sv.fog+'':'';if(f!=hfg){hfg=f;$('bfg').hidden=!f;$('nfg').textContent=f}}const pr=G.treino||G.pw.prancha>0||(!ADM.prancha&&sv.pr<1)?'':ADM.prancha?'∞':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.tr);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
 /* ---------- telas ---------- */
-function tela2(n){$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
+function tela2(n){try{avTela(n)}catch(e){}/* no começo do carregamento o aviso ainda não existe */$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
 function menu(){limpa();setTimeout(evMenu);dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');atualizaAcessoPaineis();$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
 const CUSTO=50,custo=()=>CUSTO*2**(G.nrev|0);
 function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(nr)sv.rec=Math.floor(G.pts);if(lim)sv.moedas+=G.m-(G.pago||0);G.pago=G.m;salva();const nm=Math.floor((G.ncd??G.tr)*10)/10,vale=lim&&!G.reviveu&&nm>=5;G.nm=nm;$('rn').hidden=!(vale&&entra(nm));$('rt').textContent=`Você ficou ${tempo(nm)} sem pegar moeda. Entre no ranking:`;$('ni').value=cta?cta.n:sv.nick;$('ni').readOnly=!!cta;
@@ -1450,7 +1487,8 @@ const mensagensCodigo={
  key_usada:'Essa key já foi usada por outra conta.',
  nao_achou:'Não achei nenhuma conta com esse nick.',
  nao_influencer:'Essa conta não é influencer. Mande uma key de influencer para ela primeiro.',
- muitos:'Você já tem 30 códigos. Esse é o máximo.'
+ muitos:'Você chegou no máximo de códigos que o dono liberou.',
+ muitos_avisos:'Calma! No máximo 10 avisos por hora.'
 };
 const falhaCodigo='Não foi possível conectar ao serviço de códigos. Tente de novo.';
 function aplicaPremios(id,estado){
@@ -1539,12 +1577,57 @@ async function abrePainelCodigos(painel){
   $('cpMeus').replaceChildren();
   $('cpMeusVazio').hidden=true;
   telaCodigos(painel);
+  $('cpAvMsg').textContent='';$('cpLimMsg').textContent='';configInf(id,painel);
   $(painel==='influencer'?'cpInfCod':'cpNovo').focus();
   meusCodigos(id);
  }catch(e){
   if(cta?.id===id&&!$('menu').hidden)diz('Não foi possível abrir o painel. Tente de novo.',2500);
  }
 }
+/* ---------- avisos para todos ---------- */
+let avAtual=null,avCorreT=0,avCorreVisto=null;
+async function buscaAviso(){if(!temNet()||document.hidden)return;try{const a=await(await api('rpc/beco_aviso_atual','',{method:'POST',body:'{}'})).json();const novo=a&&a.id?a:null;if((novo&&novo.id)!==(avAtual&&avAtual.id)){avAtual=novo;avTela()}}catch(e){}}
+function avTela(n){const el=$('aviso');if(!el)return;n=n||(G.e=='corre'?'corre':'');const a=avAtual;
+ if(!a||a.id==sv.avFechado||Date.parse(a.expira)<Date.now()){el.hidden=true;return}
+ $('avDe').replaceChildren((a.cargo=='dono'?'📢 Aviso do dono':'📢 Aviso da staff')+(a.nick?' · '+a.nick:''));
+ $('avT').textContent=a.texto;
+ const corre=n=='corre';el.classList.toggle('corre',corre);clearTimeout(avCorreT);
+ // na corrida aparece só uma vez, por 8 s, para não atrapalhar
+ if(corre){if(avCorreVisto==a.id){el.hidden=true;return}avCorreVisto=a.id;avCorreT=setTimeout(()=>{el.hidden=true},8000)}
+ el.hidden=false}
+$('avX').onclick=()=>{if(avAtual){sv.avFechado=avAtual.id;salva()}$('aviso').hidden=true};
+setTimeout(buscaAviso,2000);setInterval(buscaAviso,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)buscaAviso()});
+$('cpAviso').onsubmit=async e=>{e.preventDefault();const id=cta?.id;if(!id||acessoPainel?.id!==id||!acessoPainel.admin)return;
+ const t=$('cpAvTexto').value.trim();if(!t)return;$('cpAvMsg').textContent='Mandando…';
+ try{const r=await codigoRpc(id,'beco_aviso_enviar',{p_texto:t,p_minutos:+$('cpAvDur').value});if(cta?.id!==id)return;
+  if(r=='ok'){$('cpAvMsg').textContent='Aviso no ar! Todo mundo vê em até 30 segundos.';$('cpAvTexto').value='';sv.avFechado=null;buscaAviso()}
+  else $('cpAvMsg').textContent=mensagensCodigo[r]||falhaCodigo}
+ catch(e){if(cta?.id===id)$('cpAvMsg').textContent='Não deu para mandar. Rode o SQL novo de avisos no Supabase.'}};
+$('cpAvApaga').onclick=async()=>{const id=cta?.id;if(!id||acessoPainel?.id!==id||!acessoPainel.admin)return;$('cpAvMsg').textContent='Tirando…';
+ try{const r=await codigoRpc(id,'beco_aviso_apagar');if(cta?.id!==id)return;$('cpAvMsg').textContent=r=='ok'?'Aviso tirado da tela.':mensagensCodigo[r]||falhaCodigo;if(r=='ok'){avAtual=null;avTela()}}
+ catch(e){if(cta?.id===id)$('cpAvMsg').textContent=falhaCodigo}};
+/* ---------- limites dos códigos de influencer (o dono configura) ---------- */
+const skinsPremio=()=>LOOK.map((l,i)=>[l,i]).filter(([l,i])=>i>0&&(l.codigo||l.p>0||l.evento));
+$('cpLimSkins').replaceChildren(...skinsPremio().map(([l,i])=>{const lb=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=i;lb.append(c,' '+l.n);return lb}));
+let cfgInf=null;
+async function configInf(id,painel){
+ try{const c=await codigoRpc(id,'beco_inf_config');if(cta?.id!==id||!c)return;cfgInf=c;
+  if(painel=='dono'){$('cpLimMoedas').value=c.max_moedas;$('cpLimPranchas').value=c.max_pranchas;$('cpLimPessoas').value=c.max_pessoas;$('cpLimCodigos').value=c.max_codigos;
+   for(const x of $('cpLimSkins').querySelectorAll('input'))x.checked=(c.skins||[]).includes(+x.value);$('cpLimYatta').checked=!!c.prancha_yatta}
+  if(painel=='influencer'){
+   $('cpInfMaxM').textContent=fmt(c.max_moedas);$('cpInfMoedas').max=c.max_moedas;$('cpInfMaxP').textContent=c.max_pranchas;$('cpInfPranchas').max=c.max_pranchas;
+   $('cpInfMaxL').textContent=fmt(c.max_pessoas);$('cpInfLimite').max=c.max_pessoas;
+   if(+$('cpInfMoedas').value>c.max_moedas)$('cpInfMoedas').value=c.max_moedas;if(+$('cpInfLimite').value>c.max_pessoas)$('cpInfLimite').value=c.max_pessoas;
+   const sk=(c.skins||[]).filter(i=>LOOK[i]);$('cpInfSkin').replaceChildren(new Option('Sem skin',''),...sk.map(i=>new Option(LOOK[i].n,i)));$('cpInfSkin').hidden=$('cpInfSkinL').hidden=!sk.length;
+   $('cpInfYattaL').hidden=!c.prancha_yatta;if(!c.prancha_yatta)$('cpInfYatta').checked=false;
+   $('cpInfRegras').textContent='Você já tem '+c.meus+' de '+c.max_codigos+' códigos.'}
+ }catch(e){}
+}
+$('cpLim').onsubmit=async e=>{e.preventDefault();const id=cta?.id;if(!id||acessoPainel?.id!==id||!acessoPainel.dono)return;$('cpLimMsg').textContent='Salvando…';
+ const skins=[...$('cpLimSkins').querySelectorAll('input:checked')].map(x=>+x.value);
+ try{const r=await codigoRpc(id,'beco_inf_config_salvar',{p_moedas:$('cpLimMoedas').valueAsNumber,p_pranchas:$('cpLimPranchas').valueAsNumber,p_pessoas:$('cpLimPessoas').valueAsNumber,p_codigos:$('cpLimCodigos').valueAsNumber,p_skins:skins,p_yatta:$('cpLimYatta').checked});
+  if(cta?.id!==id)return;$('cpLimMsg').textContent=r=='ok'?'Limites salvos! Já valem para os próximos códigos dos influencers.':mensagensCodigo[r]||falhaCodigo}
+ catch(e){if(cta?.id===id)$('cpLimMsg').textContent='Não deu para salvar. Rode o SQL novo de limites no Supabase.'}};
 $('cpAbrirDono').onclick=()=>abrePainelCodigos('dono');
 $('cpAbrirAdmin').onclick=()=>abrePainelCodigos('admin');
 $('cpAbrirInf').onclick=()=>abrePainelCodigos('influencer');
@@ -1579,11 +1662,11 @@ $('cpTira').onsubmit=async e=>{e.preventDefault();const id=cta?.id;if(!id||acess
  try{const r=await codigoRpc(id,'beco_cargo_tirar',{p_nick:n});if(cta?.id!==id)return;$('cpTiraMsg').textContent=r=='ok'?'Pronto: '+n+' não tem mais cargo.':r=='invalido'?'Você não pode tirar o seu próprio cargo.':mensagensCodigo[r]||falhaCodigo;if(r=='ok'){$('cpTira').reset();carregaTags(true)}}
  catch(e){if(cta?.id===id)$('cpTiraMsg').textContent=falhaCodigo}};
 $('cpInfForm').onsubmit=async e=>{e.preventDefault();const id=cta?.id,bt=$('cpInfCriar');if(!id||bt.disabled)return;
- const codigo=codigoNormalizado('cpInfCod'),moedas=$('cpInfMoedas').valueAsNumber,pranchas=$('cpInfPranchas').valueAsNumber,limite=$('cpInfLimite').valueAsNumber;
- if(!moedas&&!pranchas){$('cpInfMsg').textContent='Coloque moedas ou pranchas.';return}
+ const codigo=codigoNormalizado('cpInfCod'),moedas=$('cpInfMoedas').valueAsNumber,pranchas=$('cpInfPranchas').valueAsNumber,limite=$('cpInfLimite').valueAsNumber,skin=$('cpInfSkin').value===''?null:+$('cpInfSkin').value,yatta=$('cpInfYatta').checked;
+ if(!moedas&&!pranchas&&skin===null&&!yatta){$('cpInfMsg').textContent='Coloque algum prêmio.';return}
  bt.disabled=true;$('cpInfMsg').textContent='Criando…';
- try{const r=await codigoRpc(id,'beco_codigo_inf_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas,p_limite:limite});if(cta?.id!==id)return;
-  if(r=='criado'){$('cpInfMsg').textContent='Código '+codigo+' criado para até '+fmt(limite)+' pessoas. Já pode divulgar!';$('cpInfForm').reset();meusCodigos(id)}
+ try{const r=await codigoRpc(id,'beco_codigo_inf_criar',{p_codigo:codigo,p_moedas:moedas,p_pranchas:pranchas,p_limite:limite,p_skin:skin,p_yatta:yatta});if(cta?.id!==id)return;
+  if(r=='criado'){$('cpInfMsg').textContent='Código '+codigo+' criado para até '+fmt(limite)+' pessoas. Já pode divulgar!';$('cpInfForm').reset();meusCodigos(id);configInf(id,'influencer')}
   else $('cpInfMsg').textContent=mensagensCodigo[r]||falhaCodigo}
  catch(e){if(cta?.id===id)$('cpInfMsg').textContent=falhaCodigo}
  finally{bt.disabled=false}};
