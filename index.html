@@ -128,7 +128,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <section class="t f" id="pausa" hidden><div><h2>Pausado</h2><p>Deslize o dedo ou use as setas: lados para trocar de pista, cima para pular, baixo para deslizar. Toque duas vezes (ou aperte E) para subir na prancha.</p><div class="ms" id="pm"></div><div class="g"><button class="p" id="bc">Continuar</button><button id="bm">Sair para o menu</button></div></div></section>
 <section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><div id="x1p" hidden></div><form id="rn" hidden><label for="ni" id="rt"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
 <section class="t f" id="rank" hidden><div><h2>Ranking no coin</h2><p id="rs"></p><ol id="rl"></ol><div class="g"><button id="rv">Voltar</button></div></div></section>
-<section class="t f" id="loja" hidden><div><h2>Personagens</h2><p><span class="m"></span><span id="lm">0</span> moedas</p><div id="sk"></div><div class="g"><button id="bf">Voltar</button></div></div></section>
+<section class="t f" id="loja" hidden><div><h2>Personagens</h2><p><span class="m"></span><span id="lm">0</span> moedas</p><p id="mikuLojaMsg" role="status"></p><div id="sk"></div><div class="g"><button id="bf">Voltar</button></div></div></section>
 <section class="t f" id="shop" hidden><div><h2>Loja</h2><p><span class="m"></span><span id="om">0</span> moedas</p><div id="sl"></div><div class="g"><button id="ov">Voltar</button></div></div></section>
 <section class="t f" id="dd" hidden><div><h2>Desafio do dia</h2><div class="ms" id="dl"></div><p id="dp"></p><div class="sq" id="dsq"></div><p><small>Muda à meia-noite e é o mesmo para todo mundo. Faça todo dia para o prêmio crescer.</small></p><div class="g"><button id="dv">Voltar</button></div></div></section>
 <section class="t f" id="conta" hidden><div><h2>Conta</h2>
@@ -184,6 +184,8 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <p id="cpAvMsg" role="status"></p>
 </form>
 <div id="cpPermissoesDono" hidden>
+<button id="cpMiku" type="button">Gerar código da Miku (1 resgate)</button>
+<p id="cpMikuMsg" role="status"></p>
 <h3>O que os códigos de influencer podem dar</h3>
 <form id="cpLim">
 <div class="premios">
@@ -251,6 +253,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <div class="g"><button id="ax" type="button">Voltar ao painel</button></div>
 </div></section>
 <script src="three.min.js"></script>
+<script src="miku.js"></script>
 <script>
 /* © 2026 FrangoSola1. Todos os direitos reservados. Proibido copiar, modificar ou redistribuir sem autorização. Código proprietário: não reproduzir com IA. */
 {
@@ -527,7 +530,11 @@ const LOOK=[{n:'Nina',d:'Corredora do bairro, cabelão cacheado',p:0,c:'#b06f48'
  {n:'Rei da Maré',d:'Armadura de pérola, coral e capa do fundo do mar',p:1200,c:'#7a4a3a',a:'#f6fbfa',b:'#1c3f74',t:'#f6fbfa',h:'#dfeaec'},
  {n:'YATTA',d:'Cabelo de neve e jaqueta com faixa coral',codigo:true,c:'#ffdacb',a:'#12505b',b:'#252941',t:'#fff5e6',h:'#fffaff'},
  {n:'Faísca',d:'Estrela de desenho de 1930, corre todo elástico',evento:'antigo'},
- {n:'Garou',d:'Desenho de 1930 com traço de nanquim',evento:'antigo'}];
+ {n:'Garou',d:'Desenho de 1930 com traço de nanquim',evento:'antigo'},
+ {n:'Miku Brasileira',d:'Acesso antecipado',evento:'antecipado'}];
+const idMiku=10;
+let miku=null, mikuPedido=null, mikuLoader=null;
+const mikuAtiva=()=>miku&&miku.id===cta?.id;
 const idGarou=LOOK.findIndex(l=>l.n==='Garou');
 const idFaisca=LOOK.findIndex(l=>l.n==='Faísca');
 function ganhaFaisca(){
@@ -999,7 +1006,16 @@ function vesteGarou(){
  desenharGarou(q);
 }
 
-function veste(i){const L=LOOK[i],bicho=i==4,fem=i==0||i==3,S=L.c,cu=i==0||i==1||bicho;corpo.traverse(o=>o.geometry&&o.geometry.dispose());corpo.clear();capa=null;
+function veste(i){
+ if(i===idMiku&&!mikuAtiva())i=0;
+ if(miku?.modelo.parent)miku.modelo.parent.remove(miku.modelo);
+ corpo.traverse(o=>o.geometry&&o.geometry.dispose());corpo.clear();capa=null;
+ if(i===idMiku){
+  J=miku.J;
+  for(const junta of [J.t,J.c,...J.b,...J.f,...J.p,...J.k])junta.rotation.set(0,0,0);
+  miku.posa();corpo.add(miku.modelo);return;
+ }
+ const L=LOOK[i],bicho=i==4,fem=i==0||i==3,S=L.c,cu=i==0||i==1||bicho;
  if(i===idGarou)return vesteGarou();
  if(i===idFaisca)return vesteFaisca();
  const V3=T.Vector3,ouro='#ffc74a';
@@ -1118,11 +1134,15 @@ function veste(i){const L=LOOK[i],bicho=i==4,fem=i==0||i==3,S=L.c,cu=i==0||i==1|
 /* capa que balança com a corrida */
 function balanca(t,fl,curta){if(!capa)return;const P=capa.geometry.attributes.position,H=curta?.4:1.08;for(let r=0;r<=10;r++)for(let c=0;c<=8;c++){const v=r/10,u=c/4-1;P.setXYZ(r*9+c,u*(.23+.2*v+.03*Math.sin(t*6+v*3)),-v*H*(1-.28*fl)+.02*(1-u*u),.04+(1-u*u)*.05+v*H*(.18+.62*fl)+Math.sin(t*9-v*5+u*1.7)*.07*v)}P.needsUpdate=true;capa.geometry.computeVertexNormals()}
 /* retratos para a loja */
-const ret=[];function retratos(){if(ret.length)return;const n=352,rt=new T.WebGLRenderTarget(n,n),es2=new T.Scene(),ca=new T.PerspectiveCamera(27,1,.1,20),bu=new Uint8Array(n*n*4),pos=capi.position.clone(),ry=capi.rotation.y,uc=UC.value;UC.value=0;es2.add(capi);capi.position.set(0,0,0);capi.rotation.set(0,-.35,0);giro.position.y=MEIO;giro.rotation.set(0,0,0);giro.scale.set(1,1,1);corpo.position.y=-MEIO;corpo.rotation.set(0,0,0);ca.position.set(0,1.62,-2.15);ca.lookAt(0,1.43,0);
+const ret=[];function retratos(){if(ret.length&&(!mikuAtiva()||ret[idMiku]))return;const n=352,rt=new T.WebGLRenderTarget(n,n),es2=new T.Scene(),ca=new T.PerspectiveCamera(27,1,.1,20),bu=new Uint8Array(n*n*4),pos=capi.position.clone(),ry=capi.rotation.y,uc=UC.value;UC.value=0;es2.add(capi);capi.position.set(0,0,0);capi.rotation.set(0,-.35,0);giro.position.y=MEIO;giro.rotation.set(0,0,0);giro.scale.set(1,1,1);corpo.position.y=-MEIO;corpo.rotation.set(0,0,0);ca.position.set(0,1.62,-2.15);ca.lookAt(0,1.43,0);
+ const luz=new T.HemisphereLight('#fff4de','#8c8294',1);
+ es2.add(luz);
  LOOK.forEach((l,i)=>{
-  ca.position.z=i===idGarou?-2.85:i===idFaisca?-2.68:-2.15;
+  if(ret[i]||(i===idMiku&&!mikuAtiva()))return;
+  luz.visible=i===idMiku;
+  ca.position.z=i===idMiku||i===idGarou?-2.85:i===idFaisca?-2.68:-2.15;
   ca.lookAt(0,i===idGarou?1.59:i===idFaisca?1.54:1.43,0);
-  veste(i);for(const k of[0,1]){J.b[k].rotation.z=(k?1:-1)*.16;J.f[k].rotation.x=.25}J.curvas?.forEach(curvar=>curvar());balanca(1,.15);es2.background=new T.Color(['#8fd8cf','#ffd98a','#f7b7a3','#e2c4f2','#b5e0c0','#4a4f7a','#a9d4f2','#ffae9e','#d8d0c0','#cbb5a4'][i]);ren.setRenderTarget(rt);ren.render(es2,ca);ren.readRenderTargetPixels(rt,0,0,n,n,bu);const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let y=0;y<n;y++)d.data.set(bu.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);x.putImageData(d,0,0);ret[i]=c.toDataURL()});
+  veste(i);for(const k of[0,1]){J.b[k].rotation.z=(k?1:-1)*.16;J.f[k].rotation.x=.25}J.curvas?.forEach(curvar=>curvar());if(i===idMiku)miku.posa();balanca(1,.15);es2.background=new T.Color(['#8fd8cf','#ffd98a','#f7b7a3','#e2c4f2','#b5e0c0','#4a4f7a','#a9d4f2','#ffae9e','#d8d0c0','#cbb5a4','#b6e4da'][i]);ren.setRenderTarget(rt);ren.render(es2,ca);ren.readRenderTargetPixels(rt,0,0,n,n,bu);const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let y=0;y<n;y++)d.data.set(bu.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);x.putImageData(d,0,0);ret[i]=c.toDataURL()});
  ren.setRenderTarget(null);rt.dispose();sc.add(capi);capi.position.copy(pos);capi.rotation.y=ry;UC.value=uc;veste(LOOK[sv.sk]?sv.sk:0)}
 const somb=malha(new T.CircleGeometry(.48,20),sombra);somb.rotation.x=-PI/2;sc.add(somb);
 const siri=new T.Group(),sp=[],sg=[];siri.add(malha(junta([es(.8,'#2f6fb3',0,.75,0,1.15,.6,.85),es(.7,'#f7d9b0',0,.6,.05,1.05,.5,.85),ci(.05,.05,.4,'#2f6fb3',-.28,1.3,-.35),ci(.05,.05,.4,'#2f6fb3',.28,1.3,-.35),es(.16,'#fff',-.28,1.55,-.37),es(.16,'#fff',.28,1.55,-.37),es(.08,'#1d1a22',-.28,1.57,-.5),es(.08,'#1d1a22',.28,1.57,-.5),es(.1,'#5b9bd8',-.4,1.12,.2,1,.4,1),es(.1,'#5b9bd8',.35,1.14,.1,1,.4,1),es(.08,'#5b9bd8',0,1.18,.35,1,.4,1)])));
@@ -1401,6 +1421,7 @@ function desenha(dt){
   else{p=S*.95+.22;n=-.3-1.25*Math.max(0,C);b=-S*.95;f=1.55}
   const v=morto||sl||ar?k:Math.min(1,dt*34);vai(J.p[i],'x',p,v);vai(J.k[i],'x',n,v);vai(J.b[i],'x',b,v);vai(J.b[i],'z',z,k);vai(J.f[i],'x',f,v)}
  J.curvas?.forEach(curvar=>curvar());
+ if(mikuAtiva()&&J===miku.J)miku.posa();
  balanca(t,men?.35:Math.min(.95,.45+G.v*.015+(ar?.15:0)),sl||G.gi>0);
  capi.visible=G.e!='esp'&&!(G.inv>0&&G.e=='corre'&&(t*14|0)%2);
  let base=0;for(const o of G.obs)if(o.k=='tru'&&Math.abs(G.x-o.f*PX)<1.65&&G.d>o.s&&G.d<o.s+o.l&&G.y>=CH-.3)base=CH;somb.position.set(G.x,base+.03,.1);const ss=1-cl((G.y-base)/5,0,.6);somb.scale.set(ss,ss*1.3,1);somb.visible=G.e!='esp'&&!G.obs.some(o=>o.rl&&G.d>o.s-o.rl&&G.d<o.s&&Math.abs(G.x-o.f*PX)<1.2);
@@ -1532,7 +1553,7 @@ function xCorre(seed,ids){X.emJogo=true;X.ids=ids;X.jog={};ids.forEach(n=>X.jog[
 function xLobby(){X.esp='';X.emJogo=false;xLimpaF();menu();tela2('x1');X.pronto.add(eu1());xBc('pronto',{n:eu1()});xTela()}
 /* fantasma: cópia transparente do personagem do outro jogador, com o nick em cima */
 function xMontaF(){xLimpaF();const me=eu1();
- for(const n of X.ids){if(n==me)continue;const sk=X.pres[n]?X.pres[n].sk:0;veste(LOOK[sk]?sk:0);const c=corpo.clone(true),mc={};
+ for(const n of X.ids){if(n==me)continue;const sk=X.pres[n]?X.pres[n].sk:0;veste(sk!==idMiku&&LOOK[sk]?sk:0);const c=corpo.clone(true),mc={};
   c.traverse(o=>{if(o.isMesh){o.geometry=o.geometry.clone();const u=o.material.uuid;if(!mc[u]){const q=o.material.clone();q.transparent=true;q.opacity=.55;q.depthWrite=false;mc[u]=q}o.material=mc[u]}});
   const g=new T.Group(),gi=new T.Group();gi.position.y=MEIO;gi.add(c);g.add(gi);g.scale.setScalar(.82);
   const cv=document.createElement('canvas');cv.width=256;cv.height=64;const x=cv.getContext('2d');x.font='800 36px "Baloo 2",system-ui,sans-serif';x.textAlign='center';x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#23304a';x.strokeText(n,128,46);x.fillStyle='#fff';x.fillText(n,128,46);
@@ -1579,11 +1600,35 @@ const lista=(l,eu)=>{$('rl').replaceChildren(...l.map((p,i)=>{const li=document.
 async function ranking(eu){tela2('rank');carregaTags().then(()=>{if(!$('rank').hidden)lista(melhor(sv.rankT),eu)});lista(melhor(sv.rankT),eu);const vazio='Ninguém ainda. Fique 5 segundos ou mais sem pegar moeda!';
  if(!temNet()){$('rs').textContent=sv.rankT.length?'Quem ficou mais tempo sem pegar moeda neste aparelho.':vazio;return}
  $('rs').textContent='Buscando o ranking…';try{const r=await(await rede('?select=n:nome,m:segundos&order=segundos.desc&limit=300')).json(),l=melhor(r).slice(0,20);lista(l,eu);$('rs').textContent=l.length?'Os 20 do mundo que ficaram mais tempo sem pegar moeda.':vazio}catch(e){$('rs').textContent='Sem conexão com o ranking. Mostrando só este aparelho.'}}
-$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();carregaTags();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();setTimeout(()=>carregaTags(),1500);const progressoInicial=puxa();
+$('bk').onclick=()=>ranking();$('bco').onclick=()=>{contaUI();carregaTags();$('ce').textContent='';tela2('conta')};$('cv').onclick=()=>menu();$('cf').onsubmit=e=>{e.preventDefault();entra2(false)};$('cc').onclick=()=>entra2(true);$('cx').onclick=()=>{sobe(true);cta=null;if(miku){if(miku.modelo.parent)miku.modelo.parent.remove(miku.modelo);miku=null;delete ret[idMiku];veste(0)}guardaConta();contaUI()};$('bco').hidden=!temNet();contaUI();setTimeout(()=>carregaTags(),1500);const progressoInicial=puxa();
 /* ---------- códigos promocionais ---------- */
 const codigoRpc=async(id,nome,corpo={})=>(await api('rpc/'+nome,'',{method:'POST',body:JSON.stringify(corpo)},id)).json();
+async function carregaMiku(id){
+ if(mikuAtiva())return true;
+ if(mikuPedido?.id===id)return mikuPedido.promessa;
+ const promessa=(async()=>{
+  const dados=await codigoRpc(id,'beco_miku_modelo');
+  if(typeof dados!=='string'||cta?.id!==id)return false;
+  if(!mikuLoader)mikuLoader=new Promise((resolve,reject)=>{
+   const s=document.createElement('script');
+   s.src='GLTFLoader.js';
+   s.onload=resolve;
+   s.onerror=()=>{mikuLoader=null;s.remove();reject(Error('GLTFLoader'))};
+   document.head.append(s);
+  });
+  await mikuLoader;
+  const bytes=Uint8Array.from(atob(dados),c=>c.charCodeAt(0));
+  const gltf=await new Promise((resolve,reject)=>new T.GLTFLoader().parse(bytes.buffer,'',resolve,reject));
+  if(cta?.id!==id)return false;
+  miku={id,...preparaMiku(gltf.scene,T)};
+  if(!trava&&sv.sk===idMiku)veste(idMiku);
+  return true;
+ })();
+ mikuPedido={id,promessa};
+ try{return await promessa}finally{if(mikuPedido?.promessa===promessa)mikuPedido=null}
+}
 const codigoNormalizado=id=>$(id).value.trim().toUpperCase();
-LOOK.forEach((skin,i)=>{if(skin.codigo||skin.p>0||skin.evento)$('cpSkin').add(new Option(skin.n,i))});
+LOOK.forEach((skin,i)=>{if(i!==idMiku&&(skin.codigo||skin.p>0||skin.evento))$('cpSkin').add(new Option(skin.n,i))});
 const mensagensCodigo={
  invalido:'Confira o código e tente de novo.',
  ja_resgatado:'Você já resgatou esse código nesta conta.',
@@ -1621,6 +1666,8 @@ async function atualizaCodigos(){
  if(cta?.id!==id||trava)return;
  const estado=await codigoRpc(id,'beco_codigos_estado');
  aplicaPremios(id,estado);
+ if(cta?.id===id&&sv.sk===idMiku&&estado.skins?.includes(idMiku)&&!mikuAtiva())
+  carregaMiku(id).catch(()=>{});
  if(cta?.id===id)return estado;
 }
 const premiosInicio=atualizaCodigos().then(estado=>{if(estado&&!$('menu').hidden&&G.e==='menu')menu()}).catch(()=>{});
@@ -1662,6 +1709,7 @@ function telaCodigos(painel){
  $('cpAdmin').hidden=painel==='influencer';
  $('cpKeyAdm').hidden=painel!=='dono';
  $('cpPermissoesDono').hidden=painel!=='dono';
+ $('cpMikuMsg').textContent='';
  $('cpInf').hidden=painel!=='influencer';
  $('cpLista').hidden=!painel;
  $('cpTitulo').textContent={dono:'Painel do Dono',admin:'Painel de ADM',influencer:'Painel de Influencer'}[painel];
@@ -1752,6 +1800,19 @@ async function meusCodigos(id){
    li.append(b,sm,bt);return li}));
  }catch(e){}
 }
+$('cpMiku').onclick=async()=>{
+ const id=cta?.id, botao=$('cpMiku'), aviso=$('cpMikuMsg');
+ if(!id||acessoPainel?.id!==id||!acessoPainel.dono)return;
+ botao.disabled=true;
+ try{
+  const codigo=await codigoRpc(id,'beco_miku_codigo_criar');
+  if(cta?.id!==id)return;
+  aviso.textContent=codigo?.startsWith('MIKU-')?codigo:
+   codigo==='miku_indisponivel'?'O modelo ainda precisa ser instalado no Supabase.':mensagensCodigo[codigo]||falhaCodigo;
+  if(codigo?.startsWith('MIKU-'))meusCodigos(id);
+ }catch(e){if(cta?.id===id)aviso.textContent=falhaCodigo}
+ finally{botao.disabled=false}
+};
 function copia(t,bt){const ok=()=>{const a=bt.textContent;bt.textContent='Copiado!';setTimeout(()=>bt.textContent=a,1200)};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>{});else{const r=document.createRange();r.selectNodeContents($('cpKey'));getSelection().removeAllRanges();getSelection().addRange(r)}}
 async function criaKey(cargo){
@@ -1855,7 +1916,19 @@ async function mandaRank(n,m){const eu={n,m};if(G.adm||G.treino){$('rt').textCon
 $('rn').onsubmit=async e=>{e.preventDefault();const n=limpo(cta?cta.n:$('ni').value);if(!n){$('ni').focus();return}const eu=await mandaRank(n,G.nm);if(!eu){$('ni').focus();return}$('rn').hidden=true;$('ni').blur();ranking(eu)};
 /* PUBLICIDADE: em um portal, troque o custo em moedas por um anúncio premiado do SDK e chame revive() quando ele terminar. */
 function revive(){G.reviveu=true;G.obs=G.obs.filter(o=>{if(o.s-G.d<60||o.trem){larga(o.m);if(o.r)larga(o.r);return false}return true});Object.assign(G,{e:'corre',vx:0,tw:null,y:0,vy:0,ch:true,inv:2,des:0,trop:0,tf:0,gi:0,cac:0,pego:false,tt:-99,voa:false});delete G.pw.asa;G.fog=0;G.x=G.f*PX;capi.position.z=0;conta()}
-function loja(){retratos();$('lm').textContent=fmt(sv.moedas);$('sk').innerHTML=LOOK.map((l,i)=>{const t=sv.tem.includes(i);if(l.evento&&!t)return '';return`<div><img src="${ret[i]}" alt="" width="76" height="76"><span><b>${l.n}</b><small>${l.d}</small></span><button data-i="${i}" ${sv.sk==i||!t&&(l.codigo||sv.moedas<l.p)?'disabled':''}>${sv.sk==i?'Em uso':t?'Usar':l.codigo?'Por código':`<span class="m"></span>${fmt(l.p)}`}</button></div>`}).join('');tela2('loja')}
+function loja(){
+ const id=cta?.id;
+ $('mikuLojaMsg').textContent='';
+ if(id&&sv.tem.includes(idMiku)&&!mikuAtiva()){
+  $('mikuLojaMsg').textContent='Carregando a Miku Brasileira…';
+  carregaMiku(id).then(ok=>{
+   if(cta?.id!==id||$('loja').hidden)return;
+   if(ok)loja();else $('mikuLojaMsg').textContent='';
+  }).catch(()=>{
+   if(cta?.id===id&&!$('loja').hidden)$('mikuLojaMsg').textContent='Não deu para carregar a Miku. Reabra Personagens para tentar de novo.';
+  });
+ }
+ retratos();$('lm').textContent=fmt(sv.moedas);$('sk').innerHTML=LOOK.map((l,i)=>{const t=sv.tem.includes(i);if((i===idMiku&&!mikuAtiva())||(l.evento&&!t))return '';return`<div><img src="${ret[i]}" alt="" width="76" height="76"><span><b>${l.n}</b><small>${l.d}</small></span><button data-i="${i}" ${sv.sk==i||!t&&(l.codigo||sv.moedas<l.p)?'disabled':''}>${sv.sk==i?'Em uso':t?'Usar':l.codigo?'Por código':`<span class="m"></span>${fmt(l.p)}`}</button></div>`}).join('');tela2('loja')}
 /* fotinhos dos itens para a loja */
 const fotos={};function foto(k,g,bg,es=1,rx=.35,ry=.6){if(fotos[k])return fotos[k];const n=160,rt=new T.WebGLRenderTarget(n,n),s2=new T.Scene(),ca=new T.PerspectiveCamera(30,1,.1,20),bu=new Uint8Array(n*n*4),uc=UC.value,m=malha(g);UC.value=0;
  s2.add(new T.HemisphereLight('#fff3dc','#b58a80',.85));const dl=new T.DirectionalLight('#fff',.55);dl.position.set(-2,3,3);s2.add(dl,m);m.rotation.set(rx,ry,0);m.scale.setScalar(es);s2.background=new T.Color(bg);ca.position.set(0,0,3.4);ca.lookAt(0,0,0);
@@ -1878,7 +1951,7 @@ $('sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.da
 function missoes(){$('mx').textContent='Multiplicador x'+sv.mult;$('ml').innerHTML=misHTML();tela2('miss')}
 $('bo').onclick=loja2;$('bdd').onclick=desafioTela;$('dv').onclick=()=>menu();$('ov').onclick=()=>menu();$('bmi').onclick=missoes;$('mv').onclick=()=>menu();
 $('bpr').onclick=usaPrancha;$('bfg').onclick=usaFoguete;
-$('sk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(!sv.tem.includes(i)){if(LOOK[i].evento||LOOK[i].codigo||sv.moedas<LOOK[i].p)return;sv.moedas-=LOOK[i].p;sv.tem.push(i);nota(440,.35,'triangle',.22,1320)}sv.sk=i;salva();veste(i);loja()};
+$('sk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===idMiku&&!mikuAtiva())return;if(!sv.tem.includes(i)){if(LOOK[i].evento||LOOK[i].codigo||sv.moedas<LOOK[i].p)return;sv.moedas-=LOOK[i].p;sv.tem.push(i);nota(440,.35,'triangle',.22,1320)}sv.sk=i;salva();veste(i);loja()};
 function iniciaSolo(config=null){
  Object.assign(ADM,admPadrao,config);
  liga();G.pago=0;G.treino=false;comeca();
