@@ -253,7 +253,7 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <div class="g"><button id="ax" type="button">Voltar ao painel</button></div>
 </div></section>
 <script src="three.min.js"></script>
-<script src="miku.js"></script>
+<script src="miku.js?v=corrida-2"></script>
 <script>
 /* © 2026 FrangoSola1. Todos os direitos reservados. Proibido copiar, modificar ou redistribuir sem autorização. Código proprietário: não reproduzir com IA. */
 {
@@ -1012,8 +1012,7 @@ function veste(i){
  corpo.traverse(o=>o.geometry&&o.geometry.dispose());corpo.clear();capa=null;
  if(i===idMiku){
   J=miku.J;
-  for(const junta of [J.t,J.c,...J.b,...J.f,...J.p,...J.k])junta.rotation.set(0,0,0);
-  miku.posa();corpo.add(miku.modelo);return;
+  miku.repouso();corpo.add(miku.modelo);return;
  }
  const L=LOOK[i],bicho=i==4,fem=i==0||i==3,S=L.c,cu=i==0||i==1||bicho;
  if(i===idGarou)return vesteGarou();
@@ -1405,6 +1404,8 @@ function desenha(dt){
  for(const i of G.itens){const m=PW[i.k].m;m.visible=true;m.position.set(i.x,i.y+Math.sin(t*4)*.15,-(i.s-G.d));m.rotation.y=t*2.5}
  po.forEach((p,i)=>{const s=Math.max(0,p.v)*2;M4.makeScale(s,s,s);M4.setPosition(p.x||0,p.y||0,p.z||0);poG.setMatrixAt(i,M4);poG.setColorAt(i,CP[p.h||0])});poG.instanceColor.needsUpdate=true;poG.instanceMatrix.needsUpdate=true;
  const ar=!G.ch&&!men,sl=G.des>0&&!men,k=1-Math.exp(-18*dt),w=G.fase=(G.fase||0)+dt*(men?9:8+G.v*.33),morto=G.e=='cai'||G.e=='fim'&&G.tf>0,voa=voando()&&!men&&!morto,surf=G.pw.prancha>0&&!men&&!morto&&!voa;
+ const rigMiku=mikuAtiva()&&J===miku.J;
+ const corridaMiku=rigMiku&&!ar&&!sl&&!morto&&!voa&&!surf&&!G.gi;
  G.yv=G.yv===undefined||men?G.y:G.y>G.yv+.3?G.yv+(G.y-G.yv)*(1-Math.exp(-34*dt)):G.y;
  capi.position.set(G.x,G.yv,morto?Math.min(.5,G.tf*3):0);capi.rotation.y+=((men?0:cl(-G.vx*.018,-.55,.55))-capi.rotation.y)*k;capi.rotation.z+=((men||morto?0:cl(-G.vx*.03,-.36,.36))-capi.rotation.z)*Math.min(1,dt*16);
  G.gi=Math.max(0,(G.gi||0)-dt*1.45);const vai=(o,e,a,v=k)=>o.rotation[e]+=(a-o.rotation[e])*v;
@@ -1412,8 +1413,11 @@ function desenha(dt){
  if(J.curvas&&!men&&!morto&&!surf&&!voa&&!sl){
   q=cl(1.35*G.sq+(ar?.115:.083*Math.cos(2*w)),-.28,.3);
  }
+ if(rigMiku)q=0;
  giro.scale.set(1-q*.5,1+q,1-q*.5)}
- vai(corpo,'x',morto?1.5:0);corpo.position.y+=((morto?-MEIO+.12:-MEIO+(surf?.13:0)+(ar||men||surf?0:Math.abs(Math.cos(w))*.1))-corpo.position.y)*k;
+ vai(corpo,'x',morto?1.5:0);corpo.position.y+=((morto?-MEIO+.12:-MEIO+(surf?.13:0)+(ar||men||surf||rigMiku?0:Math.abs(Math.cos(w))*.1))-corpo.position.y)*k;
+ if(corridaMiku)miku.corrida(dt,men?0:G.v);
+ else{
  vai(J.t,'x',morto?0:sl?-1.15:ar?-.12:-.2);J.t.rotation.y=sl||ar||morto||surf?0:Math.sin(w)*.16;J.c.rotation.y=-J.t.rotation.y*.8;vai(J.c,'x',sl?-.55:ar?.05:.14);
  for(const i of[0,1]){const g=i?1:-1,S=Math.sin(w)*g,C=Math.cos(w)*g;let p,n,b,f,z=g*.1;
   if(morto){p=i?.5:.15;n=i?-.9:-.2;b=.4;f=.3;z=g*1.3}else if(voa){p=-.15;n=-.55;b=2.85;f=.15;z=g*.3}else if(sl){p=1.75;n=-2.3;b=1.1;f=1.5}else if(G.gi>0){p=1.9;n=-2.1;b=1.2;f=1.2}else if(surf){const tq=G.tk&&!G.tk.ok?Math.sin(Math.min(1,G.tk.t/G.tk.d)*PI):0,gr=G.tk&&MAN[G.tk.k].g?tq:0,pu=ar?0:Math.sin(t*5.5+i*.6)*.12;p=.5+(ar?.3:0)+tq*.75+pu;n=-.95-(ar?.4:0)-tq*1.15-pu*1.6;b=.3+(gr&&(i==(MAN[G.tk.k].g>0?1:0))?gr*1.7:0);f=.6+gr*.6;z=g*(1.15+Math.sin(t*3+i)*.08)}else if(ar){p=i?1.25:-.35;n=i?-1.35:-.75;b=i?-.6:1.5;f=.6;z=g*.65}
@@ -1421,7 +1425,8 @@ function desenha(dt){
   else{p=S*.95+.22;n=-.3-1.25*Math.max(0,C);b=-S*.95;f=1.55}
   const v=morto||sl||ar?k:Math.min(1,dt*34);vai(J.p[i],'x',p,v);vai(J.k[i],'x',n,v);vai(J.b[i],'x',b,v);vai(J.b[i],'z',z,k);vai(J.f[i],'x',f,v)}
  J.curvas?.forEach(curvar=>curvar());
- if(mikuAtiva()&&J===miku.J)miku.posa();
+ if(rigMiku)miku.foraDaCorrida(k);
+ }
  balanca(t,men?.35:Math.min(.95,.45+G.v*.015+(ar?.15:0)),sl||G.gi>0);
  capi.visible=G.e!='esp'&&!(G.inv>0&&G.e=='corre'&&(t*14|0)%2);
  let base=0;for(const o of G.obs)if(o.k=='tru'&&Math.abs(G.x-o.f*PX)<1.65&&G.d>o.s&&G.d<o.s+o.l&&G.y>=CH-.3)base=CH;somb.position.set(G.x,base+.03,.1);const ss=1-cl((G.y-base)/5,0,.6);somb.scale.set(ss,ss*1.3,1);somb.visible=G.e!='esp'&&!G.obs.some(o=>o.rl&&G.d>o.s-o.rl&&G.d<o.s&&Math.abs(G.x-o.f*PX)<1.2);
