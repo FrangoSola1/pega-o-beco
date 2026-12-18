@@ -17,36 +17,27 @@ function preparaMiku(modelo, T) {
   }
 
   const J = { t: new T.Group(), c: new T.Group(), b: [], f: [], p: [], k: [] };
-  const pes = [], cabelo = [], pernas = [];
-  const euler = new T.Euler();
+  const pes = [], cabelo = [];
+
   function junta(nome, controle) {
     const bone = osso(nome);
     const base = bone.quaternion.clone();
     const paraJogo = bone.getWorldQuaternion(new T.Quaternion());
     const paraOsso = paraJogo.clone().invert();
     return () => {
-      euler.copy(controle.rotation);
-      quaternion.setFromEuler(euler);
+
+      quaternion.setFromEuler(controle.rotation);
       bone.quaternion.copy(base).multiply(paraOsso).multiply(quaternion).multiply(paraJogo);
     };
   }
 
   const pose = [junta('Chest', J.t), junta('Head', J.c)];
-  const anguloPerna = v => Math.atan2(-v.z, -v.y);
+
   ['L', 'R'].forEach((lado, i) => {
     const baixo = new T.Vector3(i ? .14 : -.14, -1, 0);
     orienta('UpperArm' + lado, 'Forearm' + lado, baixo);
     orienta('Forearm' + lado, 'Hand' + lado, baixo);
 
-    const coxa = posicao('Thigh' + lado), joelho = posicao('Shin' + lado), pe = posicao('Foot' + lado);
-    const superior = joelho.sub(coxa), inferior = pe.clone().sub(posicao('Shin' + lado));
-    pernas.push({
-      altura: coxa.y - pe.y,
-      superior: Math.hypot(superior.y, superior.z),
-      inferior: Math.hypot(inferior.y, inferior.z),
-      anguloCoxa: anguloPerna(superior),
-      anguloCanela: anguloPerna(inferior)
-    });
     for (const [controle, nome] of [['b', 'UpperArm'], ['f', 'Forearm'], ['p', 'Thigh'], ['k', 'Shin']]) {
       const giro = new T.Group();
       J[controle].push(giro);
@@ -69,57 +60,73 @@ function preparaMiku(modelo, T) {
     obj.rotation[eixo] += (alvo - obj.rotation[eixo]) * k;
   };
 
+  // Um ciclo completo. A outra perna entra meio ciclo depois.
+  // Ângulos em radianos, com o tênis orientado em relação ao chão.
+  // Altura do corpo ajustada à sola do tênis durante cada apoio.
+  const apoio = [-.022,-.025,-.030,-.024,-.021,-.004,.008,.029,.036,.012];
+  const coxa =    [.55, .40, .09, -.36, -.60, -.47, -.04, .61, 1.03, .88];
+  const joelho = [-.29,-.59,-.43, -.15, -.25, -.88,-1.55,-1.73,-1.30,-.68];
+  const tenis =  [.09, .00, .00, -.27, -.75,-1.18,-1.32,-.89,-.36, .04];
+  const braco =  [-1.02,-.75,-.24, .33, .73, .83, .62, .15,-.46,-.95];
+  const cotovelo = [.93, .99, 1.08, 1.18, 1.25, 1.34, 1.37, 1.23, 1.08, .98];
+
+  function amostra(chaves, tempo) {
+    const n = chaves.length;
+    const pos = tempo * n;
+    const i = Math.floor(pos);
+    const t = pos - i;
+    const a = chaves[(i + n - 1) % n], b = chaves[i];
+    const c = chaves[(i + 1) % n], d = chaves[(i + 2) % n];
+    return b + .5*t*((c-a) + t*((2*a-5*b+4*c-d) + t*(3*(b-c)+d-a)));
+  }
+
+  let mistura = 0;
   function corrida(dt, velocidade) {
-    const ritmo = Math.min(3.25, 2.05 + velocidade * .023);
+    const ritmo = Math.min(2.28, 1.55 + velocidade * .018);
     fase = (fase + dt * ritmo) % 1;
     const ciclo = fase * Math.PI * 2;
-    const transicao = 1 - Math.exp(-dt * 28);
-    const passo = .18 + Math.min(.048, velocidade * .001);
-    const altura = -.082 - .021 * Math.cos(ciclo * 2);
-    modelo.position.y += (altura - modelo.position.y) * transicao;
-    aproxima(J.t, 'x', -.19 + .024 * Math.cos(ciclo * 2), transicao);
-    aproxima(J.t, 'y', .14 * Math.sin(ciclo), transicao);
-    aproxima(J.t, 'z', .04 * Math.cos(ciclo), transicao);
-    aproxima(J.c, 'x', .14, transicao);
-    aproxima(J.c, 'y', -.10 * Math.sin(ciclo), transicao);
+    const oscilacao = Math.cos(2*ciclo - 1.32);
+    mistura = Math.min(1, mistura + dt * 11);
+    const k = mistura;
+    const altura = amostra(apoio, (fase * 2) % 1);
+    modelo.position.y += (altura - modelo.position.y) * k;
+    modelo.position.x += (.022 * Math.cos(ciclo - .9) - modelo.position.x) * k;
+    aproxima(J.t, 'x', -.25 - .03 * oscilacao, k);
+    aproxima(J.t, 'y', .13 * Math.cos(ciclo + .35), k);
+    aproxima(J.t, 'z', -.045 * Math.sin(ciclo), k);
+    aproxima(J.c, 'x', .19 + .021 * oscilacao, k);
+    aproxima(J.c, 'y', -.11 * Math.cos(ciclo + .28), k);
+    aproxima(J.c, 'z', .035 * Math.sin(ciclo - .18), k);
 
     for (const i of [0, 1]) {
-      const perna = pernas[i];
       const tempo = (fase + i * .5) % 1;
-      const apoio = .44;
-      const retorno = Math.max(0, (tempo - apoio) / (1 - apoio));
-      // O pé recua rente ao chão no apoio e faz um arco na recuperação.
-      const frente = tempo < apoio
-        ? passo * (1 - 2 * tempo / apoio)
-        : -passo * Math.cos(retorno * Math.PI);
-      const sobe = .255 * Math.pow(Math.sin(retorno * Math.PI), 1.35);
-      const baixo = perna.altura + modelo.position.y - sobe + .009;
-      const alcance = Math.min(Math.hypot(frente, baixo), perna.superior + perna.inferior - .0001);
-      const { superior: a, inferior: b } = perna;
-      const arco = n => Math.acos(Math.max(-1, Math.min(1, n)));
-      const coxa = Math.atan2(frente, baixo) + arco((a*a + alcance*alcance - b*b) / (2*a*alcance));
-      const joelho = arco((alcance*alcance - a*a - b*b) / (2*a*b));
-      const anguloCoxa = coxa - perna.anguloCoxa;
-      const anguloJoelho = -joelho + perna.anguloCoxa - perna.anguloCanela;
-      aproxima(J.p[i], 'x', anguloCoxa, transicao);
-      aproxima(J.k[i], 'x', anguloJoelho, transicao);
-      aproxima(pes[i], 'x', -anguloCoxa - anguloJoelho - .27 * Math.sin(retorno * Math.PI), transicao);
-
-      const braco = -Math.cos(tempo * Math.PI * 2);
-      aproxima(J.b[i], 'x', -.20 + .64 * braco, transicao);
-      aproxima(J.b[i], 'z', i ? .06 : -.06, transicao);
-      aproxima(J.f[i], 'x', 1.19 + .22 * braco, transicao);
+      const lado = i ? 1 : -1;
+      const perna = amostra(coxa, tempo);
+      const dobra = amostra(joelho, tempo);
+      aproxima(J.p[i], 'x', perna, k);
+      aproxima(J.k[i], 'x', dobra, k);
+      aproxima(pes[i], 'x', amostra(tenis, tempo) - perna - dobra, k);
+      const impulso = amostra(braco, tempo);
+      aproxima(J.b[i], 'x', impulso, k);
+      aproxima(J.b[i], 'z', lado * (.23 - .09 * impulso), k);
+      aproxima(J.f[i], 'x', amostra(cotovelo, tempo), k);
+      aproxima(J.f[i], 'z', -lado * .21, k);
+      // As pontas acompanham o impacto com atraso em relação aos laços.
       cabelo[i].forEach((mecha, j) => {
-        const atraso = j * .62;
-        aproxima(mecha, 'x', -.15 - .07 * Math.cos(ciclo * 2 - atraso), transicao);
-        aproxima(mecha, 'z', .07 * Math.sin(ciclo - atraso + i * Math.PI), transicao);
+        const atraso = .65 * j;
+        aproxima(mecha, 'x', -.19 + .067 * Math.sin(2*ciclo - atraso), k);
+        aproxima(mecha, 'z', lado * (.022 + .032 * Math.cos(2*ciclo - atraso)) +
+          .065 * Math.sin(ciclo - atraso), k);
       });
     }
     posa();
   }
-
   function foraDaCorrida(k) {
+    mistura = 0;
+    modelo.position.x *= 1 - k;
     modelo.position.y *= 1 - k;
+    aproxima(J.c, 'z', 0, k);
+    for (const braco of J.f) aproxima(braco, 'z', 0, k);
     aproxima(J.t, 'z', 0, k);
     for (const pe of pes) aproxima(pe, 'x', 0, k);
     for (const mecha of cabelo.flat()) {
@@ -131,7 +138,8 @@ function preparaMiku(modelo, T) {
 
   function repouso() {
     fase = 0;
-    modelo.position.y = 0;
+    mistura = 0;
+    modelo.position.set(0, 0, 0);
     for (const controle of controles) controle.rotation.set(0, 0, 0);
     posa();
   }
