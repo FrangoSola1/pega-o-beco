@@ -1034,7 +1034,7 @@ const ret=[];function retratos(){if(ret.length&&(!mikuAtiva()||ret[idMiku]))retu
   veste(i);for(const k of[0,1]){J.b[k].rotation.z=(k?1:-1)*.16;J.f[k].rotation.x=.25}J.curvas?.forEach(curvar=>curvar());if(i===idMiku)miku.posa();balanca(1,.15);es2.background=new T.Color(['#8fd8cf','#ffd98a','#f7b7a3','#e2c4f2','#b5e0c0','#4a4f7a','#a9d4f2','#ffae9e','#d8d0c0','#cbb5a4','#b6e4da','#cdbcf5'][i]);ren.setRenderTarget(rt);ren.render(es2,ca);ren.readRenderTargetPixels(rt,0,0,n,n,bu);const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let y=0;y<n;y++)d.data.set(bu.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);x.putImageData(d,0,0);ret[i]=c.toDataURL()});
  ren.setRenderTarget(null);rt.dispose();sc.add(capi);capi.position.copy(pos);capi.rotation.y=ry;UC.value=uc;veste(LOOK[sv.sk]?sv.sk:0)}
 /* ================= Evento Show Virtual =================
-   Tudo original: a cantora Zuri Volt, o chefão DJ Desafinado, o mapa Avenida do Show e a música.
+   A cantora Zuri Volt, o chefão DJ Desafinado e o mapa Avenida do Show.
    Datas: troque SHOW.ini / SHOW.fim. Só no modo solo (o x1 continua com o Desenho Antigo).
    Pular ou rolar na batida enche a barra de ritmo; cheia, o corredor vira holograma e atravessa tudo por SHOW.fever s. */
 const evAntigoMenu=evMenu;
@@ -1067,10 +1067,54 @@ const shAvM=[0,1,2].map(()=>{const m=malha(junta([bx(PX*.8,.04,26,'#ff5b4a',0,0,
 const shBaixoM=malha(junta([bx(PX*3+1.2,.55,.35,'#ffd23f',0,.3,0),bx(PX*3+1.2,.14,.5,'#ff5b4a',0,.62,0)]),matVidro());
 const shAltoM=malha(junta([bx(PX*3+1.2,.16,.3,'#ff5b4a',0,1.25,0),bx(PX*3+1.2,.16,.3,'#ffd23f',0,1.75,0),bx(PX*3+1.2,.16,.3,'#ff5b4a',0,2.25,0),bx(.3,2.6,.4,'#201b33',-5.3,1.3,0),bx(.3,2.6,.4,'#201b33',5.3,1.3,0)]),matVidro());
 for(const m of[shBaixoM,shAltoM]){m.visible=false;sc.add(m)}
-/* --- ritmo: o relógio da música é o mesmo da corrida, então som, luzes e regra ficam sempre juntos --- */
-const SHB=60/128,shFase=()=>{const p=(G.shT/SHB)%1;return Math.min(p,1-p)*SHB},shRefrao=()=>{const c=(G.shT/(SHB*4)|0)%32;return c>=16&&c<28};
-function shBatida(){if(!shJoga()||G.fev>0)return;const n=Math.round(G.shT/SHB);if(n===G.shN)return;G.shN=n;
- if(shFase()<.085){G.rit++;G.bar=Math.min(1,G.bar+.12);const pt=20*Math.min(G.rit,10)*sv.mult;G.pts+=pt;trk((G.rit>1?`No ritmo x${G.rit}!`:'No ritmo!')+' +'+fmt(pt));nota(1047,.12,'triangle',.12,1568);solta(G.x,G.y+.4,0,8,5);
+/* --- trilha e grade de batidas --- */
+const SHB=60/128;
+const shFaixas=[
+ {src:'audio/show-virtual/1.mp3',periodo:60/119.1,inicio:.29},
+ {src:'audio/show-virtual/2.mp3',periodo:60/128,inicio:.28},
+];
+const shAudio=new Audio();
+shAudio.volume=.55;
+let shFaixa=0,shFalhas=0,shBloqueada=false,shGradeAtiva=false;
+
+function shTocaFaixa(){
+ if(!shAudio.paused||shBloqueada||shFalhas>=shFaixas.length)return;
+ const fonte=shAudio.src;
+ shAudio.play().catch(erro=>{
+  if(erro.name==='NotAllowedError'&&shAudio.src===fonte){shBloqueada=true;shGradeAtiva=false}
+ });
+}
+function shCarregaFaixa(){
+ shGradeAtiva=false;
+ shAudio.src=shFaixas[shFaixa].src;
+ if(G.e==='corre'&&shJoga()&&sv.som)shTocaFaixa();
+}
+function shNovaTrilha(){
+ shAudio.pause();
+ shFaixa=shFalhas=0;
+ shBloqueada=shGradeAtiva=false;
+ if(shJoga()&&sv.som)shCarregaFaixa();
+ else if(shAudio.hasAttribute('src')){shAudio.removeAttribute('src');shAudio.load()}
+}
+function shProximaFaixa(){
+ shFaixa=(shFaixa+1)%shFaixas.length;
+ shCarregaFaixa();
+}
+shAudio.addEventListener('playing',()=>{shFalhas=0;shGradeAtiva=true});
+shAudio.addEventListener('waiting',()=>{shGradeAtiva=false});
+shAudio.addEventListener('ended',()=>{if(shAudio.ended&&shJoga())shProximaFaixa()});
+shAudio.addEventListener('error',()=>{
+ if(!shAudio.error||!shJoga())return;
+ if(++shFalhas<shFaixas.length)shProximaFaixa();
+ else{shAudio.pause();shGradeAtiva=false}
+});
+
+const shPeriodo=()=>shGradeAtiva?shFaixas[shFaixa].periodo:SHB;
+const shBatidas=()=>shGradeAtiva?(shAudio.currentTime-shFaixas[shFaixa].inicio)/shPeriodo():G.shT/SHB;
+const shPulso=()=>{const b=shBatidas();return b-Math.floor(b)};
+const shRefrao=()=>{const c=(G.shT/(SHB*4)|0)%32;return c>=16&&c<28};
+function shBatida(){if(!shJoga()||G.fev>0)return;const b=shBatidas(),n=Math.round(b);if(n===G.shN)return;G.shN=n;
+ if(Math.abs(b-n)*shPeriodo()<.085){G.rit++;G.bar=Math.min(1,G.bar+.12);const pt=20*Math.min(G.rit,10)*sv.mult;G.pts+=pt;trk((G.rit>1?`No ritmo x${G.rit}!`:'No ritmo!')+' +'+fmt(pt));nota(1047,.12,'triangle',.12,1568);solta(G.x,G.y+.4,0,8,5);
   if(G.bar>=1){G.bar=0;G.fev=SHOW.fever;diz('FEVER! Atravesse tudo!',1800);nota(523,.5,'triangle',.2,2093);shHolo(true)}}
  else{G.rit=0;G.bar=Math.max(0,G.bar-.04)}}
 let shH=false;function shHolo(v){if(shH===v)return;shH=v;mPele.transparent=mMetal.transparent=v;mPele.opacity=mMetal.opacity=v?.6:1;mPele.color.set(v?'#ffd9a0':'#ffffff');mPele.needsUpdate=mMetal.needsUpdate=true;if(zuri)for(const m of zuri.mats){m.transparent=v;m.opacity=v?.6:1;m.needsUpdate=true}if(zuri)for(const o of zuri.tracos)o.visible=!v;document.body.classList.toggle('fever',v)}
@@ -1093,7 +1137,7 @@ function shPasso(dt){if(!shJoga())return;G.shT+=dt;
  G.obs=G.obs.filter(o=>{if(o.s>G.d+25||(o.trem&&o.s>G.d+6)){larga(o.m);if(o.r)larga(o.r);return false}return true});G.moe=G.moe.filter(m=>m.s<G.d+25);G.itens=G.itens.filter(i=>{if(i.s>G.d+25){PW[i.k].m.visible=false;return false}return true});
  if(B.t>SHOW.bossDur){B.fim=.01;B.a=[];shPega(15);salva();diz('O DJ afinou! +15 notas',2600);[523,659,784,1047].forEach((f,i)=>ac&&nota(f,.35,'triangle',.18,f,ac.currentTime+i*.13));return}
  /* os ataques chegam em cima da batida: T é quanto falta até a batida escolhida */
- B.at-=dt;if(B.at<=0&&B.t<SHOW.bossDur-2){let T1=SHB-G.shT%SHB;while(T1<1.35)T1+=SHB;const r=R(),pf=cl(Math.round(G.x/PX),-1,1);
+ B.at-=dt;if(B.at<=0&&B.t<SHOW.bossDur-2){const periodo=shPeriodo();let T1=(1-shPulso())*periodo;while(T1<1.35)T1+=periodo;const r=R(),pf=cl(Math.round(G.x/PX),-1,1);
   if(r<.42){const fs=R()<.5?[pf]:[-1,0,1].filter(f=>f!=pick([-1,0,1]));for(const f of fs)B.a.push({k:'bola',f,T:T1,t:0});diz('Notas erradas! Troque de trilho ou pule',900)}
   else if(r<.72){B.a.push({k:'baixo',T:T1,t:0});diz('Grave! Pule',900)}
   else{B.a.push({k:'alto',T:T1,t:0});diz('Agudo! Role por baixo',900)}
@@ -1107,16 +1151,16 @@ function shDesenha(dt){const t=G.t,vivo=G.e=='corre'||G.e=='pausa'||G.e=='conta'
  if(J.rabo){const c=G.e=='corre'||G.e=='menu',v2=G.e=='corre'?Math.min(1,G.v/34):0,a=G.fase||0;J.rabo.rotation.set((c?.12+.42*v2:0)-(G.ch?0:cl(G.vy*.035,-.5,.4))+Math.sin(a*2)*.09,cl((G.vx||0)*.02,-.4,.4),Math.sin(a)*.16-cl((G.vx||0)*.03,-.5,.5))}
  if(!(G.fev>0&&v))shHolo(false);
  /* luzes do mapa no compasso */
- if(SHOWM){const p=calm?.5:v?(G.shT/SHB)%1:(t*1.2)%1,k=calm?.85:.72+.28*Math.pow(1-p,2);matPulsa.color.setRGB(k,k,k);for(const o of decS)if(o.gira&&!calm)o.gira.rotation.z=Math.sin(t*.8+o.s)*.45}
+ if(SHOWM){const p=calm?.5:v?shPulso():(t*1.2)%1,k=calm?.85:.72+.28*Math.pow(1-p,2);matPulsa.color.setRGB(k,k,k);for(const o of decS)if(o.gira&&!calm)o.gira.rotation.z=Math.sin(t*.8+o.s)*.45}
  $('evh').classList.toggle('sh',v);shBar.hidden=!v;if(!v){dj.visible=false;return}
- const B=G.shB,h=$('evh');h.hidden=false;h.textContent=B?(B.fim?'O DJ está afinado!':'🔊 DJ Desafinado · aguente '+Math.max(0,Math.ceil(SHOW.bossDur-B.t))+' s'):'🎵 '+Math.min(sv.notas|0,shMeta())+'/'+shMeta()+(shRefrao()?' · refrão!':'');
- const bt=1-(G.shT/SHB)%1;shBar.firstChild.style.transform=`scale(${.75+.45*bt*bt})`;shBar.lastChild.firstChild.style.transform=`scaleX(${G.fev>0?G.fev/SHOW.fever:G.bar})`;
+ const B=G.shB,h=$('evh');h.hidden=false;h.textContent=B?(B.fim?'O DJ está afinado!':'🔊 DJ Desafinado · aguente '+Math.max(0,Math.ceil(SHOW.bossDur-B.t))+' s'):'🎵 '+Math.min(sv.notas|0,shMeta())+'/'+shMeta()+(shRefrao()?' · bônus de notas!':'');
+ const batidas=shBatidas(),bt=1-(batidas-Math.floor(batidas));shBar.firstChild.style.transform=`scale(${.75+.45*bt*bt})`;shBar.lastChild.firstChild.style.transform=`scaleX(${G.fev>0?G.fev/SHOW.fever:G.bar})`;
  G.nts.forEach((c,i)=>{const m=shNotaM[i];if(!m)return;m.visible=true;m.position.set(c.x,1.05+Math.sin(t*4+i)*.15,-(c.s-G.d));m.rotation.set(0,Math.sin(t*2.4+i)*.8,0);m.scale.setScalar(1.15+.15*bt)});
  if(!B){dj.visible=false;return}
  dj.visible=true;const u=dj.userData,ent=Math.min(1,B.t/1.6),sai=B.fim?Math.min(1,B.fim/2.4):0,bravo=B.a.length?1:0;
  dj.position.set(Math.sin(t*.8)*1.8,6.2+Math.sin(t*2)*.3-(1-ent)*10+sai*sai*16,-30);dj.rotation.set(0,B.fim?sai*PI*4:Math.sin(t*.7)*.25,B.fim?0:Math.sin(t*3)*.05*(1+bravo));
- u.cab.rotation.z=Math.sin(G.shT/SHB*PI)*.12;u.cx.forEach(c=>{c.scale.setScalar(1+.12*bt*bt);c.userData.cone.position.z=.62+.16*bt*bt});u.mao.forEach((m,i)=>{m.rotation.x=-.3+Math.sin(G.shT/SHB*PI+i*PI)*.35-bravo*.4});
- let ib=0;for(const a of B.a){const z=-(a.z??40);if(a.k=='bola'&&ib<3){const m=shBolaM[ib],w=shAvM[ib++];m.visible=true;m.position.set(a.f*PX,Math.abs(Math.sin(a.t*PI/SHB))*.35,z);m.rotation.y=t*5;w.visible=z<-2;w.position.set(a.f*PX,.32,2);w.material.opacity=.22+.2*bt}
+ u.cab.rotation.z=Math.sin(batidas*PI)*.12;u.cx.forEach(c=>{c.scale.setScalar(1+.12*bt*bt);c.userData.cone.position.z=.62+.16*bt*bt});u.mao.forEach((m,i)=>{m.rotation.x=-.3+Math.sin(batidas*PI+i*PI)*.35-bravo*.4});
+ let ib=0;for(const a of B.a){const z=-(a.z??40);if(a.k=='bola'&&ib<3){const m=shBolaM[ib],w=shAvM[ib++];m.visible=true;m.position.set(a.f*PX,Math.abs(Math.sin(a.t*PI/shPeriodo()))*.35,z);m.rotation.y=t*5;w.visible=z<-2;w.position.set(a.f*PX,.32,2);w.material.opacity=.22+.2*bt}
   else if(a.k=='baixo'){shBaixoM.visible=true;shBaixoM.position.z=z;shBaixoM.scale.y=1+Math.sin(t*22)*.12}else if(a.k=='alto'){shAltoM.visible=true;shAltoM.position.z=z}}}
 const somb=malha(new T.CircleGeometry(.48,20),sombra);somb.rotation.x=-PI/2;sc.add(somb);
 const siri=new T.Group(),sp=[],sg=[];siri.add(malha(junta([es(.8,'#2f6fb3',0,.75,0,1.15,.6,.85),es(.7,'#f7d9b0',0,.6,.05,1.05,.5,.85),ci(.05,.05,.4,'#2f6fb3',-.28,1.3,-.35),ci(.05,.05,.4,'#2f6fb3',.28,1.3,-.35),es(.16,'#fff',-.28,1.55,-.37),es(.16,'#fff',.28,1.55,-.37),es(.08,'#1d1a22',-.28,1.57,-.5),es(.08,'#1d1a22',.28,1.57,-.5),es(.1,'#5b9bd8',-.4,1.12,.2,1,.4,1),es(.1,'#5b9bd8',.35,1.14,.1,1,.4,1),es(.08,'#5b9bd8',0,1.18,.35,1,.4,1)])));
@@ -1172,7 +1216,17 @@ function shMusica(){const S=SHB/2;if(G.shP==null||G.shP*S<G.shT-.05)G.shP=Math.c
   if(rf?s%2:s==0||s==3||s==6)for(const m of ac3)nota(hz(m+12),S*.9,'square',.016,hz(m+12),t);
   if(rf||par)nota(hz(ac3[p%3]+24),.1,'triangle',.035,hz(ac3[p%3]+24),t);
   const M=par?null:rf?SHC[c%4]:(c<8?SHV:SHV2)[c%4];if(M&&M[s]){let q=1;while(s+q<8&&!M[s+q]&&q<3)q++;voz(M[s],q*S*.95,t,rf?.2:.16)}}}
-function musica(){if(!ac||!sv.som||G.e!='corre')return;if(shVale()&&!G.treino&&!G.adm){shMusica();return}if(typeof evVale=='function'&&evVale()){jazz();return}if(prox<ac.currentTime)prox=ac.currentTime+.05;while(prox<ac.currentTime+.15){const s=pas%16,b=BAIXO[(pas/16|0)%4];if(s%4==0)nota(b[s%8?1:0],.2,'sine',.34,b[s%8?1:0],prox);if([2,5,8,11,14].includes(s))nota(2400,.03,'square',.025,1800,prox);const m=MEL[pas%32];if(m&&(pas/64|0)%2==0)nota(m,.16,'triangle',.075,m,prox);prox+=.125;pas++}}
+function musica(){
+ const show=G.e==='corre'&&sv.som&&shJoga();
+ if(!show&&!shAudio.paused)shAudio.pause();
+ if(!sv.som||G.e!='corre')return;
+ if(show){
+  if(shAudio.hasAttribute('src')&&!shBloqueada&&shFalhas<shFaixas.length)shTocaFaixa();
+  else if(ac)shMusica();
+  return;
+ }
+ if(!ac)return;
+ if(evVale()){jazz();return}if(prox<ac.currentTime)prox=ac.currentTime+.05;while(prox<ac.currentTime+.15){const s=pas%16,b=BAIXO[(pas/16|0)%4];if(s%4==0)nota(b[s%8?1:0],.2,'sine',.34,b[s%8?1:0],prox);if([2,5,8,11,14].includes(s))nota(2400,.03,'square',.025,1800,prox);const m=MEL[pas%32];if(m&&(pas/64|0)%2==0)nota(m,.16,'triangle',.075,m,prox);prox+=.125;pas++}}
 /* ---------- painel ADM: vale só enquanto a página está aberta ---------- */
 const admPadrao={inv:false,ima:false,dobro:false,prancha:false,siri:true,vel:1,ini:0};
 const ADM={...admPadrao},truca=()=>ADM.inv||ADM.ima||ADM.dobro||ADM.prancha||ADM.vel!=1||ADM.ini>0||!ADM.siri;/* qualquer poder de ADM ligado: a corrida não vale ranking */
@@ -1450,7 +1504,7 @@ function desenha(dt){
  UC.value=men?0:Math.sin(D/150)*.0016+Math.sin(D/61)*.0004;cam.position.copy(cp);G.cv=(G.cv||0)+((men?0:G.vx||0)-(G.cv||0))*(1-Math.exp(-10*dt));cam.position.y+=men?0:G.sq*.35;if(G.e=='cai'&&!calm)cam.position.x+=Math.sin(G.tf*60)*.12*Math.max(0,.4-G.tf)*2;cam.lookAt(cl2);if(!calm&&!men)cam.rotateZ(-G.cv*.0016);ren.render(sc,cam)}
 let hp='',hm=-1,hmu='',hpr=null,hfg=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;{const f=podeFog()?sv.fog+'':'';if(f!=hfg){hfg=f;$('bfg').hidden=!f;$('nfg').textContent=f}}const pr=G.treino||G.pw.prancha>0||(!ADM.prancha&&sv.pr<1)?'':ADM.prancha?'∞':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.tr);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
 /* ---------- telas ---------- */
-function tela2(n){try{avTela(n)}catch(e){}/* no começo do carregamento o aviso ainda não existe */$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa'}
+function tela2(n){try{avTela(n)}catch(e){}/* no começo do carregamento o aviso ainda não existe */$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa';if(G.e!='corre'&&!shAudio.paused)shAudio.pause()}
 function menu(){G.rank=null;limpa();setTimeout(evMenu);dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');atualizaAcessoPaineis();$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
 const CUSTO=50,custo=()=>CUSTO*2**(G.nrev|0);
 function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(nr)sv.rec=Math.floor(G.pts);if(lim)sv.moedas+=G.m-(G.pago||0);G.pago=G.m;salva();const nm=Math.floor((G.ncd??G.tr)*10)/10;
@@ -2047,6 +2101,7 @@ function iniciaSolo(config=null){
  Object.assign(ADM,admPadrao,config);
  liga();G.pago=0;G.treino=false;comeca();
  G.adm=!!config;
+ shNovaTrilha();
  pedeCorrida();
  if(ADM.ini){
   G.d=ADM.ini;G.ger+=ADM.ini;G.n=1;G.dicas=[];G.prxP=G.d+150;
