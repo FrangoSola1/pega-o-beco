@@ -1,0 +1,22 @@
+name: Verificar jogo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  publicacao:
+    name: Verificar publicação
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - run: node --check jogo.js
+      - run: node --check miku.js
+      - run: node scripts/verifica-publicacao.mjs

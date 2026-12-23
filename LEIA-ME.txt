@@ -1,49 +1,40 @@
 PEGA O BECO! - COMO COLOCAR NO AR DE GRACA
 
-1) PUBLICAR NO ITCH.IO
-- Crie uma conta em itch.io e escolha criar um novo projeto.
-- Em "Kind of project", escolha HTML.
-- Envie o arquivo pega-o-beco.zip do jeito que esta, sem extrair.
-- Marque "This file will be played in the browser".
-- Marque a opcao de tela cheia e a de compativel com celular.
-- Coloque uma capa e mude a visibilidade para publica.
+1) ABRIR O JOGO
+- Jogue em https://frangosola1.github.io/pega-o-beco/.
+- O jogo abre diretamente no navegador. A versao atual bloqueia incorporacoes
+  em iframes e a execucao em outros dominios, inclusive em portais como itch.io.
+- Para desenvolver, sirva a pasta por HTTP em localhost. Por exemplo, com Python
+  instalado, execute `python -m http.server 8000` e acesse http://localhost:8000/.
 
 2) ATUALIZAR SEM REENVIAR (GitHub Pages)
 - Crie uma conta no github.com e um repositorio publico, por exemplo: pega-o-beco
-- Envie index.html e three.min.js para ele (Add file > Upload files).
+- Publique index.html, jogo.js, three.min.js, miku.js, GLTFLoader.js e
+  personagem_com_contorno.glb juntos.
 - Em Settings > Pages, escolha "Deploy from a branch", branch main, pasta / (root).
 - O link fica assim: https://SEU-USUARIO.github.io/pega-o-beco/
-- Dali em diante, trocar o index.html no repositorio atualiza o jogo para
-  todo mundo, no mesmo link. Pode levar alguns minutos.
+- Para mudar de dominio, atualize o endereco oficial no index.html e em jogo.js.
+- Rode `node scripts/verifica-publicacao.mjs` antes de publicar. Ao atualizar
+  three.min.js, miku.js ou GLTFLoader.js, atualize tambem o hash de integridade
+  indicado pelo verificador. Se mudar de projeto Supabase, ajuste o endereco
+  em ONLINE (jogo.js) e as origens HTTPS e WSS da politica no index.html.
 
 PAINEL ADM
 - No menu, toque 5 vezes seguidas no titulo do jogo e digite a senha.
 - Ele mexe so no aparelho de quem abriu. Nao altera o jogo dos outros.
 
-3) RANKING IGUAL PARA TODO MUNDO (opcional)
-Sem esta parte, o ranking funciona, mas cada pessoa ve so o do proprio aparelho.
-- Crie um projeto no supabase.com.
-- Abra o SQL Editor, cole o texto abaixo e rode:
-
-create table public.ranking (
-  id bigint generated always as identity primary key,
-  nome text not null check (char_length(nome) between 1 and 12),
-  segundos numeric(7,1) not null check (segundos between 5 and 36000),
-  criado timestamptz not null default now()
-);
-alter table public.ranking enable row level security;
-create policy "todos leem" on public.ranking for select to anon using (true);
-create policy "todos enviam" on public.ranking for insert to anon with check (true);
-grant select on public.ranking to anon;
-grant insert (nome, segundos) on public.ranking to anon;
-create index on public.ranking (segundos desc);
-
-- Nas configuracoes do projeto, copie a URL e a chave publica (anon).
-- No index.html, procure por "const ONLINE" e preencha url e chave.
-- NUNCA use a chave "service_role" no jogo: ela da acesso total ao banco.
-
-Aviso: quem entende de programacao consegue enviar um recorde falso.
-Voce pode apagar linhas estranhas na tabela, pelo painel do Supabase.
+3) RANKING MUNDIAL
+- No projeto Supabase do jogo, execute no SQL Editor a migracao
+  supabase/migrations/20261219180000_ranking_protegido.sql antes de publicar
+  a nova versao. Durante a troca, a versao antiga pode deixar de enviar tempos.
+- O novo ranking comeca vazio. Os tempos antigos ficam em public.ranking para
+  consulta. Os novos aparecem depois de corridas solo iniciadas com conta.
+- O servidor confere a conta, o bilhete da corrida, o tempo e a distancia em
+  intervalos. A validacao reduz fraudes, mas a fisica e as colisoes ainda rodam
+  no navegador. A corrida x1 e o progresso local nao usam esse sistema.
+- Use somente a chave publicavel ou anon no jogo.
+- Quem recebe o jogo no navegador pode guardar os arquivos publicados. A checagem
+  de endereco desestimula a republicacao direta e aponta para o jogo oficial.
 
 4) CODIGOS PROMOCIONAIS
 - No menu Codigos, entre na sua conta para resgatar. Cada codigo vale uma
@@ -60,7 +51,7 @@ insert into beco_promocoes.administradores (usuario)
 values ('COLE_O_UID_DA_CONTA') on conflict do nothing;
 
 5) EVENTO SHOW VIRTUAL
-- As datas e metas ficam no index.html: procure por "const SHOW" e troque
+- As datas e metas ficam no jogo.js: procure por "const SHOW" e troque
   ini, fim, meta (notas para a Zuri Volt) e meta2 (premio de bis).
 - Enquanto o Desenho Antigo tambem estiver no ar, o jogador escolhe qual
   quer pelo botao "Trocar evento". O x1 usa so o Desenho Antigo.
