@@ -374,7 +374,7 @@ let evMenu=function(){evAplica();const on=evOn();$('evb').hidden=!on;if(!on)retu
  $('evt').textContent=(!sv.temFaisca?`Junte ${EVT.meta} fichas de filme e ganhe o Faísca (${Math.min(f,EVT.meta)}/${EVT.meta}). Com ${EVT.meta2} vem o Garou! `:!sv.temGarou?`Faísca liberado! Chegue a ${EVT.meta2} fichas e ganhe o Garou (${Math.min(f,EVT.meta2)}/${EVT.meta2}). `:'Você já liberou o Faísca e o Garou! ')+`Cuidado com a Nuvem Ranzinza! Faltam ${dias} dia${dias>1?'s':''}.`;
  if(sv.semEvento)$('evt').textContent='Evento desligado: sem filtro, sem jazz, sem fichas e sem chefão. Ligue de novo quando quiser.';
  $('eve').textContent='Evento: '+(sv.semEvento?'desligado':'ligado');$('evf').hidden=!!sv.semEvento;$('evf').textContent='Filtro de filme velho: '+(sv.semFiltro?'desligado':'ligado')};
-const mapaUI=()=>{$('bmapa').textContent='🗺️ Mapa: '+(sv.mapa=='toon'?'Desenho Antigo':sv.mapa=='show'?'Avenida do Show':'Praia e Cidade')+' (trocar)';$('bmapa').classList.toggle('sh',sv.mapa=='show');$('bmapa').classList.toggle('on',sv.mapa=='toon')};mapaUI();
+const mapaUI=()=>{$('bmapa').querySelector('b').textContent='🗺️ '+(sv.mapa=='toon'?'Desenho Antigo':sv.mapa=='show'?'Avenida do Show':'Praia e Cidade');$('bmapa').classList.toggle('sh',sv.mapa=='show');$('bmapa').classList.toggle('on',sv.mapa=='toon')};mapaUI();
 $('bmapa').onclick=()=>{sv.mapa=sv.mapa=='toon'?'show':sv.mapa=='show'?'':'toon';salva();aplicaMapa();mapaUI()};
 $('eve').onclick=()=>{sv.semEvento=!sv.semEvento;salva();evMenu()};
 /* --- peças --- */
@@ -1044,6 +1044,11 @@ evMenu=function(){evAplica();const on=shOn(),b=$('evb');$('evs').hidden=!(on&&ev
  $('evt').textContent=sv.semEvento?'Evento desligado: sem luzes, sem notas, sem ritmo e sem chefão. Ligue de novo quando quiser.':
   (!sv.temZuri?`Junte ${SHOW.meta} notas e ganhe a cantora Zuri Volt (${Math.min(n,SHOW.meta)}/${SHOW.meta}). `:!sv.showBis?`Zuri Volt liberada! Com ${SHOW.meta2} notas vêm 500 moedas e 5 pranchas (${Math.min(n,SHOW.meta2)}/${SHOW.meta2}). `:'Você ganhou todos os prêmios! ')+`Pule e role na batida para encher o ritmo. Falta${dias>1?'m':''} ${dias} dia${dias>1?'s':''}.`;
  $('eve').textContent='Evento: '+(sv.semEvento?'desligado':'ligado');$('evf').hidden=!!sv.semEvento;$('evf').textContent='Luzes de neon: '+(sv.semNeon?'desligadas':'ligadas')};
+/* resumo do evento no botão do menu; os detalhes ficam na tela Evento */
+{const base=evMenu;evMenu=function(){base();const b=$('bev'),sh=shEsc();b.hidden=$('evb').hidden;if(b.hidden)return;
+ const dias=Math.max(1,Math.ceil(((sh?SHOW:EVT).fim-Date.now()-evDif)/864e5)),n=(sh?sv.notas:sv.fichas)|0,meta=sh?(sv.temZuri?SHOW.meta2:SHOW.meta):evMeta(),tudo=sh?sv.showBis:sv.temGarou;
+ b.querySelector('b').textContent=sh?'🎤 Show Virtual':'🎬 Desenho Antigo';
+ b.querySelector('small').textContent=sv.semEvento?'Evento desligado':(tudo?'Completo':Math.min(n,meta)+'/'+meta+(sh?' notas':' fichas'))+' · '+dias+(dias>1?' dias':' dia')}}
 $('evs').onclick=()=>{sv.evt=shEsc()?'antigo':'show';salva();evMenu()};
 $('evf').onclick=()=>{if(shEsc())sv.semNeon=!sv.semNeon;else sv.semFiltro=!sv.semFiltro;salva();evMenu()};
 const shJoga=()=>shVale()&&!G.treino&&!G.adm;
@@ -1500,12 +1505,17 @@ function desenha(dt){
  bolha.visible=G.pw.boia>0&&!men;bolha.position.set(G.x,G.yv+(sl?.4:.8)+Math.sin(t*6)*.05,0);
  {const perto=morto?1.5:G.cac>0&&!men?(G.trop>0?1.9:2.9):13;siri.position.z+=(perto-siri.position.z)*(1-Math.exp(-(perto>9?1.6:7)*dt));siri.position.x+=(G.f*PX-siri.position.x)*(1-Math.exp(-7*dt));siri.position.y=base+Math.abs(Math.sin(t*13))*.14;siri.rotation.z=Math.sin(t*13)*.09;siri.visible=siri.position.z<8&&!men&&G.e!='esp';sp.forEach((m,i)=>m.rotation.z=Math.sin(t*26+i*1.9)*.4);sg.forEach((m,i)=>m.rotation.z=Math.sin(t*11+i*2)*.3)}
  const s=1-Math.exp(-(men?3:9)*dt);sol.position.z=men?-8:7;sol.position.x=men?6:-6;
- if(men){V.set(Math.sin(t*.35)*1.4+2,1.7,cam.aspect<.8?-4.9:-4.4);cp.lerp(V,s);cl2.lerp(V.set(0,cam.aspect<.8?.55:.85,0),s)}else{G.fl=(G.fl||0)+((voando()||G.voa?1:0)-(G.fl||0))*(1-Math.exp(-3*dt));G.piso=(G.piso||0)+((voando()||G.voa?G.y*1.15:base+(G.y-base)*.18)-(G.piso||0))*(1-Math.exp(-7*dt));const cx=G.x*.8;V.set(cx,3.7+G.piso*.85,5.4+G.fl*2.8);G.cr=(G.cr||0)+((G.des>0&&G.ch&&!men?1:0)-(G.cr||0))*(1-Math.exp(-10*dt));V.y-=G.cr*.45;cp.x+=(V.x-cp.x)*(1-Math.exp(-10*dt));cp.y+=(V.y-cp.y)*s;cp.z+=(V.z-cp.z)*s;cl2.set(cp.x*.92,cp.y-2.5,cp.z-14)}
+ if(men){const largo=cam.aspect>=1.2,baixo=!largo&&innerHeight<=640;V.set(Math.sin(t*.35)*.8+(largo?1.5:1.1),1.45,largo?-3.5:baixo?-4.1:-3.6);cp.lerp(V,s);cl2.lerp(V.set(largo?(cam.aspect>1.9?1.3:1.05):0,largo?.85:baixo?.3:.62,0),s)}else{G.fl=(G.fl||0)+((voando()||G.voa?1:0)-(G.fl||0))*(1-Math.exp(-3*dt));G.piso=(G.piso||0)+((voando()||G.voa?G.y*1.15:base+(G.y-base)*.18)-(G.piso||0))*(1-Math.exp(-7*dt));const cx=G.x*.8;V.set(cx,3.7+G.piso*.85,5.4+G.fl*2.8);G.cr=(G.cr||0)+((G.des>0&&G.ch&&!men?1:0)-(G.cr||0))*(1-Math.exp(-10*dt));V.y-=G.cr*.45;cp.x+=(V.x-cp.x)*(1-Math.exp(-10*dt));cp.y+=(V.y-cp.y)*s;cp.z+=(V.z-cp.z)*s;cl2.set(cp.x*.92,cp.y-2.5,cp.z-14)}
  UC.value=men?0:Math.sin(D/150)*.0016+Math.sin(D/61)*.0004;cam.position.copy(cp);G.cv=(G.cv||0)+((men?0:G.vx||0)-(G.cv||0))*(1-Math.exp(-10*dt));cam.position.y+=men?0:G.sq*.35;if(G.e=='cai'&&!calm)cam.position.x+=Math.sin(G.tf*60)*.12*Math.max(0,.4-G.tf)*2;cam.lookAt(cl2);if(!calm&&!men)cam.rotateZ(-G.cv*.0016);ren.render(sc,cam)}
 let hp='',hm=-1,hmu='',hpr=null,hfg=null;function hud(){const mu='x'+sv.mult*(G.pw.dobro>0?2:1);if(mu!=hmu)$('mu').textContent=hmu=mu;{const f=podeFog()?sv.fog+'':'';if(f!=hfg){hfg=f;$('bfg').hidden=!f;$('nfg').textContent=f}}const pr=G.treino||G.pw.prancha>0||(!ADM.prancha&&sv.pr<1)?'':ADM.prancha?'∞':sv.pr+'';if(pr!=hpr){hpr=pr;$('bpr').hidden=!pr;$('npr').textContent=pr}const p=fmt(G.pts);if(p!=hp)$('pts').textContent=hp=p;$('nt').hidden=G.ncd!==null||G.treino||G.adm||G.reviveu;if(G.ncd===null)$('nt').textContent=tempo(G.tr);if(G.m!=hm){$('moe').textContent=hm=G.m}const a=Object.keys(G.pw).filter(k=>G.pw[k]>0),w=$('pw');if(w.dataset.k!=a.join()){w.dataset.k=a.join();w.innerHTML=a.map(k=>`<div>${PW[k].n}<i></i></div>`).join('')}a.forEach((k,i)=>w.children[i].lastChild.style.transform=`scaleX(${Math.min(1,G.pw[k]/(G.pwM[k]||PW[k].t))})`)}
 /* ---------- telas ---------- */
-function tela2(n){try{avTela(n)}catch(e){}/* no começo do carregamento o aviso ainda não existe */$('xesp').hidden=n!='esp';for(const i of['menu','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa';if(G.e!='corre'&&!shAudio.paused)shAudio.pause()}
-function menu(){G.rank=null;limpa();setTimeout(evMenu);dia();$('bdd').textContent='Desafio do dia'+(sv.dia.ok?' ✓':'');Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');atualizaAcessoPaineis();$('msg').style.opacity=0;$('inf').innerHTML=(sv.rec?`Recorde: ${fmt(sv.rec)}<br>`:'Deslize o dedo ou use as setas. ')+(sv.rec||sv.moedas?`<span class="m"></span>${fmt(sv.moedas)} moedas · `:'')+`Pranchas: ${sv.pr} · Multiplicador x${sv.mult}`;$('bj').disabled=false}
+function tela2(n){try{avTela(n)}catch(e){}/* no começo do carregamento o aviso ainda não existe */$('xesp').hidden=n!='esp';for(const i of['menu','mais','evento','pausa','fim','loja','shop','miss','dd','rank','conta','codigos','paineisCargos','x1','adm'])if($(i))$(i).hidden=i!=n;$('hud').hidden=n!='corre'&&n!='pausa';if(G.e!='corre'&&!shAudio.paused)shAudio.pause()}
+/* moedas, pranchas e multiplicador ficam no topo; a dica só aparece para quem nunca correu */
+function menuTopo(){const p=(id,t,a)=>{const e=$(id);e.innerHTML=t;e.setAttribute('aria-label',a);e.hidden=false};
+ p('cmo','<span class="m"></span>'+fmt(sv.moedas),fmt(sv.moedas)+' moedas');p('cpr','🏄 '+sv.pr,sv.pr+' pranchas');p('cmu','x'+sv.mult,'Multiplicador x'+sv.mult);
+ $('inf').hidden=!!sv.rec;$('inf').textContent='Deslize o dedo ou use as setas';$('mrec').textContent=sv.rec?'Seu recorde: '+fmt(sv.rec)+' pontos':'Você ainda não tem recorde.'}
+$('bmais').onclick=()=>tela2('mais');$('bmv').onclick=()=>menu();$('bev').onclick=()=>tela2('evento');$('evv').onclick=()=>menu();
+function menu(){G.rank=null;limpa();setTimeout(evMenu);dia();$('bdd').classList.toggle('ok',!!sv.dia.ok);$('bdd').setAttribute('aria-label','Desafio do dia'+(sv.dia.ok?', feito':''));Object.assign(G,{e:'menu',tf:0,gi:0,x:0,y:0,f:0,ch:true,des:0,inv:0,pw:{},d:0});capi.position.z=0;tela2('menu');atualizaAcessoPaineis();$('msg').style.opacity=0;menuTopo();$('bj').disabled=false}
 const CUSTO=50,custo=()=>CUSTO*2**(G.nrev|0);
 function acabou(){G.e='fim';const lim=!G.adm&&!G.treino,nr=lim&&G.pts>sv.rec;if(nr)sv.rec=Math.floor(G.pts);if(lim)sv.moedas+=G.m-(G.pago||0);G.pago=G.m;salva();const nm=Math.floor((G.ncd??G.tr)*10)/10;
  mostraResultadoRank(nm);$('ft').textContent=nr?'Novo recorde!':G.pego?'O siri te pegou!':'Fim da corrida';$('fp').textContent=fmt(G.pts);$('fi').textContent=`${fmt(G.d)} metros, ${fmt(G.m)} moedas. No coin: ${tempo(nm)}. Recorde: ${fmt(sv.rec)}. Você tem ${fmt(sv.moedas)} moedas. Missões: ${sv.mis.filter(m=>m.c).length}/3, multiplicador x${sv.mult}.`;
@@ -1798,7 +1808,7 @@ async function abrePainelCodigos(painel){
  if(!id||acessoPainel?.id!==id||!acessoPainel[painel])return;
  try{
   const estado=await atualizaCodigos();
-  if($('menu').hidden||cta?.id!==id)return;
+  if($('mais').hidden||cta?.id!==id)return;
   mostraPaineis(id,estado);
   if(!acessoPainel[painel])return;
   $('cpCriado').textContent='';
@@ -1814,7 +1824,7 @@ async function abrePainelCodigos(painel){
   $(painel==='influencer'?'cpInfCod':'cpNovo').focus();
   meusCodigos(id);
  }catch(e){
-  if(cta?.id===id&&!$('menu').hidden)diz('Não foi possível abrir o painel. Tente de novo.',2500);
+  if(cta?.id===id&&!$('mais').hidden)$('mrec').textContent='Não foi possível abrir o painel. Tente de novo.';
  }
 }
 /* ---------- avisos para todos ---------- */
