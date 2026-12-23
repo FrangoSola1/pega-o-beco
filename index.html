@@ -45,12 +45,8 @@ body.show.fever #neon,body.fever #neon{display:block;background:repeating-linear
 #shr span{width:130px;height:10px;border-radius:5px;background:#2a1a4acc;overflow:hidden}#shr i{display:block;height:100%;background:#ffd23f;transform-origin:left;transform:scaleX(0)}
 #evb.sh{background:#2a1a4a;color:#ffe9b8}.bmapa.sh{background:#2a1a4a;color:#ffd23f;box-shadow:0 5px 0 #ff5b4a}
 #evh{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);transform:translateX(-50%);background:#2a2420e6;color:#f6ecd6;border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px;pointer-events:none;white-space:nowrap}
-.bmapa{grid-column:1/-1;text-transform:none}.bmapa.on{background:#efe2c2;color:#1d1612;border:3px solid #1d1612;box-shadow:0 5px 0 #1d1612;font-family:Georgia,serif;font-style:italic}
+.bmapa.on{background:#efe2c2;color:#1d1612;border:3px solid #1d1612;box-shadow:0 5px 0 #1d1612;font-family:Georgia,serif;font-style:italic}
 #evb{grid-column:1/-1;text-transform:none;background:#2a2420;color:#f6ecd6;border-radius:18px;padding:10px 12px;margin:0 0 10px;text-align:center;line-height:1.25}
-body #menu{overflow-y:auto;overscroll-behavior:contain}body #menu .b{margin-bottom:auto}
-@media(min-width:760px){body #menu .b{width:min(820px,100%);grid-template-columns:repeat(4,minmax(0,1fr))}body #menu .b .p{grid-column:1/-1}body #menu .b p{grid-column:1/-1}
- #evb{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;text-align:left;padding:10px 16px}#evb b,#evb span{grid-column:1}#evb span{margin:0}#evb .evbt{grid-column:2;grid-row:1/3}}
-@media(min-width:760px) and (max-height:760px){body #menu h1{font-size:clamp(44px,8vh,72px);margin-top:clamp(8px,3vh,30px)}}
 #evb b{display:block;font-size:17px}#evb span{display:block;font-size:14px;margin:4px 0 8px;opacity:.9}#evb button{min-height:38px;font-size:14px}#evb .evbt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#evb .evbt button{width:auto;padding:6px 14px}
 
 button{font:800 19px/1 "Baloo 2",system-ui,sans-serif;color:var(--ink);border:0;border-radius:16px;min-height:48px;padding:13px 20px;background:#fff;box-shadow:0 4px 0 #d9c7a8;cursor:pointer;touch-action:manipulation}
@@ -76,16 +72,35 @@ button:disabled{opacity:.5;cursor:default}
 h1{font:400 clamp(44px,13vw,84px)/.95 Chango,"Baloo 2",sans-serif;margin:clamp(16px,6vh,60px) 0 6px;text-align:center;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
 h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 .t p{margin:4px 0}
-#menu .b{margin-top:auto;width:min(400px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-#menu .b .p,#menu .b p{grid-column:1/-1;text-align:center}
-#menu .b p{background:var(--creme);border-radius:14px;padding:9px 12px;font-size:16px;margin:0}
+#menu{padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));pointer-events:none;overflow:hidden}#menu button,#menu a{pointer-events:auto}
+#menu .topo{width:100%;display:flex;align-items:center;gap:6px}
+#menu .chip{background:var(--creme);border-radius:999px;padding:5px 11px;font-weight:800;font-size:15px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+#bmais{margin-left:auto;flex:none;width:46px;min-height:46px;padding:0;display:grid;place-items:center}
+#menu h1{font-size:clamp(30px,10vw,60px);margin:14px 0 0;-webkit-text-stroke-width:8px;white-space:nowrap}
+#menu .b{margin-top:auto;width:min(440px,100%);display:grid;gap:10px}
+#menu .b p{background:var(--creme);border-radius:14px;padding:7px 12px;font-size:15px;margin:0;text-align:center}
+#menu .ln{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#menu .ln.jg{grid-template-columns:minmax(0,1fr) auto}
+#bev,#bmapa{display:block;min-height:52px;padding:6px 10px;border-radius:14px;text-align:left;font-size:15px;line-height:1.2}
+#bev b,#bmapa b,#bev small,#bmapa small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bev small,#bmapa small{font-size:13px;font-weight:600;opacity:.85}
+#bev[hidden]+#bmapa{grid-column:1/-1}
+#bx1{padding:0 18px}
+#menu .dock{display:grid;grid-template-columns:1.35fr repeat(4,minmax(0,1fr));gap:6px}
+#menu .dock button{position:relative;min-height:60px;padding:7px 0 6px;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:4px;font-size:12px;white-space:nowrap}
+#menu .dock svg,#bmais svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#bdd.ok::after{content:'✓';position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--mar);color:#fff;font-size:12px;line-height:18px}
+#mais .g button{overflow:hidden;text-overflow:ellipsis}
+@media(min-aspect-ratio:6/5){#menu{align-items:flex-start;padding-left:max(clamp(16px,6vw,96px),env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ #menu .topo{width:auto;align-self:stretch}#menu h1{font-size:min(5.2vw,13vh,72px);margin:auto 0 clamp(8px,3vh,24px)}#menu .b{margin:0 0 auto;width:min(440px,50vw)}}
+@media(max-width:359px){#menu .dock{gap:4px}#menu .dock button{font-size:11px}#bev,#bmapa{padding:6px 7px;font-size:13px}#bev small,#bmapa small{font-size:12px}#menu .chip{font-size:14px;padding:5px 9px}}
+@media(max-aspect-ratio:6/5) and (max-height:640px){#menu .b p{display:none}#menu .dock button{min-height:54px}#menu .b{gap:8px}}
+@media(min-aspect-ratio:6/5) and (max-height:430px){#menu .b{gap:7px}#menu .b .p{min-height:50px;padding:8px}#menu .dock button{min-height:52px}#bev,#bmapa{min-height:46px}}
 .f{justify-content:center;background:#23304a8c}
 .f>div{background:var(--creme);border-radius:26px;padding:24px 20px;width:min(400px,100%);max-height:100%;overflow:auto;text-align:center;touch-action:pan-y}
 .f .g{display:grid;gap:12px;margin-top:16px}
 #fp{font:400 54px/1 Chango,"Baloo 2",sans-serif;color:var(--coral)}
 #rn{margin-top:10px;background:#fff;border-radius:16px;padding:12px}#rn span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}#rn input{font:600 17px "Baloo 2",system-ui,sans-serif;min-height:48px;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 #menu .oficial{grid-column:1/-1;text-align:center;margin:0;font-size:.85rem}.oficial a{color:var(--ink)}
-#menu.origem-bloqueada .b{grid-template-columns:1fr}#menu.origem-bloqueada .b>*:not(#inf):not(.oficial){display:none}
+#menu.origem-bloqueada .topo,#menu.origem-bloqueada .b>*:not(#inf):not(.oficial){display:none}
 #rl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;text-align:left}#rl li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;background:#fff;border-radius:12px;padding:8px 12px;font-size:18px;font-variant-numeric:tabular-nums}#rl b:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rl .eu{background:var(--sol)}
 #sk,#sl{display:grid;gap:10px;margin-top:12px;text-align:left}
 #sk div,#sl div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 10px 8px 8px}
@@ -108,7 +123,6 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 #xe{color:#c0392b;font-weight:700;min-height:1.2em;margin:8px 0 0}#x1p{margin-top:10px}#x1p>p{font-weight:800;font-size:20px}
 #xesp{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(380px,calc(100% - 24px));background:var(--creme);border-radius:20px;padding:12px 14px;text-align:center;box-shadow:0 6px 0 #23304a33}#xesp>div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:18px}#xesp .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#xesp button{min-height:46px}.xl li button{min-height:34px;padding:2px 12px;font-size:14px;width:auto}#xmd{font-weight:700}
 #x1h{margin-top:10px;display:grid;gap:4px;width:170px}#x1h div{background:var(--creme);border-radius:10px;padding:3px 10px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:8px}#x1h div.eu{background:#ffe7a8}#cf label{font-weight:700;text-align:left}#ce{color:#c0392b;font-weight:700;min-height:1.2em;margin:0}#af input,#cf input{font:600 18px "Baloo 2",system-ui,sans-serif;min-height:50px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}#ae{min-height:1.3em;color:#b23220}
-@media(max-height:560px){h1{margin-top:4px;font-size:44px}#menu .b button:not(.p){min-height:40px;padding:8px 12px}}
 :is(#codigos,#paineisCargos) form{display:grid;gap:8px;margin-top:14px}
 :is(#codigos,#paineisCargos) label{font-weight:800;text-align:left}
 :is(#codigos,#paineisCargos) input,:is(#codigos,#paineisCargos) select{width:100%;min-height:46px;padding:6px 12px;border:3px solid var(--ink);border-radius:14px;font:600 18px "Baloo 2",system-ui,sans-serif;user-select:text;-webkit-user-select:text}
@@ -137,8 +151,13 @@ h2{font:400 32px/1.05 Chango,"Baloo 2",sans-serif;margin:0 0 10px}
 <button id="bfh" aria-label="Tela cheia"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="#23304a" stroke-width="2.6"/></svg></button><button id="bp" aria-label="Pausar"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h5v18H3zM12 1h5v18h-5z" fill="#23304a"/></svg></button></div><div id="pw"></div><div id="x1h" hidden></div>
 <button id="bfg" aria-label="Usar foguete" hidden><span aria-hidden="true">🚀</span><span id="nfg">0</span><small>Foguete</small></button><button id="bpr" aria-label="Usar prancha"><svg width="38" height="16" viewBox="0 0 38 16"><rect x="1" y="3" width="36" height="10" rx="5" fill="#f2543d"/><rect x="4" y="7" width="30" height="2.4" fill="#ffc53a"/></svg><span id="npr">0</span><small>2 toques</small></button></div>
 <div id="msg" role="status"></div><div id="trk" aria-hidden="true"></div><div id="xesp" hidden><div><b id="xen"></b><span id="xed"></span></div><div class="g2"><button id="xnx">Próximo</button><button id="xsa">Placar</button></div></div>
-<section class="t" id="menu"><h1>Pega o Beco!</h1>
-<div class="b"><p id="inf">Carregando o calçadão…</p><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button><button id="bl">Personagens</button><button id="bo">Loja</button><button id="bmi">Missões</button><button id="bmapa" class="bmapa"></button><div id="evb" hidden><b>🎬 Evento Desenho Antigo</b><span id="evt"></span><div class="evbt"><button id="evs" hidden>Trocar evento</button><button id="eve"></button><button id="evf"></button></div></div><button id="bdd">Desafio do dia</button><button id="bk">Ranking</button><button id="bco">Conta</button><button id="bcp">Códigos</button><button id="cpAbrirDono" type="button" hidden>Painel do Dono</button><button id="cpAbrirAdmin" type="button" hidden>Painel de ADM</button><button id="cpAbrirInf" type="button" hidden>Painel de Influencer</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button></div></section>
+<section class="t" id="menu"><div class="topo"><span class="chip" id="cmo" hidden></span><span class="chip" id="cpr" hidden></span><span class="chip" id="cmu" hidden></span><button id="bmais" type="button" aria-label="Mais opções"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><h1>Pega o Beco!</h1>
+<div class="b"><p id="inf">Carregando o calçadão…</p>
+<div class="ln"><button id="bev" type="button" hidden><b></b><small></small></button><button id="bmapa" class="bmapa" type="button"><b></b><small>Trocar mapa</small></button></div>
+<div class="ln jg"><button class="p" id="bj" disabled>Jogar</button><button id="bx1">Corrida x1</button></div>
+<div class="dock"><button id="bl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 3.5-6.500 8-6.500s8 2.500 8 6.500"/></svg>Personagens</button><button id="bo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V7a3.500 3.500 0 0 1 7 0v1"/></svg>Loja</button><button id="bmi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.500 1.500L8 5M4 12l1.500 1.500L8 11M4 18l1.500 1.500L8 17M12 6h8M12 12h8M12 18h8"/></svg>Missões</button><button id="bdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg>Desafio</button><button id="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 3 1.500 5 4 5M17 6h4c0 3-1.500 5-4 5M12 15v4M8 21h8"/></svg>Ranking</button></div></div></section>
+<section class="t f" id="evento" hidden><div><h2>Evento</h2><div id="evb" hidden><b>🎬 Evento Desenho Antigo</b><span id="evt"></span><div class="evbt"><button id="evs" hidden>Trocar evento</button><button id="eve"></button><button id="evf"></button></div></div><div class="g"><button id="evv">Voltar</button></div></div></section>
+<section class="t f" id="mais" hidden><div><h2>Mais opções</h2><p id="mrec"></p><div class="g"><button id="bco">Conta</button><button id="bcp">Códigos</button><button id="cpAbrirDono" type="button" hidden>Painel do Dono</button><button id="cpAbrirAdmin" type="button" hidden>Painel de ADM</button><button id="cpAbrirInf" type="button" hidden>Painel de Influencer</button><button id="bs">Som: ligado</button><button id="bfs">Tela cheia</button><button id="bmv">Voltar</button></div></div></section>
 <section class="t f" id="pausa" hidden><div><h2>Pausado</h2><p>Deslize o dedo ou use as setas: lados para trocar de pista, cima para pular, baixo para deslizar. Toque duas vezes (ou aperte E) para subir na prancha.</p><div class="ms" id="pm"></div><div class="g"><button class="p" id="bc">Continuar</button><button id="bm">Sair para o menu</button></div></div></section>
 <section class="t f" id="fim" hidden><div><h2 id="ft">Fim da corrida</h2><div id="fp">0</div><p id="fi"></p><div id="x1p" hidden></div><form id="rn" hidden><label for="ni" id="rt" role="status"></label><span><input id="ni" maxlength="12" autocomplete="off" placeholder="Seu apelido"><button>Salvar</button></span></form><div class="g"><button id="br"></button><button class="p" id="bd">Correr de novo</button><button id="bn">Menu</button></div></div></section>
 <section class="t f" id="rank" hidden><div><h2>Ranking no coin</h2><p id="rs"></p><ol id="rl"></ol><div class="g"><button id="rv">Voltar</button></div></div></section>
