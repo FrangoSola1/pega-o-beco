@@ -1272,7 +1272,7 @@ function mis(k,v=1){if(G.adm||G.treino||G.e!='corre')return;diaP(k,v);let mud=0;
  if(mud){if(sv.mis.every(m=>m.c)){sv.mult++;sv.pr++;avisa('Multiplicador x'+sv.mult+'!');avisa('+1 prancha');novaMis()}salva()}}
 const misHTML=()=>diaHTML()+sv.mis.map(m=>`<div class="${m.c?'ok':''}">${m.c?'✓ ':''}${MIS[m.k].t(m.n)}<i><b style="width:${Math.min(100,m.p/m.n*100)}%"></b></i></div>`).join('');
 function limpa(){G.obs.forEach(o=>{larga(o.m);if(o.r)larga(o.r)});G.itens.forEach(i=>{PW[i.k].m.visible=false});G.obs=[];G.moe=[];G.itens=[]}
-function comeca(){G.rank=null;limpa();RG=Math.random;fila.length=0;Object.assign(G,{e:'corre',tf:0,d:0,v:17,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},ger:18,livre:pick([-1,1]),ult:-1,dicas:[],ncd:null,enc:0,encx:0,quer:0,qt:0,sem:0,vx:0,sq:0,tonto:0,em:-1,emd:0,cac:3,rol:0,coy:0,gi:0,fase:0,prxP:150,reviveu:false,t:0,combo:0,buf:0,n:0,pwM:{},tt:-99,voa:false,pego:false,zc:null,nrev:0,tw:null,x1:false,x1nc:false,x1ev:false,brng:null,tr:0,boss:null,fic:[],ficP:60,bossP:700,tk:null,pi:0,cb:0,cbT:0,lb:0,prV:false,prQ:0,arA:false,shT:0,shP:null,shN:-1,rit:0,bar:0,fev:0,nts:[],notP:60,shB:null,shBP:700,fog:0,fogD:0,fogU:0});capi.rotation.set(0,0,0);tela2('corre');diz('Desvie para os lados!',2000);filaT=performance.now()+2300;if(sv.pr>0&&(sv.dpr|0)<4&&!G.treino){sv.dpr=(sv.dpr|0)+1;avisa('Toque 2 vezes: prancha!')}}
+function comeca(){G.rank=null;limpa();RG=Math.random;fila.length=0;Object.assign(G,{e:'corre',tf:0,d:0,v:17,pts:0,m:0,x:0,f:0,de:0,y:0,vy:0,ch:true,des:0,trop:0,inv:0,pw:{},ger:18,livre:pick([-1,1]),ult:-1,gf:[0,1,2],gh:[],gn:0,dicas:[],ncd:null,enc:0,encx:0,quer:0,qt:0,sem:0,vx:0,sq:0,tonto:0,em:-1,emd:0,cac:3,rol:0,coy:0,gi:0,fase:0,prxP:150,reviveu:false,t:0,combo:0,buf:0,n:0,pwM:{},tt:-99,voa:false,pego:false,zc:null,nrev:0,tw:null,x1:false,x1nc:false,x1ev:false,brng:null,tr:0,boss:null,fic:[],ficP:60,bossP:700,tk:null,pi:0,cb:0,cbT:0,lb:0,prV:false,prQ:0,arA:false,shT:0,shP:null,shN:-1,rit:0,bar:0,fev:0,nts:[],notP:60,shB:null,shBP:700,fog:0,fogD:0,fogU:0});capi.rotation.set(0,0,0);tela2('corre');diz('Desvie para os lados!',2000);filaT=performance.now()+2300;if(sv.pr>0&&(sv.dpr|0)<4&&!G.treino){sv.dpr=(sv.dpr|0)+1;avisa('Toque 2 vezes: prancha!')}}
 const obst=(k,f,s,ramp)=>{const m=pega(k),D=DEF[k],o={k:D.l==CL?'tru':k,f,s,l:D.l,h:D.h,y:D.y,m};m.position.x=f*PX;if(ramp){o.r=pega('ramp');o.r.position.x=f*PX;o.rl=RL}G.obs.push(o);return o};
 const moeda=(x,s,y=.65)=>{if(G.moe.length<NM)G.moe.push({x,s,y,r:y==.65||y==CH+.65})};
 /* ---------- geração ----------
@@ -1324,24 +1324,51 @@ function trecho(L){const s0=G.ger,n=L[0].length,tem=(c,i)=>'tkr<'.includes(c[i]|
    3) as moedas desenham o caminho: grupos de até 3 no chão (cabem num pulo), diagonais na troca de trilho,
       barreiras com moedas de burla e, às vezes, uma fileira nos 3 trilhos (pular ou rolar).
    Usa só RG(), então no x1 todo mundo recebe a mesma pista. */
-function proc(){const N=9+(RG()*4|0),dif=Math.min(1,G.ger/2500),L=[0,1,2].map(()=>Array(N).fill('.')),use=[0,1,2].map(()=>Array(N).fill(false)),path=[],sw=[];
- let a=RG()*3|0;
+function proc(dif=Math.min(1,G.ger/2500),ini=null,resp=false){const N=9+(RG()*4|0),L=[0,1,2].map(()=>Array(N).fill('.')),use=[0,1,2].map(()=>Array(N).fill(false)),path=[],sw=[];
+ let a=ini??(RG()*3|0);
  for(let i=0;i<N;i++){path[i]=a;use[a][i]=true;if(i>1&&i<N-2&&RG()<.26+.16*dif){const b=a==1?(RG()<.5?0:2):1;sw[i]=b;use[b][i]=true;a=b}}
  let wc=-1;if(N>6&&RG()<.3+.1*dif){wc=3+(RG()*(N-5)|0);if(sw[wc]!==undefined||sw[wc-1]!==undefined)wc=-1}
  if(wc>=0)for(let f=0;f<3;f++)use[f][wc]=true;
  for(let f=0;f<3;f++){let i=1;while(i<N){if(use[f][i]){i++;continue}let j=i;while(j<N&&!use[f][j])j++;const run=j-i,r=RG();
-   if(run>=5&&G.ger>150&&r<.08+.2*dif){const k=Math.min(run-3,2+(RG()*2|0));for(let q=0;q<3;q++)L[f][i+q]='!';for(let q=0;q<k;q++)L[f][i+3+q]='<';i+=4+k;continue}
-   if(run>=2&&r<.5+.3*dif){const ramp=run>=3&&RG()<.45;let st=i;if(ramp){L[f][i]='r';st++}const len=Math.min(j-st,2+(RG()*3|0)),moe=ramp&&RG()<.65;for(let q=0;q<len;q++)L[f][st+q]=moe?'k':'t';i=st+len+1;continue}
-   if(r<.7+.15*dif){L[f][i]=RG()<.75?'x':'s';i+=2;continue}
+   if(!resp&&run>=5&&G.ger>150&&r<.08+.2*dif){const k=Math.min(run-3,2+(RG()*2|0));for(let q=0;q<3;q++)L[f][i+q]='!';for(let q=0;q<k;q++)L[f][i+3+q]='<';i+=4+k;continue}
+   if(run>=2&&r<(resp?.25:.5+.3*dif)){const ramp=run>=3&&RG()<.45;let st=i;if(ramp){L[f][i]='r';st++}const len=Math.min(j-st,2+(RG()*3|0)),moe=ramp&&RG()<.65;for(let q=0;q<len;q++)L[f][st+q]=moe?'k':'t';i=st+len+1;continue}
+   if(r<(resp?.35:.7+.15*dif)){L[f][i]=RG()<.75?'x':'s';i+=2;continue}
    i++}}
  for(let i=1;i<N;i++){const f=path[i];if(i==wc)continue;const r=RG();
   if(sw[i]!==undefined){if(r<.65)L[f][i]=sw[i]>f?'/':'\\';continue}
   if(sw[i-1]!==undefined||sw[i+1]!==undefined){if(r<.5)L[f][i]='d';continue}
+  if(resp){if(r<.8)L[f][i]=r<.6?'c':'d';continue}
   if(r<.05+.15*dif)L[f][i]=RG()<.4?'x':RG()<.5?'O':'U';else if(r<.55)L[f][i]='c';else if(r<.7)L[f][i]='d'}
  if(wc>=0){const k=RG()<.5?'w':'v';for(let f=0;f<3;f++)L[f][wc]=k}
  return L.map(c=>c.join(''))}
+/* ---------- gerador justo ----------
+   Para VOLTAR AO MAPA ANTIGO, troque o 2 por 1 na linha abaixo. */
+const GERADOR=2;
+/* saidas(L,f): em quais trilhos dá para terminar o trecho entrando pelo trilho f, com no máximo uma troca de trilho por casa.
+   É pessimista: bonde, semáforo e trilho de bonde vindo de frente contam como parede, e só se troca de trilho em casa livre. */
+const LIVRE='.cd/\\wvA',PASSA=LIVRE+'xOULH',TETO='tk';
+function saidas(L,f0){let at=new Set([f0]);/* 0 a 2 = chão, 3 a 5 = teto */
+ for(let i=0;i<L[0].length;i++){const px=new Set();
+  for(const e of at){const f=e%3,c=L[f][i],teto=e>2&&TETO.includes(c);
+   if(teto)px.add(e);else if(c=='r'&&e<3){px.add(f+3);continue}else if(e>2?LIVRE.includes(c):PASSA.includes(c))px.add(f);else continue;
+   if(!teto&&!LIVRE.includes(c))continue;
+   for(const g of[f-1,f+1])if(g>=0&&g<3){const d=L[g][i];if(LIVRE.includes(d))px.add(g);else if(teto&&TETO.includes(d))px.add(g+3)}}
+  at=px}
+ return[...new Set([...at].map(e=>e%3))]}
+/* o trecho só serve se tiver saída a partir de todos os trilhos em que o jogador pode chegar */
+const justo=L=>G.gf.every(f=>saidas(L,f).length);
+const espelha=L=>[...L].reverse().map(c=>c.replace(/[/\\]/g,k=>k=='/'?'\\':'/'));
+/* ritmo: quatro trechos cada vez mais tensos e um respiro com muitas moedas */
+const RITMO=[.7,.9,1.1,1.25,0];
+function geraJusto(){const fase=RITMO[G.gn++%RITMO.length],resp=!fase,dif=Math.min(1.3,(Math.min(1,G.ger/2500)+Math.max(0,G.ger-2500)/20000)*fase);let L=null;
+ if(!resp&&RG()>=.7){const op=[];TR.forEach((t,i)=>{if(t[0]>G.ger||G.gh.includes(i))return;const a=t.slice(1);for(const m of[a,espelha(a)])if(justo(m))op.push([i,m])});
+  if(op.length){const[i,m]=pickG(op);L=m;G.gh.push(i);if(G.gh.length>8)G.gh.shift()}}
+ for(let k=0;!L&&k<8;k++){const m=proc(dif,null,resp);if(justo(m))L=m}
+ if(!L)L=proc(dif,1,resp);/* pelo meio sempre dá: de qualquer trilho é uma troca só */
+ G.gf=[...new Set(G.gf.flatMap(f=>saidas(L,f)))].sort();trecho(L)}
 function gera(){if(G.treino){trecho(['tttttt','cccccc','tttttt']);G.prxP=1e9;return}
  if(!G.n++){trecho(['.t..o..u.','....O..U.','..c.o..u.'].map(c=>c.replace('o','L').replace('u','H')));G.dicas=[[G.ger-9*PASSO+PASSO*4.5,'Para cima: pule!'],[G.ger-9*PASSO+PASSO*7.5,'Para baixo: deslize!']];return}
+ if(GERADOR==2){geraJusto();return}
  if(RG()<.7){trecho(proc());return}
  let i;do i=RG()*TR.length|0;while(TR[i][0]>G.ger||i==G.ult);G.ult=i;let L=TR[i].slice(1);
  if(RG()<.5)L=L.reverse().map(c=>c.replace('/','\\'));trecho(L)}

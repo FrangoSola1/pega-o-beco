@@ -57,3 +57,8 @@ values ('COLE_O_UID_DA_CONTA') on conflict do nothing;
   quer pelo botao "Trocar evento". O x1 usa so o Desenho Antigo.
 - O dono libera a Zuri Volt na propria conta pelo Painel do Dono. Para dar a
   skin por codigo, rode antes supabase/migrations/20261223120000_zuri_em_codigos.sql.
+
+6) MAPA (GERADOR DA PISTA)
+- O gerador novo liga os trechos sem armadilha, alterna tensao e respiro e
+  repete menos. Para voltar ao antigo, procure "const GERADOR=2" no jogo.js,
+  troque o 2 por 1 e publique.
