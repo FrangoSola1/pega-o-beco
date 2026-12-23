@@ -55,3 +55,5 @@ values ('COLE_O_UID_DA_CONTA') on conflict do nothing;
   ini, fim, meta (notas para a Zuri Volt) e meta2 (premio de bis).
 - Enquanto o Desenho Antigo tambem estiver no ar, o jogador escolhe qual
   quer pelo botao "Trocar evento". O x1 usa so o Desenho Antigo.
+- O dono libera a Zuri Volt na propria conta pelo Painel do Dono. Para dar a
+  skin por codigo, rode antes supabase/migrations/20261223120000_zuri_em_codigos.sql.
