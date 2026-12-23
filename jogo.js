@@ -1705,7 +1705,7 @@ async function carregaMiku(id){
  try{return await promessa}finally{if(mikuPedido?.promessa===promessa)mikuPedido=null}
 }
 const codigoNormalizado=id=>$(id).value.trim().toUpperCase();
-LOOK.forEach((skin,i)=>{if(i!==idMiku&&i!==idZuri&&/* o banco só aceita códigos com as skins 1 a 9 */(skin.codigo||skin.p>0||skin.evento))$('cpSkin').add(new Option(skin.n,i))});
+LOOK.forEach((skin,i)=>{if(i!==idMiku&&(skin.codigo||skin.p>0||skin.evento))$('cpSkin').add(new Option(skin.n,i))});
 const mensagensCodigo={
  invalido:'Confira o código e tente de novo.',
  ja_resgatado:'Você já resgatou esse código nesta conta.',
@@ -1787,6 +1787,7 @@ function telaCodigos(painel){
  $('cpKeyAdm').hidden=painel!=='dono';
  $('cpPermissoesDono').hidden=painel!=='dono';
  $('cpMikuMsg').textContent='';
+ mostraZuriDono();
  $('cpInf').hidden=painel!=='influencer';
  $('cpLista').hidden=!painel;
  $('cpTitulo').textContent={dono:'Painel do Dono',admin:'Painel de ADM',influencer:'Painel de Influencer'}[painel];
@@ -1877,6 +1878,15 @@ async function meusCodigos(id){
    li.append(b,sm,bt);return li}));
  }catch(e){}
 }
+/* o dono libera a Zuri Volt só na própria conta; a meta de notas do evento continua valendo */
+function mostraZuriDono(){const tem=sv.tem.includes(idZuri);$('cpZuri').disabled=tem;$('cpZuri').textContent=tem?'Zuri Volt já liberada na sua conta':'Liberar Zuri Volt na minha conta';$('cpZuriMsg').textContent=''}
+$('cpZuri').onclick=()=>{
+ const id=cta?.id;
+ if(!id||acessoPainel?.id!==id||!acessoPainel.dono||trava)return;
+ if(!sv.tem.includes(idZuri)){sv.tem.push(idZuri);salva()}
+ mostraZuriDono();carregaZuri();
+ $('cpZuriMsg').textContent='Pronto! Vá em Personagens e toque em Usar.';
+};
 $('cpMiku').onclick=async()=>{
  const id=cta?.id, botao=$('cpMiku'), aviso=$('cpMikuMsg');
  if(!id||acessoPainel?.id!==id||!acessoPainel.dono)return;
@@ -1969,7 +1979,7 @@ $('cpCriacao').onsubmit=async e=>{
    resposta.textContent=lim==='ok'?'Código '+codigo+' criado'+(limite!==null?' para até '+fmt(limite)+(limite==1?' pessoa':' pessoas'):' sem limite de pessoas')+'. Já pode compartilhar!':'Código '+codigo+' criado, mas o limite de pessoas não foi salvo. Rode o SQL novo no Supabase e crie de novo com outro nome.';
    resposta.textContent+=ent;
    $('cpCriacao').reset();
-  }else resposta.textContent=mensagensCodigo[status]||falhaCodigo;
+  }else resposta.textContent=status==='invalido'&&skin===idZuri?'Confira o código. Se ele estiver certo, falta rodar o SQL da Zuri Volt no Supabase.':mensagensCodigo[status]||falhaCodigo;
  }catch(e){if(cta?.id===id)resposta.textContent=falhaCodigo}
  finally{botao.disabled=false}
 };
