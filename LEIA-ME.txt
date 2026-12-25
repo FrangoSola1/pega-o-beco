@@ -62,3 +62,10 @@ values ('COLE_O_UID_DA_CONTA') on conflict do nothing;
 - O gerador novo liga os trechos sem armadilha, alterna tensao e respiro e
   repete menos. Para voltar ao antigo, procure "const GERADOR=2" no jogo.js,
   troque o 2 por 1 e publique.
+
+7) GRAFICOS (BONITO E LEVE)
+- O jogador escolhe em Mais opcoes ou na pausa. A escolha fica no aparelho.
+- Bonito: sombras de verdade, brilho das luzes, vidro e agua com reflexo; no
+  computador, o chao tambem reflete as luzes a noite e no show.
+- Leve: o visual de antes. Se o aparelho engasgar, o jogo passa sozinho para
+  o Leve, menos quando a pessoa escolheu o Bonito no botao.
